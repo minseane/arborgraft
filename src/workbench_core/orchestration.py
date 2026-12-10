@@ -17,6 +17,7 @@ from .projects import (
     PROJECTS, LIFECYCLE_LOCK, _no_authorization_required, branch_relative, confined, evidence_path, file_hash, identifier,
     read_data, record_hash, safe_text, slug, workspace_lock, write_data,
 )
+from .tool_obligations import validate_tool_obligations
 
 TRANSITIONS = {
     "DRAFT": {"READY", "CANCELLED"},
@@ -92,6 +93,20 @@ def _evidence(value):
     return value
 
 
+_OPTIONAL_TOOL_FIELDS = frozenset({"selected_tools", "tool_omission_rationale", "tool_receipts"})
+
+
+def _dict_tuple(values, label):
+    if not isinstance(values, (list, tuple)):
+        raise ValueError(f"expected a list for {label}")
+    out = []
+    for row in values:
+        if not isinstance(row, dict):
+            raise ValueError(f"expected object entry in {label}")
+        out.append(dict(row))
+    return tuple(out)
+
+
 def _validate_work(item):
     slug(item.project_id)
     slug(item.id)
@@ -108,6 +123,19 @@ def _validate_work(item):
         ("acceptance_criteria", safe_text), ("evidence", _evidence),
     ):
         object.__setattr__(item, name, _sequence(getattr(item, name), validate))
+    for name in ("selected_tools", "tool_omission_rationale", "tool_receipts"):
+        object.__setattr__(item, name, _dict_tuple(getattr(item, name), name))
+    if item.selected_tools or item.tool_omission_rationale or item.tool_receipts:
+        chk = validate_tool_obligations(
+            selected_tools=item.selected_tools,
+            tool_omission_rationale=item.tool_omission_rationale,
+            tool_receipts=item.tool_receipts,
+            require_receipts=(item.state in {"REVIEW", "ACCEPTED", "INTEGRATED"}),
+            require_verified_artifacts=False,
+            require_verified_egress=False,
+        )
+        if not chk["ok"]:
+            raise ValueError(f"tool obligation violation: {'; '.join(chk['errors'])}")
     if not item.acceptance_criteria:
         raise ValueError("work needs acceptance criteria")
     if len({entry.path.casefold() for entry in item.evidence}) != len(item.evidence):
@@ -129,6 +157,9 @@ class Task:
     risk: str = "low"
     state: str = "DRAFT"
     evidence: tuple[FileEvidence, ...] = ()
+    selected_tools: tuple[dict, ...] = ()
+    tool_omission_rationale: tuple[dict, ...] = ()
+    tool_receipts: tuple[dict, ...] = ()
 
     def __post_init__(self):
         _validate_work(self)
@@ -154,6 +185,9 @@ class WorkPackage:
     risk: str = "low"
     state: str = "DRAFT"
     evidence: tuple[FileEvidence, ...] = ()
+    selected_tools: tuple[dict, ...] = ()
+    tool_omission_rationale: tuple[dict, ...] = ()
+    tool_receipts: tuple[dict, ...] = ()
 
     def __post_init__(self):
         slug(self.task_id)
@@ -184,19 +218,32 @@ def validate_dag(items):
 
 
 def _work_record(item):
-    return {"kind": "task" if isinstance(item, Task) else "work-package", **asdict(item)}
+    rec = {"kind": "task" if isinstance(item, Task) else "work-package", **asdict(item)}
+    for opt_key in _OPTIONAL_TOOL_FIELDS:
+        if not rec.get(opt_key):
+            rec.pop(opt_key, None)
+    return rec
 
 
 def _parse_work(data):
     if not isinstance(data, dict):
         raise ValueError("invalid work record")
     work_type = {"task": Task, "work-package": WorkPackage}.get(data.get("kind"))
-    if work_type is None or set(data) != {"kind", *(field.name for field in fields(work_type))}:
+    if work_type is None:
+        raise ValueError("work contract fields differ from schema")
+    all_fields = {field.name for field in fields(work_type)}
+    required_keys = {"kind", *(all_fields - _OPTIONAL_TOOL_FIELDS)}
+    allowed_keys = {"kind", *all_fields}
+    keys = set(data)
+    if not (required_keys <= keys <= allowed_keys):
         raise ValueError("work contract fields differ from schema")
     args = {key: value for key, value in data.items() if key != "kind"}
     if not isinstance(args["evidence"], list):
         raise ValueError("invalid work evidence")
     args["evidence"] = tuple(FileEvidence.from_dict(value) for value in args["evidence"])
+    for opt_key in _OPTIONAL_TOOL_FIELDS:
+        if opt_key in args:
+            args[opt_key] = _dict_tuple(args[opt_key], opt_key)
     return work_type(**args)
 
 
@@ -619,8 +666,10 @@ class TaskStore:
         """Return the typed guard required by runtime write adapters."""
         return TaskStoreWriterGuard(self, work_id, actor, require_plan_lock=require_plan_lock)
 
-    def transition(self, work_id, state, actor, *, approvals=None, evidence=(), lease_seconds=3600,
-                   authorize_read=_no_authorization_required, require_plan_lock=False):
+    def transition(self, work_id, state, actor, *, approvals=None, evidence=(), tool_receipts=(), lease_seconds=3600,
+                   authorize_read=_no_authorization_required, require_plan_lock=False,
+                   egress_approved_tools=frozenset(), egress_approved_refs=None,
+                   verified_connector_receipts=None):
         slug(work_id)
         identifier(actor)
         lifecycle_lock = f"{self.prefix}/{LIFECYCLE_LOCK}"
@@ -741,12 +790,50 @@ class TaskStore:
                             raise ValueError(f"unsupported allowed_write target type: {wpath}")
             if evidence and state != "REVIEW":
                 raise ValueError("evidence is submitted only for review")
+            if tool_receipts and state != "REVIEW":
+                raise ValueError("tool_receipts are submitted only for review")
             if state == "REVIEW":
-                item = replace(item, evidence=tuple(evidence))
+                merged_receipts = tuple(tool_receipts) if tool_receipts else item.tool_receipts
+                item = replace(item, evidence=tuple(evidence), tool_receipts=merged_receipts)
                 if item.allowed_writes and not any(within(entry.path, item.allowed_writes)
                                                    for entry in item.evidence):
                     raise ValueError("review of write work requires output evidence")
             if state in {"REVIEW", "ACCEPTED"}:
+                if item.selected_tools or item.tool_omission_rationale or item.tool_receipts:
+                    def _verify_receipt_artifact(locator, out_sha, _rec):
+                        if verified_connector_receipts is not None and locator in verified_connector_receipts:
+                            if str(verified_connector_receipts[locator]).strip().lower() == out_sha:
+                                return True, None
+                            return False, f"connector receipt sha mismatch for {locator!r}"
+                        try:
+                            loc_rel = evidence_path(locator)
+                        except ValueError as exc:
+                            return False, str(exc)
+                        if not within(loc_rel, item.allowed_reads + item.allowed_writes):
+                            return False, f"receipt artifact outside work allowlist: {loc_rel}"
+                        try:
+                            reader(f"{self.prefix}/{loc_rel}")
+                            art_path = self.factory.resolve_project_path(self.project_id, loc_rel)
+                            if not art_path.is_file():
+                                return False, f"receipt artifact missing: {loc_rel}"
+                            if file_hash(art_path) != out_sha:
+                                return False, f"receipt artifact hash mismatch: {loc_rel}"
+                        except Exception as exc:
+                            return False, str(exc)
+                        return True, None
+
+                    t_chk = validate_tool_obligations(
+                        selected_tools=item.selected_tools,
+                        tool_omission_rationale=item.tool_omission_rationale,
+                        tool_receipts=item.tool_receipts,
+                        require_receipts=True,
+                        egress_approved_tools=egress_approved_tools,
+                        egress_approved_refs=egress_approved_refs,
+                        artifact_verifier=_verify_receipt_artifact,
+                        verified_connector_receipts=verified_connector_receipts,
+                    )
+                    if not t_chk["ok"]:
+                        raise ValueError(f"tool obligation violation: {'; '.join(t_chk['errors'])}")
                 for entry in item.evidence:
                     if not within(entry.path, item.allowed_reads + item.allowed_writes):
                         raise ValueError("evidence is outside the work allowlist")
@@ -755,7 +842,12 @@ class TaskStore:
                         raise ValueError("work evidence hash mismatch")
             if state in {"READY", "ACCEPTED", "REJECTED", "BLOCKED", "CANCELLED"}:
                 claims.pop(links.pop(work_id, None), None)
-            updated = replace(item, state=state, evidence=() if state == "READY" else item.evidence)
+            updated = replace(
+                item,
+                state=state,
+                evidence=() if state == "READY" else item.evidence,
+                tool_receipts=() if state == "READY" else item.tool_receipts,
+            )
             work[work_id] = updated
             self._event(events, item.state, updated, actor)
             self._save(work, claims, links, events, lock_token=task_lock_token)

@@ -13,6 +13,7 @@ import unittest
 
 from . import catalog
 from .checkpoints import CheckpointStore
+from .context_budget import add_context_budget_arguments, run_from_args as run_context_budget
 from .doctor import run_doctor, verify_core
 from .evolution import (
     evaluate_skill_ablation,
@@ -39,6 +40,7 @@ from .paths import (
 from .router import route
 from .skills_sync import list_curated_sources, sync_curated_source
 from .sync_capabilities import sync_capabilities
+from .tool_obligations import should_pitch_tool, validate_tool_obligations
 from .web_bridge import ALLOWED_WEB_PROVIDERS, ingest_return, pack_context
 from .workflow import prepare, verify_outputs
 
@@ -481,6 +483,12 @@ def parser():
     ingest_cmd.add_argument("--expected-context-id")
     ingest_cmd.add_argument("--expected-baseline")
     ingest_cmd.add_argument("--dry-run", action="store_true")
+    cb_cmd = commands.add_parser("context-budget")
+    add_context_budget_arguments(cb_cmd, json_default=argparse.SUPPRESS)
+    tc_cmd = commands.add_parser("tool-check")
+    tc_cmd.add_argument("--spec", required=True, help="Path to JSON file with applicable_tools, selected_tools, tool_omission_rationale, tool_receipts")
+    tc_cmd.add_argument("--expected-authority-sha", default=None)
+    tc_cmd.add_argument("--no-require-receipts", action="store_true")
     _add_project_commands(commands)
     return cli
 
@@ -1206,6 +1214,24 @@ def dispatch(args):
         ok = result.wasSuccessful() and result.testsRun > 0
         return {"tests":result.testsRun, "failures":len(result.failures), "errors":len(result.errors),
                 "skipped":len(result.skipped), "status":"PASS" if ok else "FAIL"}, int(not ok)
+    if command == "context-budget":
+        return run_context_budget(args), 0
+    if command == "tool-check":
+        raw_spec = Path(args.spec).read_text(encoding="utf-8-sig")
+        spec_obj = strict_json_loads(raw_spec)
+        if not isinstance(spec_obj, dict):
+            raise ValueError("--spec must contain a JSON object")
+        egress_approved = spec_obj.get("egress_approved_tools")
+        res = validate_tool_obligations(
+            applicable_tools=spec_obj.get("applicable_tools") or (),
+            selected_tools=spec_obj.get("selected_tools") or (),
+            tool_omission_rationale=spec_obj.get("tool_omission_rationale") or (),
+            tool_receipts=spec_obj.get("tool_receipts") or (),
+            require_receipts=not bool(args.no_require_receipts),
+            expected_authority_sha=args.expected_authority_sha or spec_obj.get("expected_authority_sha"),
+            egress_approved_tools=set(egress_approved) if isinstance(egress_approved, list) else None,
+        )
+        return res, 0 if res["ok"] else 3
     if command == "doctor":
         report = run_doctor(
             ROOT,

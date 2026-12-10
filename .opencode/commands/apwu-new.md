@@ -1,7 +1,7 @@
 ---
 description: Start APWU 3-stage project onboarding (/apwu-new alias avoiding host /new session reset)
 ---
-# GENERATED FROM docs/new-onboarding.md sha256=85748f6c21d1b4e6cad87036345134493f73cac38190920bb551dc3169edc4d6
+# GENERATED FROM docs/new-onboarding.md sha256=8d7f49cbb46af29d0275e3d3dfbeca1a84aa64454967f528cae7bee10753d09e
 
 Follow the canonical ArborGraft (formerly APWU) onboarding specification at `docs/new-onboarding.md`.
 This `/apwu-new` command is the backward-compatible legacy alias for `/arborgraft-new`. Use `/arborgraft-new` or `/apwu-new` (Antigravity/OpenCode/Claude), `$arborgraft-new` / `$apwu-new` (Codex CLI), `@arborgraft-new` / `@apwu-new` / `@docs/new-onboarding.md` (Cursor), or natural chat to avoid colliding with built-in `/new` session commands.

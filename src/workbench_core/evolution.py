@@ -806,7 +806,7 @@ def evolution_status(root, *, layout=None, portable=False, now=None):
             f"`python -B {cli_entry} --json evolution-diff` or snooze with `evolution-toggle --snooze-days 14`."
         )
         session_prompt = (
-            f"Start an isolated APWU Evolution Radar session: run `python -B {cli_entry} --json evolution-diff`, "
+            f"Start an isolated ArborGraft Evolution Radar session: run `python -B {cli_entry} --json evolution-diff`, "
             "review workspace deltas against DECISION_LEDGER.md, and record approved decisions with `evolution-record`."
         )
 

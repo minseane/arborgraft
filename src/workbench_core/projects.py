@@ -506,7 +506,7 @@ def _initial_onboarding_recon_markdown(manifest: "ProjectManifest") -> str:
         "- Initialized during Stage 2 bootstrap; record verified files, commits, and authoritative sources during Stage 2/W1.\n\n"
         "## 3. Available Tooling Matrix (`DOCUMENTED_FIT | INSTALLED_LOCALLY | SMOKE_TESTED`)\n"
         "- Record detected ADE host, subagents/CLIs, `basic-memory-local` pointer status, optional Big-3 Web-AI availability, `nlm` (with `nlm auth refresh --http-only` recovery path), and Non-ADE domain utilities.\n"
-        "- **Selection-to-Execution Contract:** For matching enabled tools, bind `selected_tools[]` (with `consent_ref` for cloud) OR `tool_omission_rationale[]` (`LOCAL_NATIVE_SUFFICIENT | NO_EGRESS_CONSENT | OUT_OF_SCOPE | UNAVAILABLE | USER_DECLINED`), and record alias-normalized durable refusals (`global_never | project_only | defer`) without re-pitching.\n\n"
+        "- **Selection-to-Execution Contract (Applicable-Only):** For genuinely relevant/applicable enabled tools, bind `selected_tools[]` (with `consent_ref` for cloud) OR `tool_omission_rationale[]` (`LOCAL_NATIVE_SUFFICIENT | NO_EGRESS_CONSENT | OUT_OF_SCOPE | UNAVAILABLE | USER_DECLINED`); omit irrelevant tools with zero boilerplate padding, and record alias-normalized durable refusals (`global_never | project_only | defer`) without re-pitching.\n\n"
         "## 4. Unresolved Facts, Assumptions & Unread Boundaries\n"
         "- Track open factual intake questions (`OPEN`) and exact unread file/range boundaries.\n\n"
         "## 5. Layer-2 Artifact Contract\n"

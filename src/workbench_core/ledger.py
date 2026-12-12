@@ -11,7 +11,7 @@ import time
 from uuid import uuid4
 
 from .models import TOKEN
-from .paths import HEX, digest, is_junction, relative, safe_path, strict_json_loads
+from .paths import HEX, _safe_link_count, digest, is_junction, relative, safe_path, strict_json_loads
 
 TYPES = {"selected","read","invoked","task_tested","verified","failed","feedback"}
 CODES = {
@@ -62,9 +62,13 @@ _WIN_LOCK = _win_lock_helpers() if os.name == "nt" else None
 
 
 @contextmanager
-def _lock(stream, *, shared=False):
+def _lock(stream, *, shared=False, path=None):
     info = os.fstat(stream.fileno())
-    if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+    lock_path = Path(path) if path is not None else (
+        Path(stream.name) if isinstance(getattr(stream, "name", None), (str, os.PathLike)) else None
+    )
+    link_ok = _safe_link_count(lock_path, info) if lock_path is not None else (info.st_nlink == 1)
+    if not stat.S_ISREG(info.st_mode) or not link_ok:
         raise ValueError("ledger requires a regular file without hardlink aliases")
     if os.name == "nt":
         import msvcrt
@@ -177,7 +181,7 @@ def _open_regular_ledger(target, *, write=False, root=None):
         _confined_ledger_path(target, root)
         finfo = os.fstat(fd)
         linfo = target.lstat()
-        if (not stat.S_ISREG(finfo.st_mode) or finfo.st_nlink != 1
+        if (not stat.S_ISREG(finfo.st_mode) or not _safe_link_count(target, finfo)
                 or stat.S_ISLNK(linfo.st_mode)
                 or getattr(linfo, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
                 or not os.path.samestat(finfo, linfo)):
@@ -199,7 +203,7 @@ class Ledger:
             stream = _open_regular_ledger(target, write=False, root=self.root)
         except FileNotFoundError:
             return []
-        with stream, _lock(stream, shared=True):
+        with stream, _lock(stream, shared=True, path=target):
             return _read(stream)
 
     def append(self, event, *, job_id, skill_id, host, source, version, content_hash,
@@ -223,7 +227,7 @@ class Ledger:
         elif observation is not None:
             raise ValueError("unexpected observation on ledger event")
         target = _confined_ledger_path(self.path, self.root)
-        with _open_regular_ledger(target, write=True, root=self.root) as stream, _lock(stream):
+        with _open_regular_ledger(target, write=True, root=self.root) as stream, _lock(stream, path=target):
             rows = _read(stream)
             identity = (job_id, skill_id, host, source, version, content_hash.lower(), contract_hash)
             prior = [row for row in rows if tuple(row.get(key) for key in

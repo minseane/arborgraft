@@ -3,6 +3,16 @@
 All notable changes to **ArborGraft** — *The Governed Self-Evolving Universal Agentic Project Workbench* *(formerly Agentic Project Workbench Unified / `APWU`; package `arborgraft`, legacy script alias `workbench-core`)* are documented here.
 Releases follow **Epoch-Locked Pragmatic SemVer** (`PATCH` default for backwards-compatible upgrades, `MINOR` for architectural era shifts, `MAJOR` for breaking schema changes).
 
+## [1.5.3] - 2026-12-12
+
+### Added & Simplified — Adaptive Harness Root Simplification, Google Drive Transient Resilience & Applicable-Only Tool Obligations
+- **Google Drive Desktop Transient Resilience (`paths.py`, `ledger.py`, `linter.py`, `export_public_starter.py`, `.gitignore`):**
+  - Recognized transient Google Drive Desktop NTFS hard-links inside `.tmp.driveupload/` and `.tmp.drivedownload/` via exact inode equality (`os.path.samefile`) in `paths.py` and `ledger.py` without weakening external hard-link rejection, preventing false-positive failures when running ArborGraft inside synced folders.
+  - Ignored `.tmp.driveupload/`, `.tmp.drivedownload/`, `_drive_superseded/`, and Windows `desktop.ini`/`Thumbs.db` artifacts across Core linters and public starter exports.
+- **Fail-Closed `base_ref` Validation (`linter.py`):** Validated `--base-ref` before `.git` repository detection so malformed/flag-injected refs always fail closed even in extracted ZIP workspaces.
+- **Minimal Adaptive Harness Simplification (`AGENTS.md`, `docs/execution-rhythm.md`, `docs/communication-protocol.md`, `docs/new-onboarding.md`, `projects.py`, `tool_obligations.py`):**
+  - Added conditional Plan Lock (mandatory for `R2/R3`/multi-module/Core contract changes; low-ceremony skip for obvious `V1 × R1` single-leaf edits), risk-triggered `grilling`, anti-spin Fix-Loop Cap = 2, `/new <= 2` supplemental turns, applicable-only `tool_omission_rationale`, `gemini-tasks` / `antigravity-remote-control` tool aliases, and generic 3-step optional Antigravity Remote Control guidance with zero downstream domain leakage.
+
 ## [1.5.2] - 2026-12-10
 
 ### Added & Hardened — Proactive 5-Class Incident Recovery, Class 0 Bootstrap Guard, Local Owner Authority & Risk-Adaptive QA Patterns

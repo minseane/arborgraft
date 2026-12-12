@@ -86,6 +86,13 @@ _TOOL_ALIAS_MAP: dict[str, str] = {
     "sg": "ast-grep",
     "ruff": "ruff",
     "pandoc": "pandoc",
+    "gemini-tasks": "gemini-tasks",
+    "gemini_tasks": "gemini-tasks",
+    "gemini-scheduled-tasks": "gemini-tasks",
+    "antigravity-remote-control": "antigravity-remote-control",
+    "antigravity_remote_control": "antigravity-remote-control",
+    "antigravity-remote": "antigravity-remote-control",
+    "agy-remote": "antigravity-remote-control",
 }
 
 

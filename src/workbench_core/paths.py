@@ -50,8 +50,11 @@ def is_junction(path):
     return False
 
 
+_DRIVE_TRANSIENT_DIRS = (".tmp.driveupload", ".tmp.drivedownload")
+
+
 def _known_temporary_alias(path):
-    """Read-only check for the two reserved atomic-publication temp aliases."""
+    """Read-only check for reserved atomic-publication and Google Drive Desktop transient aliases."""
     candidates = [path.with_name(path.name + suffix) for suffix in _TEMP_ALIAS_SUFFIXES]
     for suffix in _TEMP_ALIAS_SUFFIXES:
         if path.name.endswith(suffix) and len(path.name) > len(suffix):
@@ -68,6 +71,49 @@ def _known_temporary_alias(path):
                     return True
             except FileNotFoundError:
                 continue
+    # Google Drive for Desktop creates a transient NTFS hard-link inside <workspace_root>/.tmp.driveupload/<id>
+    # while uploading newly written files. Verify exact inode equality while strictly bounding the search to the
+    # active workspace root (never scanning outside the workspace or filesystem roots like C:\) and requiring
+    # Drive's numeric/hex temp ID naming.
+    try:
+        path.lstat()
+    except OSError:
+        return False
+    _WS_MARKERS = ("AGENTS.md", ".git", "pyproject.toml", "wb.py")
+    for depth, ancestor in enumerate(path.parents):
+        if depth > 6 or ancestor.parent == ancestor:
+            break
+        for dname in _DRIVE_TRANSIENT_DIRS:
+            tdir = ancestor / dname
+            try:
+                dinfo = tdir.lstat()
+            except OSError:
+                continue
+            if (not stat.S_ISDIR(dinfo.st_mode)
+                    or stat.S_ISLNK(dinfo.st_mode)
+                    or getattr(dinfo, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT):
+                continue
+            try:
+                with os.scandir(tdir) as entries:
+                    for ent in entries:
+                        if not re.fullmatch(r"[0-9A-Fa-f_-]{1,64}", ent.name):
+                            continue
+                        try:
+                            einfo = ent.stat(follow_symlinks=False)
+                        except OSError:
+                            continue
+                        if (stat.S_ISREG(einfo.st_mode)
+                                and not getattr(einfo, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT):
+                            try:
+                                if os.path.samefile(path, ent.path):
+                                    return True
+                            except OSError:
+                                continue
+            except OSError:
+                continue
+        # Stop at the workspace root boundary — never cross outside the repository/workspace!
+        if any((ancestor / marker).exists() for marker in _WS_MARKERS):
+            break
     return False
 
 

@@ -28,6 +28,7 @@ _OSS_README_TELEMETRY_RE = re.compile(
 _IGNORED_SCAN_PARTS = frozenset({
     "__pycache__", ".git", ".venv", "venv", "node_modules",
     "workspaces", "local_catalog", "source_archives",
+    ".tmp.driveupload", ".tmp.drivedownload", "_drive_superseded",
 })
 _INSTRUCTION_CAPS = (
     ("AGENTS.md", 120),
@@ -497,7 +498,7 @@ def _check_no_core_duplication(root, layout=None, *, include_local=True):
     _, _, protected_branches = _safe_load_leak_rules(root, layout, include_local=include_local)
     findings = []
     forbidden_dirs = {"workbench_core", "03_CAPABILITY_ROUTING", "02_SKILL_LIBRARY"}
-    skip_walk_dirs = {".git", "__pycache__", "node_modules", ".venv", "venv", "work", "data", "novels", "corpus"}
+    skip_walk_dirs = {".git", "__pycache__", "node_modules", ".venv", "venv", "work", "data", "novels", "corpus", ".tmp.driveupload", ".tmp.drivedownload", "_drive_superseded"}
     for branch in sorted(projects_dir.iterdir()):
         if not branch.is_dir() or branch.is_symlink() or is_junction(branch):
             continue
@@ -649,11 +650,11 @@ def _check_bridge_hygiene(root, *, bridge_dirs=None):
 
 def _check_locked_surface_diff(root, layout=None, *, allow_locked_job=False, base_ref=None):
     layout = layout or detect_layout(root)
-    if not (root / ".git").exists():
-        return "SKIP", [], "no .git repository at root"
     if base_ref is not None:
         if not isinstance(base_ref, str) or not base_ref.strip() or base_ref.startswith("-") or "\0" in base_ref:
             return "FAIL", [f"invalid base_ref: {base_ref!r}"], ""
+    if not (root / ".git").exists():
+        return "SKIP", [], "no .git repository at root"
     try:
         proc = subprocess.run(
             ["git", "-C", str(root), "status", "--porcelain=v1", "-z"],

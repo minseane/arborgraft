@@ -6,7 +6,7 @@ description: >-
   and W1 handoff without writing or installing anything before Gate 1 approval.
 license: MIT
 ---
-# GENERATED FROM docs/new-onboarding.md sha256=8d7f49cbb46af29d0275e3d3dfbeca1a84aa64454967f528cae7bee10753d09e
+# GENERATED FROM docs/new-onboarding.md sha256=40a3e6da51bf27dd907a6307d502d68a38c732127121416b7795c347ab878418
 
 # ArborGraft `/apwu-new` (Legacy Backward-Compatible Alias for `/arborgraft-new`)
 

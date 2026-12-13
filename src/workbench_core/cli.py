@@ -31,7 +31,7 @@ from .models import Job
 from .orchestration import TRANSITIONS, FileEvidence, Task, TaskStore, WorkPackage
 from .projects import (
     FACTORY, PROJECTS, PROJECT_TYPES, REGISTRY, VALID_W5_SUBLOOP_MODES, ProjectFactory, ProjectManifest,
-    _validate_comm_mode, bootstrap_job_contract, branch_relative, confined,
+    bootstrap_job_contract, branch_relative, confined,
     evidence_path, file_hash, slug, validate_project_slug, workspace_lock,
 )
 from .paths import (
@@ -251,10 +251,6 @@ def _add_project_commands(commands):
         action="append",
         default=[],
         help="Optional cross-preset capability mixin '<preset>:<primitive>' (max 2, non-self)",
-    )
-    create.add_argument(
-        "--comm-mode",
-        help="Optional per-project communication mode ('off' or 'tech=<vibe|balanced|expert>, domain=<newcomer|familiar|expert>')",
     )
     create.add_argument("--track-registry", action="store_true",
                         help="Opt in to register this project in the tracked seed registry instead of git-ignored .local.json")
@@ -705,8 +701,6 @@ def _project_dispatch(args):
 
     if args.command == "project" and args.action == "create":
         validate_project_slug(args.project_id, factory.layout)
-        if args.comm_mode is not None:
-            _validate_comm_mode(args.comm_mode)
         manifest = ProjectManifest(
             args.project_id, args.project_type, args.name, args.objective, args.owner,
             integrator=args.integrator, memory_ref=args.memory_ref,
@@ -790,7 +784,7 @@ def _project_dispatch(args):
 
                 if reused_existing_job:
                     created = factory.create(
-                        manifest, pdp_id=args.pdp, borrowed_mixins=args.mixin, comm_mode=args.comm_mode,
+                        manifest, pdp_id=args.pdp, borrowed_mixins=args.mixin,
                         track_registry=args.track_registry, _lock_token=reg_lock_token,
                     )
                 else:
@@ -819,7 +813,7 @@ def _project_dispatch(args):
                         created_tmp_file = False
                         created_job_file = True
                         created = factory.create(
-                            manifest, pdp_id=args.pdp, borrowed_mixins=args.mixin, comm_mode=args.comm_mode,
+                            manifest, pdp_id=args.pdp, borrowed_mixins=args.mixin,
                             track_registry=args.track_registry, _lock_token=reg_lock_token,
                         )
                         created_project = True
@@ -847,8 +841,6 @@ def _project_dispatch(args):
                 payload["pdp_pin"] = f"{projects_dir}/{manifest.project_id}/_project/pdp.json"
             if args.mixin:
                 payload["borrowed_mixins"] = list(args.mixin)
-            if args.comm_mode is not None:
-                payload["comm_mode"] = args.comm_mode
             return payload
         if not args.job or not args.gate:
             raise ValueError("project create requires --job and --gate (or explicit --bootstrap --approve-gate1)")
@@ -873,7 +865,6 @@ def _project_dispatch(args):
             pdp_id=args.pdp,
             borrowed_mixins=args.mixin,
             authorize_read=lambda path: read_parent(contract, path),
-            comm_mode=args.comm_mode,
             track_registry=args.track_registry,
         ))
 

@@ -73,7 +73,7 @@ Mỗi dự án tự co giãn theo 3 làn `Quick`, `Fast`, `Full` với ma trận
 - **🛡️ Khởi Tạo An Toàn (`/arborgraft-new`, giữ `/apwu-new`) & Chốt Nguyên Tử (`project ready`)**
   `0` ghi đĩa, `0` cài đặt và `0` đẩy dữ liệu lên cloud trước khi bạn duyệt Gate 1. Tự phân loại `NEW_PROJECT`, `RECONFIGURE_EXISTING` (tiếp quản kho code có sẵn đúng chặng hiện tại không phải làm lại từ đầu), `AUDIT_ONLY`, `W5_EXISTING_DISPATCH`, hoặc `AMBIGUOUS_STOP` (gọi `/new` trống thì dừng hỏi bằng ngôn ngữ đời thường trước).
 - **🎛️ Văn Phong 3 Mức (`vibe | balanced | expert`) & Giao Tiếp 7 Intent**
-  Tự chỉnh độ sâu kỹ thuật theo từng dự án (`_project/state.md`) và nhớ thói quen cá nhân cục bộ (`user_preferences.local.json`), đổi nhanh bằng `/level` ([communication-protocol.md](communication-protocol.md)).
+  Giao tiếp rõ ràng, tự nhiên, tránh thuật ngữ thừa và tự thích nghi theo câu hỏi (nhớ ngôn ngữ mặc định tại `user_preferences.local.json`, không cần công tắc `/level` — [communication-protocol.md](communication-protocol.md)).
 - **⚙️ Bộ Lõi Thuần Python 3.11–3.15 (`wb.py` / `arborgraft` / `workbench-core`)**
   Không cần `pip install` trên Windows, macOS và Linux; tích hợp 8 cổng kiểm tra cấu trúc & bảo mật (`L01–L08`, chặn lộ secret/đường dẫn cá nhân, giữ vệ sinh README), cấu hình `config/runtime_profiles.json` trung tính và hướng dẫn adapter tùy chọn như [adapters/antigravity.md](adapters/antigravity.md).
 - **🧭 89 Skill OSS Thuần Permissive (`0` Phụ Thuộc MCP Bắt Buộc) + Bộ Định Tuyến & `skill-ablation`**

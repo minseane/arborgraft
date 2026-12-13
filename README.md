@@ -73,7 +73,7 @@ Every project scales smoothly across `Quick`, `Fast`, and `Full` lanes using ort
 - **🛡️ Zero-Surprise Onboarding (`/arborgraft-new`, legacy `/apwu-new`) & Atomic Readiness**
   Makes zero disk writes, zero installs, and zero cloud uploads before Gate 1 approval. Classifies requests into `NEW_PROJECT`, `RECONFIGURE_EXISTING` (wrap an existing codebase at its current stage without restarting), `AUDIT_ONLY`, `W5_EXISTING_DISPATCH`, or `AMBIGUOUS_STOP` (bare `/new` stops to ask in plain words first).
 - **🎛️ Adaptive Tone (`vibe | balanced | expert`) & 7-Intent Clarity**
-  Matches your preferred technical depth per project (`_project/state.md`) while remembering machine defaults (`user_preferences.local.json`), switchable anytime via `/level` ([docs/communication-protocol.md](docs/communication-protocol.md)).
+  Clear, plain-language communication that adapts naturally to your questions while remembering machine language defaults (`user_preferences.local.json`), with zero `/level` switches ([docs/communication-protocol.md](docs/communication-protocol.md)).
 - **⚙️ Pure Python 3.11–3.15 Stdlib Engine (`wb.py` / `arborgraft` / `workbench-core`)**
   Zero `pip install` across Windows, macOS, and Linux, backed by 8 structural/security checks (`L01–L08`, including secret/home-path leak scanning and README hygiene), neutral `config/runtime_profiles.json` defaults, and optional host guides such as [docs/adapters/antigravity.md](docs/adapters/antigravity.md).
 - **🧭 89 Audited Permissive OSS Skills (`0` Mandatory MCP Deps) + Local Router & `skill-ablation`**

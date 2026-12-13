@@ -150,14 +150,14 @@ class Cycle03EvolutionAndHardeningTests(unittest.TestCase):
             prefs_file.write_bytes(paths.json_bytes({
                 "schema_version": 1,
                 "chat_language": "vi",
-                "adaptive_level_enabled": True,
+                "web_ai_assist": "ask",
             }))
             st_dis = evolution.evolution_toggle(root, enabled=False, now="2026-12-05T12:00:00Z")
             self.assertEqual(st_dis["status"], "DISABLED")
             self.assertIsNone(st_dis["reminder"])
             saved = json.loads(prefs_file.read_text(encoding="utf-8"))
             self.assertEqual(saved["chat_language"], "vi")
-            self.assertTrue(saved["adaptive_level_enabled"])
+            self.assertEqual(saved["web_ai_assist"], "ask")
 
             st_snz = evolution.evolution_toggle(
                 root, enabled=True, cadence_days=14, snooze_days=7, now="2026-12-05T12:00:00Z"

@@ -55,9 +55,8 @@ TEMPLATE_FILES = {"README.md", "AGENTS.md", "harness_surfaces.json", "_project/s
 )}
 IDENTIFIER = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}\Z")
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
-_TEMPLATE_TOKEN_RE = re.compile(r"\{\{(?:project_name|project_id|skills_dir|projects_dir|comm_mode)\}\}")
-COMM_MODE_DEFAULT = "tech=balanced, domain=familiar"
-_COMM_MODE_RE = re.compile(r"tech=(?:vibe|balanced|expert), domain=(?:newcomer|familiar|expert)\Z")
+_RENDER_TEMPLATE_TOKEN_RE = re.compile(r"\{\{(?:project_name|project_id|skills_dir|projects_dir)\}\}")
+_UNRESOLVED_TEMPLATE_TOKEN_RE = re.compile(r"\{\{(?:project_name|project_id|skills_dir|projects_dir|comm_mode)\}\}")
 MAX_BORROWED_MIXINS = 2
 _MIXIN_SPEC_RE = re.compile(
     r"^(software-tool|desktop-web-app|automation|research|domain-workflow):([a-z0-9][a-z0-9_-]{1,47})\Z"
@@ -113,18 +112,6 @@ def normalize_borrowed_mixins(mixins, *, primary_type):
             f"Anti-Frankenstein Guard: at most {MAX_BORROWED_MIXINS} borrowed_mixins allowed (got {len(normalized)})"
         )
     return normalized
-
-
-def _validate_comm_mode(value):
-    if not isinstance(value, str):
-        raise ValueError("comm_mode must be a string")
-    normalized = value.strip()
-    if normalized == "off" or _COMM_MODE_RE.fullmatch(normalized):
-        return normalized
-    raise ValueError(
-        "invalid --comm-mode; expected 'off' or "
-        "'tech=<vibe|balanced|expert>, domain=<newcomer|familiar|expert>'"
-    )
 
 
 def identifier(value):
@@ -793,7 +780,7 @@ class ProjectFactory:
     def _validate_ready_state_text(self, project_id, manifest, state_rel, state_text, *, authorize_read=None):
         if not state_text.strip():
             raise ValueError(f"READY check failed: {state_rel} is empty")
-        if _TEMPLATE_TOKEN_RE.search(state_text) or "[[FILL:" in state_text:
+        if _UNRESOLVED_TEMPLATE_TOKEN_RE.search(state_text) or "[[FILL:" in state_text:
             raise ValueError(f"READY check failed: {state_rel} contains unresolved template placeholders")
         boilerplate_lines = {_UNTOUCHED_STATE_STUB}
         tpl_rel = f"{self.templates_dir}/{manifest.project_type}/PROJECT.json"
@@ -805,27 +792,19 @@ class ProjectFactory:
             tpl = None
         if tpl is not None:
             tpl_state = tpl["files"].get("_project/state.md", "")
-            comm_modes_to_check = {COMM_MODE_DEFAULT}
-            for ln in state_text.splitlines():
-                if ln.lstrip().casefold().startswith("communication mode:"):
-                    val = ln.split(":", 1)[1].strip()
-                    if val:
-                        comm_modes_to_check.add(val)
-            for cm in comm_modes_to_check:
-                replacements = {
-                    "{{project_name}}": manifest.name,
-                    "{{project_id}}": manifest.project_id,
-                    "{{skills_dir}}": self.layout.skills_dir,
-                    "{{projects_dir}}": self.layout.projects_dir,
-                    "{{comm_mode}}": cm,
-                }
-                rendered_tpl = _TEMPLATE_TOKEN_RE.sub(lambda match: replacements[match.group(0)], tpl_state)
-                for tpl_line in rendered_tpl.splitlines():
-                    stripped = tpl_line.strip()
-                    if (stripped
-                            and not stripped.startswith("#")
-                            and not stripped.casefold().startswith("communication mode:")):
-                        boilerplate_lines.add(stripped.casefold())
+            replacements = {
+                "{{project_name}}": manifest.name,
+                "{{project_id}}": manifest.project_id,
+                "{{skills_dir}}": self.layout.skills_dir,
+                "{{projects_dir}}": self.layout.projects_dir,
+            }
+            rendered_tpl = _RENDER_TEMPLATE_TOKEN_RE.sub(lambda match: replacements[match.group(0)], tpl_state)
+            for tpl_line in rendered_tpl.splitlines():
+                stripped = tpl_line.strip()
+                if (stripped
+                        and not stripped.startswith("#")
+                        and not stripped.casefold().startswith("communication mode:")):
+                    boilerplate_lines.add(stripped.casefold())
         non_header_lines = [
             line.strip()
             for line in state_text.splitlines()
@@ -847,7 +826,7 @@ class ProjectFactory:
             )
 
     def _validate_ready_recon(self, manifest, recon_rel, recon_text):
-        if not recon_text.strip() or _TEMPLATE_TOKEN_RE.search(recon_text) or "[[FILL:" in recon_text:
+        if not recon_text.strip() or _UNRESOLVED_TEMPLATE_TOKEN_RE.search(recon_text) or "[[FILL:" in recon_text:
             raise ValueError(f"READY check failed: {recon_rel} is empty or contains unresolved placeholders")
         if (
             recon_text.replace("\r\n", "\n").strip()
@@ -1775,14 +1754,12 @@ class ProjectFactory:
         pdp_id=None,
         borrowed_mixins=(),
         authorize_read=None,
-        comm_mode=None,
         track_registry=False,
         _lock_token=None,
     ):
         if not isinstance(manifest, ProjectManifest):
             raise ValueError("expected a ProjectManifest")
         validate_project_slug(manifest.project_id, self.layout)
-        resolved_comm_mode = _validate_comm_mode(comm_mode) if comm_mode is not None else COMM_MODE_DEFAULT
         normalized_mixins = normalize_borrowed_mixins(borrowed_mixins, primary_type=manifest.project_type)
         effective_pdp_id = pdp_id if pdp_id is not None else (manifest.project_type if normalized_mixins else None)
         template = self._template(manifest.project_type)
@@ -1841,10 +1818,9 @@ class ProjectFactory:
                     "{{project_id}}": manifest.project_id,
                     "{{skills_dir}}": self.layout.skills_dir,
                     "{{projects_dir}}": self.layout.projects_dir,
-                    "{{comm_mode}}": resolved_comm_mode,
                 }
                 for name, text in template["files"].items():
-                    rendered = _TEMPLATE_TOKEN_RE.sub(lambda match: replacements[match.group(0)], text)
+                    rendered = _RENDER_TEMPLATE_TOKEN_RE.sub(lambda match: replacements[match.group(0)], text)
                     with confined(self.root, f"{branch}/{name}").open("x", encoding="utf-8") as stream:
                         stream.write(rendered)
                 confined(self.root, recon_dir).mkdir(exist_ok=True)

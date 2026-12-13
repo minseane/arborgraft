@@ -4,7 +4,7 @@
       "base_project_type": "domain-workflow",
       "path": "presets/domain-workflow.md",
       "pdp_id": "domain-workflow",
-      "sha256": "4253a72c95c7db4a7ff28e5fe92dca034387ca036212b39c3e87489e2dc387b5",
+      "sha256": "515fc89da5f437dd5bdd7c3966d5a2696392fb05bcce59bf0d70279ef8e0e890",
       "tier": "DEEP",
       "version": "1.1.0"
     },
@@ -28,7 +28,7 @@
       "base_project_type": "desktop-web-app",
       "path": "presets/desktop-web-app.md",
       "pdp_id": "desktop-web-app",
-      "sha256": "1361b4f41ca639dc8accdb3ab0ac19cb1f3796d983777a5f0272a5f5e9e8077a",
+      "sha256": "b4dcb58fe03c4dda823cc36099cd291b4a4b96d2602608efd660a696d2d95fcf",
       "tier": "DEEP",
       "version": "1.0.0"
     },

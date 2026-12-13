@@ -98,8 +98,10 @@ class PublicStarterApwuWave2Tests(unittest.TestCase):
         self.assertIn("Agentic Project Workbench Unified", comm)
         self.assertIn("Never emit bare choice questions in `NEEDS INPUT`", comm)
         self.assertIn("BEFORE -> AFTER", comm)
-        for token in ("vibe", "balanced", "expert", "adaptive_level_enabled", "user_preferences.local.json", "Project quality over pleasing"):
+        for token in ("Human-First Communication", "user_preferences.local.json", "Project quality over pleasing"):
             self.assertIn(token, comm)
+        for retired in ("adaptive_level_enabled", "default_tech_level", "vibe | balanced | expert"):
+            self.assertNotIn(retired, comm)
 
         rhythm = (ROOT / "docs/execution-rhythm.md").read_text(encoding="utf-8")
         for token in ("Session", "Wave", "KV-Cache", "Feasibility Probe", "Tried & Failed", "Quick", "Fast", "Full"):
@@ -228,14 +230,14 @@ class PublicStarterApwuWave2Tests(unittest.TestCase):
                 "--name", "Comm Check", "--objective", "Verify template wiring",
                 "--owner", "owner", "--integrator", "lead",
                 "--bootstrap", "--approve-gate1", "--pdp", "software-tool",
-                "--comm-mode", "tech=vibe, domain=newcomer",
             )
             self.assertEqual(code, 0)
             branch_state = (root / "workspaces/comm-check/_project/state.md").read_text(encoding="utf-8")
             branch_agents = (root / "workspaces/comm-check/AGENTS.md").read_text(encoding="utf-8")
-            self.assertIn("Communication Mode: tech=vibe, domain=newcomer", branch_state)
+            self.assertNotIn("Communication Mode", branch_state)
+            self.assertNotIn("{{comm_mode}}", branch_state)
             self.assertIn("_project/pdp.json", branch_agents)
-            self.assertIn("Communication Mode", branch_agents)
+            self.assertNotIn("Communication Mode", branch_agents)
 
 
 if __name__ == "__main__":

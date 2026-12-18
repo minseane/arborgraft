@@ -1,46 +1,65 @@
 <div align="center">
 
-# ArborGraft — Xưởng Dự Án AI Có Quản Trị & Tự Tiến Hóa (Tiếng Việt)
+<p align="center">
+  <img alt="ArborGraft — Biến trợ lý AI thành xưởng làm dự án bài bản ngay trên máy" src="assets/arborgraft-cover-banner-vi.png" width="100%" />
+</p>
 
-**ArborGraft — The Governed Self-Evolving Universal Agentic Project Workbench** *(tiền thân là `APWU`)*
-*"Mượn cái tốt nhất. Xây phần còn thiếu. Cắt bỏ cái dư thừa. Tiến hóa bằng bằng chứng."*
+# ArborGraft
 
-*Giao việc bằng lời, kiểm tra thành phẩm ngay trên máy và nối đúng chỗ khi đổi phiên. Lõi dùng Python thuần, kèm 5 hướng dẫn nghề và 89 kỹ năng mã nguồn mở.*
+**Biến trợ lý AI thành xưởng làm dự án bài bản ngay trên máy — nói chuyện tự nhiên, kiểm trên tệp thật, không khóa chân.**
+
+*Mã nguồn mở · Lưu trên máy · Python thuần chuẩn (không cần cài thêm thư viện) · Dùng ngay trong Antigravity, Codex, Claude Code, Cursor & OpenCode.*
 
 [![CI](https://img.shields.io/github/actions/workflow/status/minseane/arborgraft/ci.yml?style=flat-square&label=CI)](https://github.com/minseane/arborgraft/actions/workflows/ci.yml)
-![Python 3.11–3.15](https://img.shields.io/badge/Python-3.11%E2%80%933.15%20stdlib-3776AB?style=flat-square&logo=python&logoColor=white)
-![0 Thư Viện Ngoài](https://img.shields.io/badge/Dependencies-Zero-2EA44F?style=flat-square)
-![89 Skill OSS](https://img.shields.io/badge/Verified%20Skills-89%20OSS-6F42C1?style=flat-square)
+![Python 3.11–3.15](https://img.shields.io/badge/Python-3.11%E2%80%933.15%20stdlib-0F7652?style=flat-square&logo=python&logoColor=white)
+![0 Thư Viện Ngoài](https://img.shields.io/badge/Dependencies-Zero-15803D?style=flat-square)
+![89 Kỹ Năng OSS](https://img.shields.io/badge/Verified%20Skills-89%20OSS-0F766E?style=flat-square)
 ![Giấy phép: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
 
-[Vì sao](#vì-sao-dùng-arborgraft) · [Chạy nhanh](#chạy-nhanh) · [Tính năng](#tính-năng) · [CLI](#lệnh-cli) · [FAQ](#câu-hỏi-thường-gặp) · [Hướng dẫn](user-guide.vi.md) · [English](../README.md)
+[Vì sao dùng?](#-vì-sao-cần-arborgraft) · [Trước & Sau](#-khác-biệt-nhìn-thấy-ngay-trên-kết-quả) · [Chạy nhanh 60s](#-chạy-nhanh-trong-60-giây) · [Tính năng](#-tính-năng-nổi-bật) · [Cách vận hành](#-cách-arborgraft-vận-hành) · [Lưu ý quan trọng](#-lưu-ý-quan-trọng-khi-dùng) · [FAQ](#-câu-hỏi-thường-gặp) · [Hướng dẫn (PDF VI)](QUICK_START_VI.pdf) · [PDF EN](QUICK_START_EN.pdf) · [English](../README.md)
+
+> 📘 **Hướng dẫn nhanh (PDF):** [Tiếng Việt (`docs/QUICK_START_VI.pdf`)](QUICK_START_VI.pdf) · [English (`docs/QUICK_START_EN.pdf`)](QUICK_START_EN.pdf) — đọc ngay trên GitHub hoặc tải về thả thẳng vào khung chat AI để trợ lý dẫn từng bước.
 
 </div>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/workflow-hero-vi-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/workflow-hero-vi.svg" />
-    <img alt="Lõi dùng chung, dự án riêng và thành phẩm có thể bàn giao độc lập" src="assets/workflow-hero-vi.svg" width="100%" />
-  </picture>
-</p>
+---
 
-## Vì sao dùng ArborGraft
+## 💡 Vì sao cần ArborGraft?
 
-Bạn nhờ AI kiểm một bảng hàng tồn. Phiên trước đã xác nhận một mặt hàng hết sạch, phiên sau lại coi số 0 là ô chưa kiểm. Nếu cộng luôn hàng trả nhầm quy ước, báo cáo trông gọn nhưng số liệu sai.
+Nhờ AI trả lời một câu hỏi ngắn thì rất dễ. Nhưng giao nó làm một công cụ chạy trên máy — hoặc theo dự án dài nhiều phiên chat — hầu hết mọi người đều vấp đúng bốn chuyện này:
 
-ArborGraft giúp AI giữ lại quyết định cần nhớ, đối chiếu thành phẩm thật trước khi làm tiếp và biết lúc nào nên hỏi bạn.
+- **Tự bịa quy tắc với dữ liệu lộn xộn:** Mã hàng `001` bị gộp thành `1`, số `0` đã kiểm bị coi là ô trống, hàng trả bị trừ tồn hai lần.
+- **Đẻ ra tệp rác dù bạn chỉ muốn hỏi ý:** Chỉ xin xem thử một ví dụ trong chat nhưng AI lại tự tạo cả thư mục dự án dở dang.
+- **Mở chat mới là quên sạch việc hôm qua:** Điều vừa chốt ở phiên trước biến mất, tệp gốc có nguy cơ bị ghi đè không báo trước.
+- **Việc nhỏ mà bắt thủ tục rườm rà:** Một công cụ vài chục dòng không nên phải qua nhiều vòng duyệt cứng nhắc hay tệp theo dõi phức tạp.
 
-| Bạn muốn | AI nên làm gì |
-|---|---|
-| Hỏi cách xử lý | Giải thích ngay |
-| Xem ví dụ | Đưa mẫu trong chat, không tạo dự án |
-| Làm công cụ nhỏ chạy trên máy, đã rõ quyền | Tạo, chạy thử và giao trong cùng lượt |
-| Tiếp quản ứng dụng cũ | Đọc hiện trạng trước, gom các điểm cần quyết định để hỏi một lần |
+**ArborGraft** giữ mọi thứ gọn gàng và thực tế: nói bằng tiếng Việt tự nhiên, tự chọn đúng cỡ công việc, kiểm chứng trên dữ liệu thật và chỉ ghi lại ngắn gọn những quyết định quan trọng.
 
-## Chạy nhanh
+---
 
-Cài Python 3.11–3.15. Nếu đã tải bản ZIP, giải nén ra thư mục mới rồi mở thư mục chứa `wb.py`. Nếu dùng Git, chạy các lệnh sau.
+## ⚡ Khác biệt nhìn thấy ngay trên kết quả
+
+| ❌ Khi chưa dùng ArborGraft | ✅ Khi dùng ArborGraft |
+| :--- | :--- |
+| **Sai số âm thầm:** Gộp mã `001` với `1`, tự điền `0` vào ô trống, máy báo “Xong!” nhưng báo cáo sai. | **Kiểm tra thực tế trước:** Tách riêng mã có số 0 đầu, số `0` đã kiểm, ô trống và hàng trả để bạn đối chiếu ngay với bản gốc. |
+| **Ghi đè bản gốc hoặc đẻ tệp thừa:** Chưa cần vẫn tạo thư mục, sửa thẳng lên tệp nguồn không hỏi. | **Ranh giới rõ ràng:** Hỏi đáp nằm gọn trong chat. Thành phẩm ở thư mục riêng. Ghi đè, xóa hay gửi ra ngoài luôn dừng chờ bạn duyệt. |
+| **Đứt mạch giữa hai phiên chat:** Phiên sau quên điều đã chốt hoặc bám vào kế hoạch cũ đã lỗi thời. | **Nối phiên trung thực:** Xem tệp thật trên máy trước, đọc trí nhớ ngắn của dự án rồi tiếp đúng chỗ còn thiếu. |
+| **Thủ tục nặng cho việc cỏn con:** Phải duyệt đi duyệt lại trước khi nhận được một công cụ nhỏ. | **Đúng cỡ công việc:** Việc nhỏ rõ phạm vi được làm, chạy thử và giao ngay **trong 1 lượt**. Đổi lớn mới phản biện độc lập trước. |
+
+---
+
+## 🚀 Chạy nhanh trong 60 giây
+
+### 1. Nhờ AI kiểm tra Python và tải ArborGraft giúp bạn
+
+Mở **Antigravity, Codex, Claude Code, Cursor hoặc OpenCode** rồi gửi nguyên câu này:
+
+> Kiểm tra giúp mình máy đã có Python 3.11–3.15 chưa. Tải ArborGraft từ <https://github.com/minseane/arborgraft>, giải nén vào thư mục gọn rồi xác nhận đã sẵn sàng dùng.
+
+<details>
+<summary><strong>Muốn tự tải bằng ZIP hoặc Git?</strong></summary>
+
+Tải tệp `arborgraft-v*.zip` mới nhất tại [GitHub Releases](https://github.com/minseane/arborgraft/releases/latest), giải nén ra thư mục gọn như `arborgraft`, rồi mở thư mục đó trong trợ lý AI. Hoặc dùng Git:
 
 ```sh
 git clone https://github.com/minseane/arborgraft.git
@@ -48,109 +67,159 @@ cd arborgraft
 python -B wb.py doctor
 ```
 
-Mở thư mục này trong trợ lý lập trình bạn đang dùng. Nếu trợ lý chưa tự đọc hướng dẫn, chỉ cho nó [tệp bắt đầu](../AGENTS.md).
+</details>
 
-> Cho tôi xem thử một bảng kiểm kho. Chỉ đưa mẫu ngay trong chat.
+Mở thư mục vừa giải nén trong trợ lý AI rồi mô tả việc bạn muốn làm bằng tiếng Việt tự nhiên.
 
-Khi muốn làm thật, bạn có thể nói thẳng.
+### 2. Mở mới hoặc tiếp nhận dự án với `NEW` (`/arborgraft-new` hoặc nói tự nhiên)
 
-> Tạo công cụ mới tên stock-check, chạy trên máy, đọc CSV. Giữ nguyên mã hàng, đánh dấu ô chưa đếm, không sửa bản gốc. Tự tạo dữ liệu mẫu và chạy thử giúp tôi.
+Bạn không cần nhớ tên phân loại dự án — **AI sẽ tự chọn đúng loại hướng dẫn nghề** dựa trên sản phẩm bạn muốn làm. Chỉ cần nêu những ý bạn biết; các chi tiết dễ đổi AI tự chọn mặc định an toàn:
 
-Có thể dùng `/arborgraft-new` nếu ứng dụng hỗ trợ. Bạn không cần nhớ lệnh này để giao việc.
+- **Tạo dự án mới:** nêu mục tiêu/thành phẩm, mẫu dữ liệu (nếu có), giới hạn máy/định dạng và quy tắc cấm sai. Việc nhỏ rõ quyền được làm, chạy thử và giao ngay **trong 1 lượt** (không duyệt lặp 2 lần).
+- **Tiếp nhận dự án đang làm dở:** trỏ đúng thư mục, nêu quy ước/ghi chú cũ cần giữ và phần đang chạy ổn cấm phá. AI khảo sát chỉ đọc trước rồi gửi **1 khung tóm tắt ngắn dễ hiểu** chờ bạn duyệt trước khi sửa.
 
-### Đọc kết quả thế nào?
+**Thử ví dụ trong chat trước (không tạo tệp):**
 
-| Mã | Số lượng | Diễn giải |
-|---|---:|---|
-| 001 | 12 | Còn 12 cuốn sổ |
-| 1 | 0 | Mã khác, đã kiểm và hết hàng |
-| 012 | | Chưa có số đếm |
-| 013 | −3 | Cần biết ba món hàng trả đã được tính vào tồn chưa |
+> Cho mình xem thử bảng kiểm kho: mã 001 và 1 là hai mặt hàng khác nhau, số 0 là đã kiểm hết hàng, ô trống là chưa đếm, −3 là hàng trả. Chỉ đưa mẫu trong chat.
 
-Thử mở báo cáo và tìm riêng hai mã đầu. Công cụ có thể chạy xong mà vẫn gộp nhầm chúng nếu đọc cột mã thành số.
+**Tạo công cụ thật chạy trên máy trong một lượt:**
 
-## Tính năng
+> `/arborgraft-new` stock-check: công cụ đọc CSV offline. Giữ nguyên mã hàng dạng chữ, đánh dấu ô trống và hàng trả, không sửa tệp gốc, tự chạy thử trên dữ liệu mẫu giúp mình.
 
-- **Chạy ngay trên máy.** Lõi dùng thư viện chuẩn Python. Không cần Docker hay khóa API riêng để chạy lệnh cục bộ.
-- **Dùng trợ lý quen thuộc.** Nếu dùng Antigravity, xem [cách mở đúng thư mục](adapters/antigravity.md).
-- **Tìm kỹ năng.** Mô tả việc cần làm và đối chiếu nội dung kỹ năng trước khi dùng.
-- **Nối phiên.** Ghi ngắn gọn những điều còn hiệu lực. Khi quay lại, xem thành phẩm trên đĩa trước.
-- **Kiểm theo rủi ro.** Việc nhỏ có thể thử ngay. Đổi kiến trúc lớn cần người độc lập phản biện và chủ dự án duyệt.
-- **Giữ riêng dữ liệu.** Trước khi gửi ra ngoài, kiểm đúng nội dung, nơi nhận và quyền gửi.
+**Hoặc tiếp nhận dự án cũ an toàn:**
 
-### Năm hướng dẫn theo loại việc
+> Khảo sát thư mục `invoice-check` cũ trước. Giữ nguyên quy tắc mã nhà cung cấp và mẫu báo cáo, rồi tóm tắt phương án thêm kiểm tra dòng trống cuối tệp trước khi sửa.
 
-| Hướng dẫn | Lỗi cần tránh |
-|---|---|
-| [Công cụ phần mềm](../presets/software-tool.md) | Đánh mất số 0 đầu mã đơn |
-| [Tự động hóa](../presets/automation.md) | Chạy lại giữa chừng, tạo hai bản giống nhau |
-| [Ứng dụng máy tính hoặc web](../presets/desktop-web-app.md) | Mất dữ liệu đang nhập khi rớt mạng |
-| [Nghiên cứu](../presets/research.md) | So hai phương án trên hai bộ mẫu khác nhau |
-| [Quy trình chuyên môn](../presets/domain-workflow.md) | Áp quy ước của kho cũ cho kho mới |
+*Mẹo: Nói tiếng Việt tự nhiên là đủ — `/arborgraft-new` chỉ là lệnh tắt tùy chọn.*
 
-### Thư mục mới có gì?
+### Đọc kết quả thế nào cho chuẩn?
 
-```text
-workspaces/
-└── stock-check/
-    ├── STATE.md
-    └── deliverables/
-```
+| Mã hàng | Số lượng | Diễn giải đúng ngoài đời |
+| :--- | ---: | :--- |
+| `001` | `12` | Còn 12 cuốn sổ mã `001` |
+| `1` | `0` | Một mã **khác**, đã kiểm và hết hàng |
+| `012` | *(trống)* | Chưa có số đếm — cần kiểm lại |
+| `013` | `−3` | Hàng khách trả — cần biết đã tính vào tồn chưa trước khi cộng |
 
-Lệnh tạo dự án chỉ chuẩn bị chỗ làm. AI viết và chạy thử công cụ rồi đặt thành phẩm trong `deliverables/`. Tệp `STATE.md` giữ những quyết định cần cho lần sau. Chỉ thêm `SCARS.md` khi gặp bài học có thể dùng lại.
+Thử tìm riêng hai mã đầu trong báo cáo. Công cụ vẫn có thể báo “chạy thành công” dù đã gộp nhầm mã nếu đọc cột mã thành số.
 
-Khi nhiều người cùng sửa, nên chia thư mục làm việc và giao một người ghép kết quả. Xem thêm [cách tổ chức công việc](execution-rhythm.md) và [triết lý thiết kế](project-profile.md).
+---
 
-## Lệnh CLI
+## ✨ Tính năng nổi bật
 
-Mở cửa sổ dòng lệnh tại thư mục chứa `wb.py`. Với mỗi dòng dưới đây, đặt `python -B wb.py` trước phần lệnh.
+- **Lõi Python thuần — 0 thư viện ngoài:** Mọi kiểm tra cục bộ chạy offline, không cần Docker, không cần khóa API trả phí.
+- **Dùng trợ lý quen thuộc:** Sẵn sàng cho Antigravity, Codex, Claude Code, Cursor và OpenCode.
+- **89 kỹ năng mã nguồn mở đã kiểm:** Giấy phép thoáng (`MIT` / `Apache-2.0`), không bắt buộc cài tiện ích ngoài hay máy chủ riêng. Trợ lý tự tìm và kiểm tra khi cần.
+- **Giao tiếp dễ hiểu:** Báo kết quả thật, nói thẳng giới hạn và gom gọn câu hỏi — không ném thuật ngữ kỹ thuật khó hiểu vào chat.
+- **Nối phiên không quên việc:** Quay lại sau vài ngày và mở chat mới, trợ lý tự xem tệp thành phẩm thật trước để không làm lại phần đã xong.
+- **Sở hữu 100% thành phẩm:** Mọi thứ làm ra đều chạy độc lập, dùng riêng hay thương mại đều thoải mái, không khóa chân.
 
-| Lệnh | Dùng để |
-|---|---|
-| `doctor` | Kiểm tra môi trường |
+### 5 hướng dẫn nghề có sẵn
+
+| Hướng dẫn | Phù hợp với | Lỗi điển hình giúp tránh |
+| :--- | :--- | :--- |
+| [Công cụ phần mềm](../presets/software-tool.md) | Công cụ dòng lệnh, lọc CSV/bảng | Mất số 0 đầu mã, ghi đè tệp gốc |
+| [Tự động hóa](../presets/automation.md) | Xử lý tệp hàng loạt theo lô | Chạy lại giữa chừng tạo bản trùng |
+| [Ứng dụng máy tính hoặc web](../presets/desktop-web-app.md) | Ứng dụng có giao diện | Mất dữ liệu đang nhập khi lỗi mạng |
+| [Nghiên cứu](../presets/research.md) | So sánh phương án, đo thử | So hai cách làm trên hai bộ mẫu khác nhau |
+| [Quy trình chuyên môn](../presets/domain-workflow.md) | Biên tập, nghiệp vụ đặc thù | Áp quy ước khách cũ sang khách mới |
+
+---
+
+## 🔄 Cách ArborGraft vận hành
+
+Mở rõ ràng bằng **`NEW`** (`/arborgraft-new` hoặc nói tự nhiên). Câu hỏi nằm gọn trong chat, việc nhỏ rõ phạm vi xong ngay **trong 1 lượt**, còn dự án thật hoặc thay đổi lớn đi qua **5 bước tinh giản**:
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/workflow-hero-vi-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/workflow-hero-vi.svg" />
+    <img alt="Cách vận hành ArborGraft: nền dùng chung, dải khởi đầu NEW (chat, việc nhỏ 1 lượt, dự án lớn 5 bước tinh giản) và 3 cam kết đầu ra" src="assets/workflow-hero-vi.svg" width="100%" />
+  </picture>
+</p>
+
+| Bước | Việc làm thực tế | Khi nào dừng hỏi |
+| :--- | :--- | :--- |
+| **1. Khảo sát & thử mẫu nhỏ** | Đọc tệp thật, mục tiêu và giới hạn; thử một ca nhỏ đại diện trước khi chốt thiết kế. | Chỉ khi thiếu dữ kiện làm đổi kết quả. |
+| **2. Kế hoạch & phản biện** | Với việc lớn: nêu rõ phương án, ca lỗi, đường quay lui và phản biện độc lập. | Bỏ qua ở việc nhỏ. Việc lớn chờ bạn duyệt 1 lần. |
+| **3. Xây dựng gọn gàng** | Làm từng phần rõ ranh giới. Nếu làm song song, tách vùng sửa riêng và giao một đầu mối ghép. | Không bao giờ tự ghi đè tệp gốc. |
+| **4. Kiểm chứng thật** | Thử trên dữ liệu thật, ca phản ví dụ và phần liên quan chịu ảnh hưởng — soi báo cáo cạnh bản gốc. | Báo thẳng giới hạn nếu thiếu công cụ. |
+| **5. Bàn giao & đúc kết** | Trình bày dễ hiểu. Lưu quyết định chính trong trí nhớ ngắn và chỉ giữ những lỗi hay lặp lại. | Gửi ra ngoài / phát hành luôn chờ bạn duyệt. |
+
+---
+
+## ⚠️ Lưu ý quan trọng khi dùng
+
+- **Riêng tư — lõi chạy tại máy khác ứng dụng AI:** Các kiểm tra của ArborGraft chạy hoàn toàn offline, nhưng ứng dụng AI bạn dùng có thể gửi ngữ cảnh chat lên máy chủ của nhà cung cấp. Hãy kiểm tra cài đặt riêng tư trước khi mở dữ liệu nhạy cảm.
+- **Rủi ro thật luôn hỏi trước:** Ghi đè bản gốc, xóa dữ liệu, cài gói mới, phát sinh chi phí, đổi kiến trúc lớn hay gửi dữ liệu ra ngoài đều phải dừng chờ bạn đồng ý rõ ràng.
+- **Mỗi dự án 1 phiên sửa cùng lúc:** Tránh mở hai khung chat cùng chỉnh sửa một thư mục dự án. Làm song song nhiều dự án khác nhau thì hoàn toàn thoải mái.
+- **Nâng cấp an toàn:** Cập nhật ArborGraft không bao giờ tự ghi đè dự án hay cài đặt cá nhân của bạn. Hãy sao lưu trước và xem [hướng dẫn nâng cấp](../UPGRADE.md).
+- **Sở hữu 100% thành phẩm:** Công cụ và tệp làm ra thuộc hoàn toàn về bạn, dùng riêng hay thương mại đều không cần đính kèm ArborGraft.
+
+---
+
+## ❓ Câu hỏi thường gặp
+
+<details>
+<summary><strong>Chạy trên máy thì trợ lý AI có gửi dữ liệu ra ngoài không?</strong></summary>
+
+Các kiểm tra của ArborGraft chạy hoàn toàn offline. Tuy nhiên, ứng dụng AI bạn dùng có thể gửi ngữ cảnh chat lên máy chủ của nhà cung cấp. Hãy kiểm tra cài đặt riêng tư của ứng dụng trước khi mở dữ liệu nhạy cảm.
+</details>
+
+<details>
+<summary><strong>Tôi không biết lập trình có dùng được không?</strong></summary>
+
+Được. Bạn chỉ cần mô tả việc muốn làm bằng tiếng Việt tự nhiên; trợ lý AI sẽ tự tạo thư mục, chạy kiểm tra và báo lại kết quả dễ hiểu.
+</details>
+
+<details>
+<summary><strong>Có tiếp tục dự án cũ được không mà không cần làm lại từ đầu?</strong></summary>
+
+Có. Trỏ đúng thư mục và nhờ AI khảo sát chỉ đọc trước. Dự án cũ giữ nguyên trên đĩa và không bị tự động viết lại.
+</details>
+
+<details>
+<summary><strong>Có bắt buộc dùng mô hình AI cụ thể, cài tiện ích ngoài hay trả phí API không?</strong></summary>
+
+Không. Lõi ArborGraft không yêu cầu bất kỳ thứ nào trong số đó. Một số kỹ năng hoặc tích hợp tùy chọn có điều kiện riêng — hãy kiểm tra trước khi dùng.
+</details>
+
+<details>
+<summary><strong>Tôi có thể giữ kín hoặc thương mại hóa sản phẩm làm ra không?</strong></summary>
+
+Được. Thành phẩm làm ra thuộc 100% về bạn. Khi phân phối, chỉ cần kiểm tra quyền sử dụng dữ liệu đầu vào và các thư viện ngoài bạn tự chọn thêm vào.
+</details>
+
+---
+
+<details>
+<summary><strong>🛠️ Tài liệu chuyên sâu &amp; Dành cho Nhà phát triển (Lệnh CLI &amp; Kiểm tra)</strong></summary>
+
+### Lệnh CLI
+
+Mở cửa sổ dòng lệnh tại thư mục chứa `wb.py`. Thêm `--json` trước tên lệnh nếu cần dữ liệu cho script.
+
+| Lệnh sau `python -B wb.py` | Công dụng |
+| :--- | :--- |
+| `doctor` | Kiểm tra Python và môi trường làm việc |
 | `doctor --check-workspaces` | Kiểm tình trạng các thư mục dự án khi cần |
-| `project list` | Tìm dự án đang làm |
-| `project create stock-check --type software-tool` | Tạo thư mục mới nếu tên chưa dùng |
-| `route "validate tabular data"` | Chọn `data-cleaning` để kiểm bảng tồn kho |
-| `search "review"` | So sánh kỹ năng có sẵn |
-| `load qa-funnel` | Kiểm mã băm và trả đường dẫn để mở tệp. Bản JSON có thêm nội dung mã hóa Base64 |
+| `project list` | Liệt kê dự án đang làm (đọc được cả thư mục 1.x cũ) |
+| `project create stock-check --type software-tool` | Tạo thư mục dự án mới |
+| `route "validate tabular data"` | Chọn `data-cleaning` cho ví dụ bảng tồn kho |
+| `search "review"` | So sánh các kỹ năng có sẵn, không tự chọn bừa |
+| `load qa-funnel` | Kiểm mã băm và trả đường dẫn để mở tệp (JSON có thêm Base64) |
 | `lint --research stock-check` | Chỉ chạy khi đã có `workspaces/stock-check/research/` để dò dấu hiệu lộ dữ liệu |
-| `verify-core --portable` | Kiểm bộ công cụ trước khi phân phối |
+| `verify-core --portable` | Kiểm toàn bộ bộ công cụ trước khi phân phối |
 
-Muốn kết quả dạng JSON, đặt `--json` sau `wb.py` và trước tên lệnh. [Hướng dẫn sử dụng](user-guide.vi.md) có ví dụ từng bước.
+- **Tài liệu kỹ thuật:** [AGENTS.md](../AGENTS.md) · [Hướng dẫn sử dụng](user-guide.vi.md) · [Nhịp làm việc](execution-rhythm.md) · [Chuẩn khởi tạo NEW](new-onboarding.md) · [Triết lý thiết kế](project-profile.md) · [Antigravity Adapter](adapters/antigravity.md)
+- **Bảo trì & đóng góp:** [UPGRADE.md](../UPGRADE.md) · [CHANGELOG.md](../CHANGELOG.md) · [Hướng dẫn đóng góp](publishing/two-way-exchange-guide.vi.md) · [SECURITY.md](../SECURITY.md)
 
-## Cập nhật và đóng góp
-
-Đọc [những thay đổi](../CHANGELOG.md) và [cách nâng cấp an toàn](../UPGRADE.md) trước khi thay bản đang dùng.
-
-Khi báo lỗi, gửi ví dụ nhỏ nhất tái hiện được sau khi bỏ tên riêng và dữ liệu thật. Xem [hướng dẫn đóng góp](publishing/two-way-exchange-guide.vi.md) và [cách báo lỗi bảo mật](../SECURITY.md).
-
-## Câu hỏi thường gặp
-
-<details>
-<summary><strong>Chạy trên máy thì dữ liệu có ra ngoài không?</strong></summary>
-
-Trợ lý AI của bạn có thể gửi ngữ cảnh lên dịch vụ riêng. Kiểm tra cài đặt của ứng dụng trước khi mở dữ liệu nhạy cảm.
 </details>
 
-<details>
-<summary><strong>Có tiếp tục dự án cũ được không?</strong></summary>
+---
 
-Có. Chỉ đúng thư mục và yêu cầu AI khảo sát trước. Kiểm tra tệp đã xong và những quyết định còn hiệu lực trước khi giao sửa. Xem [cách tiếp quản](new-onboarding.md).
-</details>
+## 📄 Giấy phép & Quyền sở hữu thành phẩm
 
-<details>
-<summary><strong>Có phải thuê thêm dịch vụ hoặc cài MCP không?</strong></summary>
+ArborGraft dùng [giấy phép MIT](../LICENSE). Bộ 89 kỹ năng gồm 3 kỹ năng của xưởng và 86 kỹ năng mã nguồn mở từ 16 kho nguồn. Xem [nguồn và giấy phép từng phần](../THIRD_PARTY_LICENSES.md).
 
-Lõi chạy được riêng. Một số kỹ năng cần ứng dụng khác. Nên kiểm tra quyền và chi phí của từng dịch vụ trước khi dùng.
-</details>
-
-<details>
-<summary><strong>Tôi có thể giữ kín sản phẩm để kinh doanh không?</strong></summary>
-
-Bạn có thể đóng gói sản phẩm riêng. Khi phân phối, kiểm tra quyền với dữ liệu gốc, nội dung tạo ra, các thư viện và phần mã bạn đưa kèm.
-</details>
-
-## Giấy phép và ghi nhận
-
-ArborGraft dùng [giấy phép MIT](../LICENSE). Bộ 89 kỹ năng gồm 3 kỹ năng của xưởng và 86 kỹ năng từ 16 kho mã nguồn mở. Xem [nguồn và giấy phép từng phần](../THIRD_PARTY_LICENSES.md).
+Thành phẩm tạo bằng ArborGraft thuộc hoàn toàn về bạn — không bị ràng buộc hay cần đính kèm lõi ArborGraft khi sử dụng.

@@ -1,46 +1,65 @@
 <div align="center">
 
-# ArborGraft — Governed, Self-Evolving Agentic Project Workbench
+<p align="center">
+  <img alt="ArborGraft — Turn your AI coding assistant into a reliable local project workbench" src="docs/assets/arborgraft-cover-banner.png" width="100%" />
+</p>
 
-**ArborGraft — The Governed Self-Evolving Universal Agentic Project Workbench** *(formerly `APWU`)*
-*"Borrow the best. Build the missing. Prune the excess. Evolve with evidence."*
+# ArborGraft
 
-*Describe the job, check the result locally and pick up where the last session left off. Five practical project guides and 89 open-source skills run alongside a standard-library Python core.*
+**Turn your AI coding assistant into a reliable local project workbench — plain language, real file checks, and zero lock-in.**
+
+*Open-source · Local-first · Pure Python standard library (zero extra packages) · Works in Antigravity, Codex, Claude Code, Cursor & OpenCode.*
 
 [![CI](https://img.shields.io/github/actions/workflow/status/minseane/arborgraft/ci.yml?style=flat-square&label=CI)](https://github.com/minseane/arborgraft/actions/workflows/ci.yml)
-![Python 3.11–3.15](https://img.shields.io/badge/Python-3.11%E2%80%933.15%20stdlib-3776AB?style=flat-square&logo=python&logoColor=white)
-![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-2EA44F?style=flat-square)
-![Bundled Skills: 89](https://img.shields.io/badge/Verified%20Skills-89%20OSS-6F42C1?style=flat-square)
+![Python 3.11–3.15](https://img.shields.io/badge/Python-3.11%E2%80%933.15%20stdlib-0F7652?style=flat-square&logo=python&logoColor=white)
+![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-15803D?style=flat-square)
+![Bundled Skills: 89](https://img.shields.io/badge/Verified%20Skills-89%20OSS-0F766E?style=flat-square)
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
 
-[Why ArborGraft](#why-arborgraft) · [Quick Start](#quick-start) · [Features](#features) · [CLI](#cli-reference) · [FAQ](#faq) · [User Guide](docs/user-guide.md) · [Tiếng Việt](docs/readme.vi.md)
+[Why ArborGraft](#-why-arborgraft) · [Before & After](#-before--after--what-changes-immediately) · [Quick Start](#-quick-start-in-60-seconds) · [Features](#-key-features) · [How It Works](#-how-arborgraft-works) · [Important Notes](#-important-notes--safety-boundaries) · [FAQ](#-faq) · [Guide (PDF EN)](docs/QUICK_START_EN.pdf) · [PDF VI](docs/QUICK_START_VI.pdf) · [Tiếng Việt](docs/readme.vi.md)
+
+> 📘 **Quick Start Guide (PDF):** [English (`docs/QUICK_START_EN.pdf`)](docs/QUICK_START_EN.pdf) · [Tiếng Việt (`docs/QUICK_START_VI.pdf`)](docs/QUICK_START_VI.pdf) — read right on GitHub, or download and drop straight into your AI chat for step-by-step guidance.
 
 </div>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/workflow-hero-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="docs/assets/workflow-hero.svg" />
-    <img alt="Shared guidance, separate workspaces and a standalone product" src="docs/assets/workflow-hero.svg" width="100%" />
-  </picture>
-</p>
+---
 
-## Why ArborGraft
+## 💡 Why ArborGraft
 
-You ask for an offline checker. The assistant gives you a plan, forgets the meaning of an empty field on the next turn, then replaces a file you wanted to keep.
+Asking an AI assistant to answer a quick question is easy. Getting it to build a trustworthy local tool — or carry a real project across multiple chats — usually breaks down in the same four ways:
 
-ArborGraft gives the assistant a place to put the result, a short record of the decisions that matter and examples of mistakes to check. The user sets the goal and decides what can change.
+- **It guesses rules on messy data:** Item code `001` gets turned into `1`, a verified `0` gets treated as blank, and negative returns get subtracted twice.
+- **It creates clutter when you only wanted an idea:** You ask for a quick example and end up with a half-finished folder full of extra scripts.
+- **It forgets yesterday’s decisions:** Open a fresh chat next week and the assistant silently undoes an exception you already approved — or overwrites your original file.
+- **Heavy frameworks get in the way of small jobs:** Simple offline tasks shouldn’t require endless approval gates, extra tracking files, or a new platform to learn.
 
-| Ask for | Expect |
-|---|---|
-| An answer | A direct explanation |
-| An example | A sample in chat, with no new project |
-| A small, authorized local tool | A working result and a real check in the same exchange |
-| Work on an existing app | An inspection before edits, with open decisions grouped together |
+**ArborGraft** keeps things calm and practical: ask in everyday language, right-size the work automatically, test on real files, and keep only a short note of decisions that matter.
 
-## Quick Start
+---
 
-Use Python 3.11–3.15. Download an archive and open the extracted folder, or use Git.
+## ⚡ Before & After — What Changes Immediately
+
+| ❌ Without ArborGraft | ✅ With ArborGraft |
+| :--- | :--- |
+| **Silent data bugs:** Merges item `001` and `1`, fills blank counts with `0`, reports “Done!” while the numbers are wrong. | **Real-world checks first:** Flags leading zeros, verified zeros, blanks, and returns so you inspect actual output beside the input. |
+| **Overwritten originals or stray folders:** Creates files when you just asked a question, or replaces source data without asking. | **Clear boundaries:** Questions stay in chat. Output lives in its own clean folder. Overwrite, delete, or upload always pauses for your yes. |
+| **Context lost between chats:** Next session forgets decisions or replays outdated plans from memory. | **Short, honest resume:** Checks your actual saved files first, then reads short project memory and continues right where you stopped. |
+| **Heavy ceremony for tiny tools:** Endless approvals and bloated workflows before you get a 30-line helper. | **Right-sized speed:** Small authorized offline jobs are built, tested, and delivered in **one turn**. Big changes get independent review first. |
+
+---
+
+## 🚀 Quick Start in 60 Seconds
+
+### 1. Ask your AI to check Python and download ArborGraft
+
+Open **Antigravity, Codex, Claude Code, Cursor, or OpenCode** and paste this message:
+
+> Check if my computer has Python 3.11–3.15. Download ArborGraft from <https://github.com/minseane/arborgraft>, unzip it into a clean folder, and confirm it is ready to use.
+
+<details>
+<summary><strong>Prefer downloading by ZIP or Git yourself?</strong></summary>
+
+Download the latest `arborgraft-v*.zip` from [GitHub Releases](https://github.com/minseane/arborgraft/releases/latest), extract it to a short folder like `arborgraft`, and open that folder in your AI assistant. Or clone with Git:
 
 ```sh
 git clone https://github.com/minseane/arborgraft.git
@@ -48,109 +67,159 @@ cd arborgraft
 python -B wb.py doctor
 ```
 
-Open this folder in your AI coding assistant. If needed, ask it to read [AGENTS.md](AGENTS.md).
+</details>
 
-> Show me which rows need review in a stock report. Keep this example in chat.
+Open the unzipped folder in your AI assistant and describe what you want in plain language.
 
-Then try an actual project.
+### 2. Start or take over a project with `NEW` (`/arborgraft-new` or plain chat)
 
-> Create a new offline tool in stock-check. It should read a CSV, keep item codes as text, flag blank counts and leave the original untouched. Run it on sample data.
+You never need to remember project categories — **your AI picks the closest project guide automatically**. Share only what you know; reversible details get safe defaults:
 
-You can use `/arborgraft-new` when supported. Plain language works too.
+- **Starting a new project:** state the goal and output, a small sample input (if any), device/format limits, and rules that must not be broken. Small authorized offline jobs are built, tested, and delivered in **one turn** (no double approval).
+- **Taking over an existing project:** point to the folder, mention existing notes or rules to keep, and state what already works or is published. Your AI inspects read-only first and shares **one short plain summary** before editing.
 
-### What a useful result looks like
+**Try a sample in chat first (no folder created):**
 
-| Code | Count | Interpretation |
-|---|---:|---|
-| 001 | 12 | Twelve units |
-| 1 | 0 | A separate item with a verified zero |
-| 012 | | The count is still missing |
-| 013 | −3 | Ask whether these returns are already included |
+> Show me which rows need review in a stock report. Keep item codes as text, treat 0 as verified, blank as uncounted, and -3 as returns. Keep this example in chat.
 
-If the checker combines the first two codes, a successful exit still leaves a stock error. Inspect its report alongside the input.
+**Start a real offline tool in one turn:**
 
-## Features
+> `/arborgraft-new` stock-check: offline CSV checker. Read a CSV, keep item codes as text, flag blank counts and returns, leave the original untouched, and run it on sample data.
 
-- **Local processing.** The built-in CLI runs without Docker, a paid API or extra Python packages.
-- **Portable guidance.** Use your existing assistant. The [Antigravity guide](docs/adapters/antigravity.md) covers host-specific setup.
-- **Skill discovery.** Look up a task in everyday language and check the selected skill's integrity before relying on it.
-- **Project continuity.** Keep a brief state file and check the real output before continuing.
-- **Review by impact.** Test a small change directly. Get independent criticism and owner approval for major designs.
-- **Privacy.** Keep local preferences separate. Review the exact material and get permission before sending it outside.
+**Or take over an existing folder safely:**
 
-### Choose a guide by the job
+> Inspect my existing `invoice-check` folder first. Keep the current supplier-code rule and report layout, then summarize your plan to add a blank-line check before editing.
 
-| Guide | Example |
-|---|---|
-| [Software tool](presets/software-tool.md) | Parse a CSV without losing leading zeros |
-| [Automation](presets/automation.md) | Resume a file operation without duplicating results |
-| [Desktop or web app](presets/desktop-web-app.md) | Recover an interrupted edit |
-| [Research](presets/research.md) | Compare search quality on the same sample |
-| [Domain workflow](presets/domain-workflow.md) | Preserve editorial exceptions across a batch |
+*Tip: Plain sentences work everywhere — `/arborgraft-new` is optional.*
 
-### What the workbench creates
+### What a good result catches
 
-```text
-workspaces/
-└── stock-check/
-    ├── STATE.md
-    └── deliverables/
-```
+| Code | Count | What it really means |
+| :--- | ---: | :--- |
+| `001` | `12` | Twelve units of item `001` |
+| `1` | `0` | A **different** item with a verified zero |
+| `012` | *(blank)* | Not counted yet — needs a check |
+| `013` | `−3` | Returns — ask whether they are already included before summing |
 
-Creation sets up the folder. The assistant builds and tests the requested product in it. Keep local decisions in `STATE.md`. A recurring problem may warrant an example in `SCARS.md`.
+If a script merges the first two rows, a “successful” run still hides a stock error. Always compare the report alongside the input.
 
-For larger changes, use a reviewed plan and separate working areas. Check the [working rhythm](docs/execution-rhythm.md) and [project profile](docs/project-profile.md) for the reasoning behind these choices.
+---
 
-## CLI reference
+## ✨ Key Features
 
-Run these commands from the folder containing `wb.py`. Choose a fresh name for a new project.
+- **100% pure Python core — zero extra packages:** Local checks run offline without Docker, paid APIs, or extra Python libraries.
+- **Works with the AI editor you already love:** Ready-to-use support for Antigravity, Codex, Claude Code, Cursor, and OpenCode.
+- **89 verified open-source skills included:** Permissive licenses (`MIT` / `Apache-2.0`), zero mandatory plugins or external servers. Your assistant finds and checks the right guide automatically when needed.
+- **Plain-language updates:** Clear results, real limits, and grouped questions — no confusing technical codes dumped in chat.
+- **Clean resume across chats:** Come back days later, open a fresh chat, and your assistant checks actual saved files first so finished work is never redone.
+- **100% output ownership:** Everything built for you runs independently — ship privately or commercially with zero lock-in.
+
+### Five Built-in Project Guides
+
+| Guide | Best for | Classic mistake it prevents |
+| :--- | :--- | :--- |
+| [Software tool](presets/software-tool.md) | Command utilities, CSV/data scripts | Losing leading zeros in IDs or overwriting inputs |
+| [Automation](presets/automation.md) | Batch pipelines, recurring file jobs | Duplicating outputs when resuming after an error |
+| [Desktop or web app](presets/desktop-web-app.md) | Local UIs & web apps | Losing unsaved edits during an interrupted save |
+| [Research](presets/research.md) | Benchmarks & comparisons | Comparing two options on mismatched samples |
+| [Domain workflow](presets/domain-workflow.md) | Editorial & specialist rules | Applying one client’s exceptions blindly to another |
+
+---
+
+## 🔄 How ArborGraft Works
+
+Start clearly with **`NEW`** (`/arborgraft-new` or plain chat). Questions stay in chat, small clear offline jobs finish in **one turn**, and real or high-impact projects follow **five streamlined steps**:
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/workflow-hero-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/workflow-hero.svg" />
+    <img alt="ArborGraft workflow: shared core, NEW onboarding strip (chat, 1-turn small job, or 5 streamlined steps), and 3 output guarantees" src="docs/assets/workflow-hero.svg" width="100%" />
+  </picture>
+</p>
+
+| Step | What happens | When it pauses |
+| :--- | :--- | :--- |
+| **1. Inspect & Sample** | Read actual inputs, goal, and limits; try a small real sample before choosing a design. | Only if key facts are missing. |
+| **2. Plan & Critique** | For big changes, outline options, failure cases, and rollback, then run an independent review. | Skipped for tiny jobs. Big changes wait for your 1 approval. |
+| **3. Build Cleanly** | Work in bounded slices. Parallel work uses separate work areas; one integrator merges. | Never overwrites originals silently. |
+| **4. Verify Real Output** | Test on real data, a counterexample, and affected parts — compare output beside the input. | Reports honest limits if a tool is missing. |
+| **5. Handoff & Learn** | Explain results plainly. Keep key decisions in short memory and save only recurring traps. | External upload, publish, or release waits for your yes. |
+
+---
+
+## ⚠️ Important Notes & Safety Boundaries
+
+- **Privacy — local engine vs cloud AI:** ArborGraft’s own checks run 100% offline on your computer, but your AI editor may send chat context to its cloud provider. Review your editor’s privacy settings before opening confidential files.
+- **Real risks always ask first:** Overwriting originals, deleting data, installing packages, spending money, major redesigns, or sending anything outside always pauses for explicit permission.
+- **One active edit per project:** Avoid running two chats that edit the exact same project folder at the same time. Working on separate projects in parallel is completely fine.
+- **Safe upgrades:** Updating ArborGraft never silently overwrites your existing projects or personal settings. Back up important work first and see the [upgrade guide](UPGRADE.md).
+- **100% output ownership:** Finished tools and files belong completely to you — private or commercial, with no ArborGraft runtime needed.
+
+---
+
+## ❓ FAQ
+
+<details>
+<summary><strong>Does running locally mean my AI assistant stays offline?</strong></summary>
+
+No. ArborGraft’s local checks run 100% offline, but your AI editor may send chat context to its cloud provider. Check your editor’s privacy settings before opening confidential files.
+</details>
+
+<details>
+<summary><strong>Do I need to know how to code or remember commands?</strong></summary>
+
+No. Describe what you want in plain language. Your assistant handles folder creation, file checks, and testing behind the scenes.
+</details>
+
+<details>
+<summary><strong>Can I take over an older project without starting over?</strong></summary>
+
+Yes. Point your assistant at the existing folder and ask for a read-only inspection first. Existing projects stay intact on disk and are never automatically rewritten.
+</details>
+
+<details>
+<summary><strong>Do I need a specific model, plugin, or paid API key?</strong></summary>
+
+No. The core requires none of these. Optional third-party integrations or skills may have their own prerequisites and fees — confirm them before use.
+</details>
+
+<details>
+<summary><strong>Can I ship a private or commercial product built with ArborGraft?</strong></summary>
+
+Yes. Outputs built with ArborGraft are 100% yours to package and distribute independently. Just check the licenses of your own inputs, content, and any external libraries you choose to include.
+</details>
+
+---
+
+<details>
+<summary><strong>🛠️ For Developers &amp; Power Users (CLI Reference, Technical Docs &amp; Verification)</strong></summary>
+
+### CLI Reference
+
+Run these commands from the folder containing `wb.py`. Put `--json` before a command for structured output.
 
 | Command after `python -B wb.py` | Purpose |
-|---|---|
-| `doctor` | Diagnose the local setup |
-| `doctor --check-workspaces` | Inspect workspace health when requested |
-| `project list` | Find active projects |
-| `project create stock-check --type software-tool` | Create a new workspace |
-| `route "validate tabular data"` | Select `data-cleaning` for the stock table |
-| `search "review"` | Compare available skills |
-| `load qa-funnel` | Verify the hash and show the file path. JSON also includes Base64-encoded bytes |
-| `lint --research stock-check` | Check for sensitive data only if `workspaces/stock-check/research/` already exists |
-| `verify-core --portable` | Check this installation before distributing changes |
+| :--- | :--- |
+| `doctor` | Diagnose Python and local workbench health |
+| `doctor --check-workspaces` | Inspect active workspaces when needed |
+| `project list` | Find active projects (including legacy 1.x folders) |
+| `project create stock-check --type software-tool` | Create a new workspace with starter files |
+| `route "validate tabular data"` | Select `data-cleaning` for the stock table example |
+| `search "review"` | Compare matching skills without auto-selecting one |
+| `load qa-funnel` | Verify the hash and show the file path (JSON adds Base64 bytes) |
+| `lint --research stock-check` | Scan for leaks **only if** `workspaces/stock-check/research/` already exists |
+| `verify-core --portable` | Run the full portable check before distributing changes |
 
-Put `--json` before the command to get structured output. For an assisted walkthrough see the [User Guide](docs/user-guide.md).
+- **Technical documentation:** [AGENTS.md](AGENTS.md) · [User Guide](docs/user-guide.md) · [Working Rhythm](docs/execution-rhythm.md) · [Onboarding Spec](docs/new-onboarding.md) · [Project Profile](docs/project-profile.md) · [Antigravity Adapter](docs/adapters/antigravity.md)
+- **Maintenance & contributing:** [UPGRADE.md](UPGRADE.md) · [CHANGELOG.md](CHANGELOG.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [Extension Guide](docs/extension-guide.md) · [SECURITY.md](SECURITY.md)
 
-## Updates and contributions
-
-Use the [upgrade guide](UPGRADE.md) to preserve local work and settings. See [what changed](CHANGELOG.md) before relying on an older command.
-
-To contribute, share a minimal example that exposes a real problem. Remove personal paths and input data first. Read [Contributing](CONTRIBUTING.md), [extension guidance](docs/extension-guide.md) and [Security](SECURITY.md).
-
-## FAQ
-
-<details>
-<summary><strong>Does offline processing mean my assistant stays offline?</strong></summary>
-
-Your host may send context to a provider. Check its settings before opening confidential data. Local CLI operations and remote AI sessions have different privacy boundaries.
 </details>
 
-<details>
-<summary><strong>Can I take over a project without starting over?</strong></summary>
+---
 
-Yes. Point the assistant to the existing directory and request an inspection first. Confirm the current output and any unresolved decisions. See [Taking over a project](docs/new-onboarding.md).
-</details>
+## 📄 License & Output Ownership
 
-<details>
-<summary><strong>Do I need a particular model, MCP server or API key?</strong></summary>
+ArborGraft is released under the [MIT License](LICENSE). The bundle includes 3 workbench skills and 86 third-party open-source skills from 16 upstream repositories. See [Third-party credits and licenses](THIRD_PARTY_LICENSES.md).
 
-The core needs none. Individual integrations can have their own requirements and fees. Confirm them before use.
-</details>
-
-<details>
-<summary><strong>Can I ship a private product?</strong></summary>
-
-You can package your output independently. Check the terms for the source material, generated content, dependencies and any code you redistribute.
-</details>
-
-## Credits and license
-
-ArborGraft is available under the [MIT License](LICENSE). The bundle includes three workbench skills and 86 third-party skills from 16 upstream repositories. See [Third-party credits and licenses](THIRD_PARTY_LICENSES.md).
+Outputs built with ArborGraft belong solely to you — with no ArborGraft runtime dependency or lock-in.

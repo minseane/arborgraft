@@ -8,8 +8,13 @@ Use `/arborgraft-new` for a project, or describe the job naturally. A host may r
 - **Small job** — “Create a local CSV checker in a new project named stock-check.” With clear rights, create it, implement and test it in one pass.
 - **Existing or high-impact work** — Read current files within scope. Find owners, expected output, previous decisions and limits. Ask together about genuine gaps. Keep unapproved actions paused.
 
-For a new project use `python -B wb.py project create stock-check --type software-tool` from the workbench root.
-Choose the closest preset by the output. Use `python -B wb.py project list` to find existing projects.
+## What helps you get a clean start
+Share only what you know — the assistant picks safe defaults for reversible details:
+- **Starting a new project:** state the goal and expected output, a small sample input (if any), your device or format limits, and any rule that must not be broken. Example: *“Create stock-check, read a CSV offline, keep item codes as text, flag blank counts and -3 returns, leave the original untouched.”*
+- **Taking over an existing project:** point to the folder, mention existing notes or rules to keep, and state what already works or is published and must stay intact. Example: *“Inspect invoice-check first; keep the existing supplier-code rule and report format, then add a blank-line check.”*
+
+## Automatic preset and skill choice
+The assistant picks the closest guide (`software-tool`, `automation`, `desktop-web-app`, `research`, or `domain-workflow`) from the output you want. You do not need to memorize `--type` names. When creating a new project, use `python -B wb.py project create stock-check --type software-tool` from the workbench root. Use `python -B wb.py project list` to find existing projects, and check `route` or `search` only when a bundled skill helps.
 Check for collisions before creating anything. A name collision calls for a different approved target or explicit takeover.
 No need for a cloud service or extra installation to set up the workbench. Optional utilities require an actual task need.
 If tools are unavailable, describe the exact unsupported step. A missing optional tool need not block local work.
@@ -19,6 +24,9 @@ A request to inspect a spreadsheet allows reading that spreadsheet. It does not 
 Before an external operation, identify the exact content and destination and obtain explicit approval. Also pause for deletion, overwrites, installation, cost, or a major design change.
 When choices affect the result, combine them into one question with examples. For example, two records can share a product code but belong to different stores.
 Suggest preserving both unless the user wants consolidation, and explain how that changes totals. Never infer permission from silence.
+
+## Short summary before editing (existing or high-impact work)
+After read-only inspection — and without adding a second gate to small authorized offline jobs — share one brief plain-language summary before editing: goal, files to change, working behavior to keep intact, proposed approach, and any grouped open questions with a recommended default. Wait for one clear approval.
 
 ## Existing projects
 Confirm the active project from real outputs. Read STATE.md, a relevant SCARS.md entry and prior notes if present.

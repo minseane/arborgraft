@@ -14,7 +14,6 @@ import urllib.parse
 import urllib.request
 
 from . import catalog
-from .evolution import _load_protected_branches, evolution_status
 from .host import inventory, resolve_host
 from .layout import detect_layout
 from .linter import lint
@@ -244,7 +243,7 @@ def _safe_upgrade_steps(install_mode, layout):
             "git checkout main && git pull --ff-only origin main",
             f"python -B {cli_entry} --json doctor",
             f"python -B {cli_entry} --json verify-core --portable",
-            "Review any pinned _project/pdp.json diff against presets/presets_manifest.json (2-Way Update Preview)",
+            "Check current project state and local changes before switching versions",
         ]
     return [
         "Download the new release ZIP + .sha256 checksum and verify hash integrity before extracting",
@@ -254,7 +253,7 @@ def _safe_upgrade_steps(install_mode, layout):
             f"optional {layout.config_dir}/private_leak_rules.json, and optional {layout.local_catalog_dir}/ "
             "(merge tracked registry entries only if you used --track-registry)"
         ),
-        f"Run `python -B {cli_entry} --json doctor` and `python -B {cli_entry} --json verify-core --portable`, then preview _project/pdp.json diffs",
+        f"Run `python -B {cli_entry} --json doctor` and `python -B {cli_entry} --json verify-core --portable`, then review changes to your active projects",
     ]
 
 
@@ -438,152 +437,9 @@ def check_upstream_update(root_path, *, fetch_fn=None, timeout=5):
     }
 
 
-def _has_link_in_chain(base_dir, *parts):
-    cur = base_dir
-    for part in parts:
-        cur = cur / part
-        if cur.is_symlink() or is_junction(cur):
-            return True
-    return False
-
-
 def _inspect_workspaces_hygiene(root_path, layout, raw_root=None):
-    """Read-only hygiene scan for dangling work/staging dirs, expired leases, worktrees, and cold cache."""
-    now = time.time()
-    dangling_staging = []
-    expired_leases = []
-    cold_cache_branches = []
-    secondary_worktrees = []
-    prunable_worktrees = []
-    unreadable_work_files = []
-
-    projects_dir_name = getattr(layout, "projects_dir", None)
-    if not isinstance(projects_dir_name, str) or not projects_dir_name:
-        projects_dir_name = "workspaces" if getattr(layout, "mode", None) == "oss" else "10_PROJECTS"
-    projects_root = root_path / projects_dir_name
-    protected = _load_protected_branches(root_path, layout) if (root_path / getattr(layout, "config_dir", "")).is_dir() else set()
-
-    if projects_root.is_dir() and not projects_root.is_symlink() and not is_junction(projects_root):
-        for child in sorted(projects_root.iterdir()):
-            name = child.name
-            if name in {"qa", ".git", "__pycache__"} or name.startswith((".", "_")):
-                continue
-            if name.casefold() in protected:
-                continue
-            if child.is_symlink() or is_junction(child) or not child.is_dir():
-                continue
-            active_task_ids = set()
-            work_unreadable = False
-            work_rel = f"{projects_dir_name}/{name}/tasks/WORK.json"
-            work_file = root_path / work_rel
-            if _has_link_in_chain(child, "tasks", "WORK.json"):
-                work_unreadable = True
-                unreadable_work_files.append(name)
-            elif work_file.is_file():
-                try:
-                    wdata = read_json(root_path, work_rel)
-                except (OSError, ValueError, json.JSONDecodeError):
-                    work_unreadable = True
-                    unreadable_work_files.append(name)
-                    wdata = None
-                if not work_unreadable:
-                    schema_ok = (
-                        isinstance(wdata, dict)
-                        and set(wdata) == {"project_id", "work", "claims", "links", "events"}
-                        and wdata.get("project_id") == name
-                        and all(isinstance(wdata[k], list) for k in ("work", "claims", "events"))
-                        and isinstance(wdata["links"], dict)
-                    )
-                    proj_active = set()
-                    review_task_ids = set()
-                    proj_expired = []
-                    if schema_ok:
-                        for wid_k, lid_v in wdata["links"].items():
-                            if not isinstance(wid_k, str) or not wid_k.strip() or not isinstance(lid_v, str) or not lid_v.strip():
-                                schema_ok = False
-                                break
-                    if schema_ok:
-                        for wrow in wdata["work"]:
-                            if not isinstance(wrow, dict):
-                                schema_ok = False
-                                break
-                            wid = wrow.get("package_id") or wrow.get("task_id")
-                            wstate = wrow.get("state")
-                            if not isinstance(wid, str) or not wid.strip() or not isinstance(wstate, str) or not wstate.strip():
-                                schema_ok = False
-                                break
-                            if wstate in {"CLAIMED", "IN_PROGRESS", "REVIEW", "ACCEPTED"}:
-                                proj_active.add(wid)
-                            if wstate == "REVIEW":
-                                review_task_ids.add(wid)
-                    if schema_ok:
-                        retained_review_leases = {
-                            lid
-                            for wid, lid in wdata["links"].items()
-                            if wid in review_task_ids
-                        }
-                        for lrow in wdata["claims"]:
-                            if not isinstance(lrow, dict):
-                                schema_ok = False
-                                break
-                            exp = lrow.get("expires_at")
-                            lid = lrow.get("lease_id")
-                            lpaths = lrow.get("paths")
-                            if (
-                                not isinstance(lid, str)
-                                or not lid.strip()
-                                or not isinstance(exp, (int, float))
-                                or isinstance(exp, bool)
-                                or not isinstance(lpaths, list)
-                                or not all(isinstance(p, str) for p in lpaths)
-                            ):
-                                schema_ok = False
-                                break
-                            if exp <= now and lid not in retained_review_leases:
-                                proj_expired.append({
-                                    "project_id": name,
-                                    "lease_id": lid,
-                                    "owner": lrow.get("owner"),
-                                    "paths": list(lpaths),
-                                    "expired_seconds_ago": max(0, int(now - exp)),
-                                })
-                    if not schema_ok:
-                        work_unreadable = True
-                        unreadable_work_files.append(name)
-                    else:
-                        active_task_ids.update(proj_active)
-                        expired_leases.extend(proj_expired)
-
-            staging_root = child / "work/staging"
-            if (
-                not work_unreadable
-                and not _has_link_in_chain(child, "work", "staging")
-                and staging_root.is_dir()
-            ):
-                for sdir in sorted(staging_root.iterdir()):
-                    if sdir.is_symlink() or is_junction(sdir) or not sdir.is_dir():
-                        continue
-                    has_contents = any(sdir.iterdir())
-                    if has_contents and sdir.name not in active_task_ids:
-                        dangling_staging.append({
-                            "project_id": name,
-                            "task_id": sdir.name,
-                            "path": f"{projects_dir_name}/{name}/work/staging/{sdir.name}",
-                        })
-
-            state_file = child / "_project/state.md"
-            if not _has_link_in_chain(child, "_project", "state.md") and state_file.is_file():
-                try:
-                    idle_minutes = (now - state_file.stat().st_mtime) / 60.0
-                except OSError:
-                    idle_minutes = 0.0
-                if 45.0 <= idle_minutes <= 1440.0:
-                    cold_cache_branches.append({
-                        "project_id": name,
-                        "idle_minutes": round(idle_minutes, 1),
-                        "hint": "KV-cache cold boundary (>45m idle); re-anchor _project/state.md before editing.",
-                    })
-
+    from .projects import list_projects
+    secondary_worktrees, prunable_worktrees = [], []
     if (root_path / ".git").exists():
         try:
             git_exe = _resolve_external_executable("git", workspace=root_path, raw_workspace=raw_root or root_path)
@@ -621,13 +477,10 @@ def _inspect_workspaces_hygiene(root_path, layout, raw_root=None):
             pass
 
     return {
-        "dangling_staging_dirs": dangling_staging,
-        "expired_leases": expired_leases,
+        "projects": list_projects(root_path),
         "secondary_worktrees": secondary_worktrees,
         "prunable_worktrees": prunable_worktrees,
-        "cold_cache_branches": cold_cache_branches,
-        "unreadable_work_files": unreadable_work_files,
-        "issues_found": len(dangling_staging) + len(expired_leases) + len(secondary_worktrees) + len(unreadable_work_files),
+        "issues_found": len(prunable_worktrees),
     }
 
 
@@ -806,50 +659,6 @@ def classify_doctor_incidents(report, *, layout_mode=None):
 
     hyg = report.get("workspace_hygiene") if isinstance(report.get("workspace_hygiene"), dict) else None
     if hyg is not None:
-        exp_leases = hyg.get("expired_leases") or []
-        if exp_leases:
-            projs = sorted({str(row.get("project_id", "")) for row in exp_leases if isinstance(row, dict) and row.get("project_id")})
-            _add(
-                "INC_EXPIRED_LEASES",
-                "CLASS_1_FILE_WORKSPACE_LEASE",
-                "WARN",
-                "LOCAL_AUTO_SAFE",
-                f"Found {len(exp_leases)} expired FileLease(s) across project(s): {', '.join(projs) or 'unknown'}.",
-                "An interrupted worker or session exited before releasing its task lease.",
-                [
-                    "Check active subagents/CLIs first (`RESUME FIRST — RE-DISPATCH LAST`); resume unfinished sessions if alive.",
-                    "Reclaim expired leases automatically on the next safe TaskStore operation or inspect `tasks/WORK.json`.",
-                ],
-            )
-        dangling = hyg.get("dangling_staging_dirs") or []
-        if dangling:
-            projs = sorted({str(row.get("project_id", "")) for row in dangling if isinstance(row, dict) and row.get("project_id")})
-            _add(
-                "INC_DANGLING_STAGING",
-                "CLASS_1_FILE_WORKSPACE_LEASE",
-                "WARN",
-                "LOCAL_AUTO_SAFE",
-                f"Found {len(dangling)} dangling staging directory(ies) across project(s): {', '.join(projs) or 'unknown'}.",
-                "A prior task left staging files after completion, interruption, or crash.",
-                [
-                    "Run `TaskStore.recover_accepted()` / reconcile accepted outputs first so zero valid work is lost.",
-                    "Archive or prune only verified obsolete staging directories after checking `tasks/WORK.json`.",
-                ],
-            )
-        unreadable = hyg.get("unreadable_work_files") or []
-        if unreadable:
-            _add(
-                "INC_UNREADABLE_WORK_JSON",
-                "CLASS_3_WORKFLOW_GATE_STATE",
-                "ERROR",
-                "LOCAL_OWNER_ACTION",
-                f"Unreadable or symlinked `tasks/WORK.json` in project(s): {', '.join(str(x) for x in unreadable)}.",
-                "Task state JSON is corrupted, truncated, or replaced by a symlink/junction.",
-                [
-                    "Do not overwrite `tasks/WORK.json` blindly; inspect the file and restore from the latest checkpoint or backup.",
-                    f"Re-run `{cli_entry} --json doctor --check-workspaces` after restoration.",
-                ],
-            )
         prunable_wt = hyg.get("prunable_worktrees") or []
         if prunable_wt:
             _add(
@@ -939,9 +748,6 @@ def run_doctor(
         catalog_mode = "FULL_LOCAL_CATALOG" if has_full_catalog else "PORTABLE_NO_CATALOG"
 
     cfg_dir = root_path / layout.config_dir
-    local_branch_rel = getattr(layout, "local_branch_registry_path", None)
-    if not isinstance(local_branch_rel, str) or not local_branch_rel:
-        local_branch_rel = f"{layout.config_dir}/project_registry.local.json"
     local_overrides = {
         name: (cfg_dir / f"{name}.local.json").is_file()
         for name in (
@@ -951,10 +757,8 @@ def run_doctor(
             "plugin_registry",
             "user_preferences",
             "private_leak_rules",
-            "evolution_state",
         )
     }
-    local_overrides["project_registry"] = (root_path / local_branch_rel).is_file()
 
     if _precomputed_lint is not None:
         if (
@@ -1001,7 +805,6 @@ def run_doctor(
             "attempted": [],
             "error": runtime_profiles_error,
         }
-    evo_report = evolution_status(root_path, layout=layout, portable=portable)
     path_warnings = []
     if target_os == "nt" and len(str(root_path)) > 120:
         path_warnings.append(
@@ -1021,7 +824,6 @@ def run_doctor(
         "git_repo": (root_path / ".git").exists(),
         "path_warnings": path_warnings,
         "local_overrides": local_overrides,
-        "evolution_radar": evo_report,
         "lint": {
             "status": lint_report["status"],
             "elapsed_ms": lint_report["elapsed_ms"],

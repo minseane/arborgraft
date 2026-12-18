@@ -33,16 +33,5 @@
       "timeout": 120
     }
   },
-  "schema_version": 1,
-  "split_mode_policy": {
-    "split_mode_off": {
-      "notes": "When Orchestrator split mode is OFF, subagents default to inherit.",
-      "subagent_model_default": "inherit"
-    },
-    "split_mode_on": {
-      "executor_tier": "Executor tier + deterministic Python scripts (bulk file/folder scanning, routine sweeps, mechanical edits)",
-      "model_neutral": true,
-      "planner_tier": "Orchestrator (planning, complex adjudication, critical QA)"
-    }
-  }
+  "schema_version": 1
 }

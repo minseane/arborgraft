@@ -11,13 +11,14 @@
       "src/**",
       "docs/**",
       "skills/**",
-      "workspaces/*/work/staging/**"
+      "workspaces/*/deliverables/**",
+      "workspaces/*/STATE.md",
+      "workspaces/*/SCARS.md",
+      "workspaces/*/staging/**"
     ],
     "APPEND_ONLY": [
       "CHANGELOG.md",
-      "workspaces/qa/runs/**",
-      "workspaces/*/tasks/WORK.json",
-      "workspaces/*/state/checkpoints/**"
+      "workspaces/qa/runs/**"
     ],
     "HUMAN_CONTROLLED": [
       "remote_git_push",

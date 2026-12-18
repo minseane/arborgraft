@@ -1,103 +1,103 @@
-# Hướng Dẫn Sử Dụng ArborGraft (Tiếng Việt)
+# Hướng dẫn dùng ArborGraft
 
-Chào mừng bạn đến với **ArborGraft** — *The Governed Self-Evolving Universal Agentic Project Workbench* *(tiền thân là `APWU`; `wb.py` / `workbench_core`)*. Tài liệu này hướng dẫn từ lúc clone repo mới, khởi tạo dự án qua `/arborgraft-new` (hỗ trợ alias `/apwu-new`), dùng bộ preset `PDP` 3 lớp đến vận hành hằng ngày cho cả người mới lẫn lập trình viên có kinh nghiệm. Xem thêm [Hồ Sơ Dự Án](project-profile.md).
+[Tổng quan](readme.vi.md) · [English](user-guide.md) · [Cập nhật](../UPGRADE.md)
 
-### 3 Phần Cần Biết Trước Khi Bắt Đầu
-- **ArborGraft Core:** Nền móng dùng chung đã kiểm chứng (`src/`, `skills/`, `presets/`, `templates/`).
-- **Nhánh dự án (`workspaces/<id>/`):** Công trường riêng lưu mục tiêu, quyết định, sổ tay bài học và tệp ghim `_project/pdp.json` (nếu dùng).
-- **Thành phẩm cuối cùng (`Output Ownership`):** Ứng dụng, tool, báo cáo nghiên cứu hay pipeline bạn xuất xưởng trong `deliverables/` thuộc `100%` quyền sở hữu của bạn (giấy phép MIT, tự do đóng mã nguồn & thương mại hóa, hoàn toàn độc lập không cần Core khi chạy).
-- **Không cần nhớ cú pháp `JOB` JSON:** Bạn cứ nói bằng ngôn ngữ tự nhiên; agent sẽ tự dựng và kiểm hợp đồng `JOB` sau Gate 1.
+Giả sử bạn nhận bảng hóa đơn từ hai cửa hàng. Cả hai đều có hóa đơn số 001. Nếu chỉ so số hóa đơn, bạn có thể gạch nhầm một giao dịch hợp lệ. Hãy thử vài dòng trước khi nhờ AI làm công cụ dùng hằng ngày.
 
----
+## 1. Mở đúng thư mục
 
-## 1. Cài Đặt & Kiểm Tra Trên Bản Clone Mới
+Bạn cần Python 3.11–3.15. Nếu tải ZIP, kiểm tra mã đối chiếu của gói rồi giải nén vào thư mục mới. Mở cửa sổ dòng lệnh ở nơi có `wb.py` và chạy hai dòng cuối. Nếu dùng Git, chạy từ đầu.
 
-Yêu cầu duy nhất: **Python 3.11–3.15** (`0` thư viện ngoài cho phần lõi).
-
-```bash
+```sh
 git clone https://github.com/minseane/arborgraft.git
 cd arborgraft
-python -B wb.py --json doctor
+python -B wb.py doctor
 python -B wb.py --json verify-core --portable
 ```
 
-- `doctor` kiểm tra Python, cảnh báo đường dẫn dài trên Windows, tự nhận diện ADE hiện tại (`detected_host` / `detected_host_source`), lint, trạng thái chu kỳ Evolution Radar (`evolution_radar`), chuỗi QA dự phòng và phân lớp sự cố 5 tầng (`incidents` / `recovery_summary`: `LOCAL_AUTO_SAFE | LOCAL_OWNER_ACTION | UPSTREAM_BUG`) mà không tốn token LLM. Truyền `--check-update` (`python -B wb.py --json doctor --check-update`) để kiểm tra chỉ-đọc bản phát hành mới (`0` gọi mạng ngầm; xem [UPGRADE.md](../UPGRADE.md)), hoặc `--check-workspaces` để soi thư mục `work/staging/` dở dang, `FileLease` hết hạn và git worktree phụ. Nếu môi trường hoặc Python lỗi ngay từ trước `/new`, `wb.py` tự chặn lỗi khởi động Class 0 gọn gàng (`exit 2`, không đổ raw traceback) mà vẫn bảo toàn `workspaces/` và `config/*.local.json`.
-- `verify-core --portable` chạy trọn cổng `lint (L01–L08) -> validate (89 skills, 0 phụ thuộc MCP bắt buộc) -> doctor -> unittest` (chỉ chạy `lint()` 1 lần và phát `verification_scope: "FULL"`). Khi kiểm nhanh cục bộ, dùng `--test-pattern <glob>` (`verification_scope: "TARGETED_SUBSET"`); các cổng release/export luôn fail-closed từ chối mọi bản chạy thiếu (`TARGETED_SUBSET` / `PARTIAL_SKIP_TESTS`).
-- Tùy chọn: chạy `python -B wb.py --json sync-capabilities --dry-run --include-utilities` để xem trước ADE CLI và các Utility CLI phi-AI đã kiểm chứng (`nlm`, `pandoc`, `rg`, `uv`, `ffmpeg`, `yt-dlp`, `graphify`, `ruff`, `ast-grep`).
+Trên Windows, nếu lệnh `python` mở nhầm phiên bản, kiểm bằng `python --version`. Có thể dùng `py -3.11` khi máy đã cài bản này. Trên macOS hoặc Linux, thử `python3`.
 
----
+Lệnh `doctor` giúp tìm lỗi môi trường. Lệnh cuối kiểm toàn bộ bản vừa cài. Khi dùng hằng ngày, bạn chỉ cần kiểm đúng phần đang làm.
 
-## 2. Bắt Đầu Dự Án Với `/arborgraft-new` (Hỗ Trợ Alias `/apwu-new`)
+Mở thư mục trong Codex, Claude Code, Cursor, OpenCode hoặc [Antigravity](adapters/antigravity.md). Tùy ứng dụng, bạn có thể cần nhắc AI đọc [hướng dẫn ở thư mục gốc](../AGENTS.md).
 
-Kích hoạt onboarding theo cú pháp chuẩn của ADE bạn đang dùng (đặc tả đầy đủ ở [docs/new-onboarding.md](new-onboarding.md)):
+## 2. Thử ngay trong chat
 
-| Host ADE / CLI | Lệnh kích hoạt Onboarding |
+> Hai hóa đơn chỉ bị nghi trùng khi cùng cửa hàng và cùng mã. Xem bốn dòng dưới đây rồi chỉ ra dòng cần kiểm. Chưa tạo tệp.
+
+```csv
+cua_hang,ma_hoa_don,so_tien
+Sen,001,240000
+Lan,001,240000
+Sen,1,0
+Sen,001,290000
+```
+
+Dòng dữ liệu đầu và cuối cùng thuộc cửa hàng Sen, cùng mã 001 nhưng lệch 50.000 đồng. Cần giữ cả hai để đối chiếu. Hóa đơn của Lan là giao dịch riêng. Mã 1 khác 001, còn số tiền 0 vẫn là dữ liệu đã nhập.
+
+Nếu chỉ cần xem cách xử lý, bạn dừng ở đây.
+
+## 3. Làm công cụ chạy trên máy
+
+> Tạo dự án mới tên invoice-check. Viết công cụ đọc CSV theo quy tắc vừa thử. Giữ nguyên bản gốc, kèm ví dụ, cách chạy và một ca có dòng trống cuối tệp. Chạy thử rồi cho tôi xem kết quả.
+
+Khi đã đủ quyền tạo và phạm vi rõ ràng, AI có thể làm xong trong cùng lượt. Việc dễ đổi như đặt tên báo cáo có thể tự chọn. Nếu cách hiểu làm thay đổi danh sách hóa đơn trùng, AI nên gom các điểm đó để hỏi một lần, kèm đề xuất và ví dụ.
+
+Bạn có thể dùng `/arborgraft-new` nếu ứng dụng hỗ trợ. Một số ứng dụng dùng `/new` để mở phiên chat trống. Xem [cách bắt đầu hoặc tiếp quản](new-onboarding.md).
+
+### Nếu muốn tự chạy lệnh
+
+Dòng thứ hai tạo dự án. Bỏ qua dòng này nếu AI đã tạo rồi.
+
+```sh
+python -B wb.py project list
+python -B wb.py project create invoice-check --type software-tool
+python -B wb.py route "validate tabular data"
+python -B wb.py search "review"
+python -B wb.py load qa-funnel
+```
+
+Lệnh tạo dự án mới chỉ chuẩn bị chỗ làm việc. Sau khi AI viết xong, vào `workspaces/invoice-check/deliverables/` tìm công cụ và cách chạy. Đối chiếu kết quả với bốn dòng trên. Thử thêm lần nữa khi tệp đích đã tồn tại để chắc chắn bản cũ được giữ nguyên.
+
+Với bảng hóa đơn, `route` chọn `data-cleaning`. Khi cần rà soát, `search` liệt kê các lựa chọn để bạn so sánh. Ví dụ `load qa-funnel` kiểm mã băm và trả đường dẫn để bạn mở hướng dẫn kiểm tra chất lượng. Chỉ bản JSON có thêm nội dung mã hóa Base64. Khi cần JSON, đặt `--json` sau `wb.py` và trước tên lệnh. [Năm hướng dẫn nghề](../presets/INDEX.md) có ví dụ cho phần mềm, tự động hóa, ứng dụng, nghiên cứu và nghiệp vụ chuyên môn.
+
+## 4. Sắp xếp hóa đơn PDF trên Windows
+
+> Cho tôi xem trước cách xếp hóa đơn PDF theo cửa hàng và tháng. Giữ nguyên bản gốc. Chỉ ra chỗ trùng tên trước khi sao chép.
+
+Thử hai thư mục có cùng tên tệp `Thang-04.pdf`. Xem đường dẫn nguồn, đích dự kiến, số lượng, mục bỏ qua và cách xử lý hóa đơn không đọc được. Khi đã xác nhận phạm vi, nên thử một nhóm nhỏ rồi đối chiếu trước khi áp dụng cho cả đợt.
+
+PDF có lớp chữ có thể đọc trực tiếp. Bản chụp giấy có thể cần nhận dạng chữ. Hãy đối chiếu mã và số tiền với ảnh gốc trước khi dùng để đặt tên tệp. Có hướng dẫn dùng một công cụ chưa chắc máy đã cài công cụ đó.
+
+## 5. Làm tiếp khi đổi phiên
+
+Tệp `STATE.md` ghi ngắn gọn việc đã xong, quyết định còn hiệu lực, giới hạn và chỗ cần làm tiếp. Nếu ghi chú dừng ở dòng 02 mà báo cáo đã có dòng 03, hãy kiểm dòng 03 trước. Khi chắc chắn đã xong thì nối từ 04.
+
+Mỗi kho có thể tính hàng trả khác nhau. Nếu dòng 03 ghi 0 đã kiểm, giữ nguyên. Dòng 04 trống thì chờ đếm. Dòng 05 ghi −3 hàng trả thì hỏi xem đã tính vào tồn hay chưa, tránh trừ hai lần.
+
+Khi gặp lỗi dễ lặp lại, mới cần `SCARS.md`. Ghi rõ lúc nào gặp, dễ nhầm ở đâu, cách xử lý và khi nào không áp dụng. Chẳng hạn giữ mã hóa đơn dưới dạng chữ giúp bảo toàn số 0 đầu mã, nhưng áp dụng cho cột tiền có thể làm hỏng phép cộng.
+
+Dùng thư mục riêng cho từng dự án. Khi tiếp quản, đọc thành phẩm và quy ước hiện tại trước khi sửa. Với thay đổi lớn về lưu trữ hoặc phân quyền, yêu cầu nêu phương án, rủi ro và cách quay lại trong `PLAN.md`. Nhờ người khác phản biện trước khi duyệt. Nếu chia việc, tách vùng ghi và giao một người ghép kết quả.
+
+## 6. Chi phí, ứng dụng bổ sung và quyền riêng tư
+
+Lõi Python chạy bằng thư viện chuẩn. Bộ 89 kỹ năng không bắt buộc cài máy chủ MCP. Tùy việc, bạn có thể cần Git, ripgrep, Pandoc hoặc Playwright. Kiểm tra công cụ có sẵn và quyền cài trước khi bổ sung.
+
+Nhà cung cấp AI có thể tính tiền theo lượt hoặc lượng dữ liệu. Nên dùng mã lệnh cho việc lặp lại, dành phần suy luận cho ngoại lệ khó và phản biện. Chỉ so giá và tốc độ khi chất lượng đầu ra tương đương.
+
+Nếu cần, giữ tùy chọn cá nhân trong `config/user_preferences.local.json`. Đừng để khóa truy cập trong dự án. Nếu đã có thư mục `workspaces/invoice-check/research/`, chạy `python -B wb.py lint --research invoice-check` để dò dấu hiệu lộ dữ liệu ở đúng dự án. Trước khi gửi, vẫn cần xem từng tệp sẽ gửi và xác nhận nơi nhận.
+
+## 7. Gỡ vướng và bàn giao
+
+| Hiện tượng | Cách kiểm |
 |---|---|
-| **Antigravity IDE / OpenCode / Claude Code** | `/arborgraft-new` (alias `/apwu-new` hoặc chat tự nhiên) |
-| **Codex CLI** | `$arborgraft-new` (vì `/` dành cho lệnh built-in CLI; alias `$apwu-new` hoặc chat tự nhiên) |
-| **Cursor** | `@arborgraft-new` / `@docs/new-onboarding.md` (alias `@apwu-new` hoặc chat tự nhiên) |
-| **Phổ quát (mọi ADE)** | Chat tự nhiên (*"Đọc `AGENTS.md` và `docs/new-onboarding.md`, bắt đầu ArborGraft onboarding"*) |
+| Máy không tìm thấy `wb.py` | Mở đúng thư mục và kiểm phiên bản Python |
+| Tên dự án đã có | Xem dự án cũ trước khi nối hoặc chọn tên mới |
+| Nội dung kỹ năng lệch bản đã ghi nhận | Ngừng dùng bản đó và đối chiếu nguồn tin cậy |
+| Báo cáo không có dòng nào | Kiểm bảng mã, dấu phân cách, tiêu đề và số dòng gốc |
+| Người khác vừa sửa tệp | Đọc lại hai bản trước khi ghép |
+| Dự án có vẻ thiếu dữ liệu | Chạy `python -B wb.py doctor --check-workspaces` rồi xem tệp thật |
 
-### 2 Ví Dụ Nhanh (Copy Dùng Ngay)
-- **Bắt đầu từ ý tưởng thô:**
-  > `/arborgraft-new` Tôi muốn làm tool nhỏ chạy offline trên Windows để sắp xếp hóa đơn PDF. Ưu tiên gọn nhẹ, dễ dùng và bảo mật dữ liệu.
-- **Tiếp quản repo + bản kế hoạch sẵn có:**
-  > `/arborgraft-new` Tiếp quản repo ở `<path>` kèm bản kế hoạch tại `docs/plan.md`. Chạy trên Windows, giữ dữ liệu riêng tư, tiết kiệm quota và QA kỹ trước khi build.
+Đóng gói thành phẩm riêng, để lại ghi chú nội bộ. Kiểm quyền sử dụng tài liệu đầu vào, mã và thư viện đi kèm. Xem [giấy phép MIT](../LICENSE), [giấy phép bên thứ ba](../THIRD_PARTY_LICENSES.md) và [cách chia sẻ dự án](publishing/two-way-exchange-guide.vi.md).
 
-### Vì sao quy trình dừng 2 lần (Gate 1 & Gate 2)?
-Onboarding **không** nhảy vào code sản phẩm ngay trong cùng lượt chat mà tách rạch ròi 3 chặng:
-1. **Chặng 1 — Step 0 Intent Triage & Khám phá (0 ghi đĩa trước Gate 1):**
-   - **Phân loại Step 0 vào 5 nhóm (`NEW_PROJECT`, `RECONFIGURE_EXISTING`, `AUDIT_ONLY`, `W5_EXISTING_DISPATCH`, `AMBIGUOUS_STOP`)** trước khi ghi đĩa hoặc dò máy, thu thập **thông tin tối thiểu của từng dự án (`2`, `3`, `4a`)**: (1) ADE/công cụ đang dùng (tự dò qua `doctor` *sau* bước hỏi ban đầu, chỉ hỏi lại nếu chưa rõ), (2) ý tưởng/thành phẩm hoặc phạm vi kiểm toán, (3) mục đích & tiêu chí hữu ích, (`4a`) điểm xuất phát (`NEW_PROJECT` làm mới, `RECONFIGURE_EXISTING` tiếp quản repo/thư mục sẵn có, hay `AUDIT_ONLY` kiểm toán chỉ đọc không chạy Stage 2 `project create`) + tên/slug dự án (`4b` tùy chọn máy & Web-AI đã lưu ở `config/user_preferences.local.json` được tái dùng mượt ở `/new 2+`). (Bạn không cần biết tên framework/tool — có thể bảo agent đề xuất dễ hiểu kèm ưu/nhược.)
-   - **`/new` trống (`AMBIGUOUS_STOP`):** Nếu thiếu **bất kỳ mục dự án tối thiểu (`2`, `3`, `4a`)** nêu trên, agent dừng lại hỏi ngắn gọn bằng ngôn ngữ dễ hiểu TRƯỚC TIÊN — **trước cả khi chạy `doctor`, `sync-capabilities --dry-run` hay bất kỳ live probe nào**, và **tuyệt đối không** tạo thư mục, chạy `git init`, hay cài công cụ trước Gate 1, cũng **không** kế thừa quyền ghi/cài/xuất dữ liệu từ dự án cũ.
-   - **Đính kèm tài liệu & `research/00_onboarding_recon.md`:** Bạn có thể gửi thêm plan, spec, PDF, ghi chú, ảnh hoặc mã nguồn sẵn có. Agent đọc phân lô có trạng thái (`available` -> `metadata_inventoried` -> `sampled` -> `required_ranges_full` -> `unread_deferred_blocked`), ghi nhận bản kiểm kê vào `research/00_onboarding_recon.md` ở Chặng 2, và coi **mọi file đính kèm là dữ liệu (data)** để giảm rủi ro prompt-injection (không thực thi chỉ thị ẩn đòi bỏ qua gate).
-   - **Hợp đồng `A–D` & Gate 1:** Agent tóm tắt mục tiêu (`A1`), ranh giới (`A2`), dữ liệu nhạy cảm (`A3`), công cụ/`PDP` (`B`), cách làm & QA (`C`), và thẩm quyền ghi/cài/xuất dữ liệu (`D`) để bạn duyệt **Gate 1**.
-   - **Dự án đầu vs từ lần thứ 2 (`/new 1` vs `/new 2+`):** Ở `/new 1`, APWU giải thích ngắn gọn 3 lớp và hỏi gu văn phong + tùy chọn Web-AI (chỉ lưu `config/user_preferences.local.json` sau Gate 1). Sang `/new 2+`, APWU tự bỏ qua phần giải thích cơ bản và tái dùng cấu hình máy + danh sách CLI đã lưu qua 1 dòng opt-out tại Gate 1; riêng **phạm vi `A–C` và mọi quyền ghi/cài/Data-Egress Nhóm `D` luôn xác nhận mới 100%**.
-2. **Chặng 2 — Cấu hình & Thích nghi (Dừng ở Gate 2):**
-   - Chạy lệnh bootstrap không vòng lặp sau khi có Gate 1 (thêm `--pdp <id>` để ghim `_project/pdp.json`):
-     ```bash
-     python -B wb.py --json project create my-app --type software-tool --name "My App" --objective "Build deterministic CLI" --owner worker --integrator me --bootstrap --approve-gate1 --pdp software-tool
-     ```
-     *(Mẹo cho dev solo: giữ `--owner worker --integrator me` khác tên nhau — `TaskStore` khóa `owner != integrator` để tách bạch rõ khâu code tạm và khâu nghiệm thu/tích hợp ngay cả khi làm một mình.)*
-   - Sinh cấu trúc `workspaces/my-app/` (`README.md`, `AGENTS.md`, `PROJECT.json`, `harness_surfaces.json`, `_project/state.md`, `_project/registers/*.md`, `_project/pdp.json` nếu truyền `--pdp`, `research/00_onboarding_recon.md`, `state/lifecycle.json`) và hợp đồng `workspaces/qa/runs/my-app/JOB_BOOTSTRAP_my-app.json` (`gate1_bootstrap: APPROVED`, `gate2_ready: PENDING`).
-   - **Dừng ở Gate 2** để bạn kiểm tra workspace đã dựng trước khi mở lượt `BUILD` sản phẩm riêng.
-3. **Chặng 3 — Chốt sẵn sàng nguyên tử & Khóa kế hoạch (`READY` / `READY_WITH_LIMITATIONS` / `BLOCKED`):**
-   - Sau khi duyệt Gate 2 và cập nhật `_project/state.md` vượt qua bản nháp mẫu, chốt Chặng 3 nguyên tử bằng `project ready` (hoặc kiểm tra bất kỳ lúc nào qua `project validate --check-ready`):
-     ```bash
-     python -B wb.py --json project ready my-app --job workspaces/qa/runs/my-app/JOB_BOOTSTRAP_my-app.json --approve-gate2 --summary "Workspace verified"
-     ```
-   - `project ready` xác minh state/recon, chuyển `gate2_ready` sang `APPROVED`, lưu receipt Chặng 3 và ghi checkpoint ban đầu (`READY` hoặc `READY_WITH_LIMITATIONS`). Trước khi chạy tác vụ code `W3`, bắt buộc qua **Cổng Phản Biện Kế Hoạch (`project lock-plan`)** (xác minh bằng `project validate --check-plan-lock` và `task add/transition --require-plan-lock`), và nhớ đưa `<branch>/_project` cùng `<branch>/state` vào `allowed_writes` của mọi `JOB` `W1..W5`.
-   - **Từ chối cài tool tùy chọn & nối lại phiên bị ngắt:** Bạn có thể từ chối cài hoặc xuất dữ liệu cloud ở Gate 1 mà vẫn hoàn tất onboarding (`READY_WITH_LIMITATIONS`). Khi bị timeout hoặc đổi chat, mở lại đúng biên đọc dở qua `workspaces/<id>/_project/state.md` và `checkpoint resume`.
-
----
-
-## 3. Dùng Bộ `PDP` Presets 3 Lớp & Utility CLI
-
-Xem chỉ mục tại [presets/INDEX.md](../presets/INDEX.md) để nắm vòng đời `PDL-5W` và **Bảng Hệ Sinh Thái Công Cụ 5 Nhóm Preset** (`CLI` / `Skill sẵn có` / `MCP & Plugin tùy chọn` cho `research`, `software-tool`, `desktop-web-app`, `automation`, `domain-workflow`):
-- **Đủ 5 PDP sâu tích hợp sẵn:** `domain-workflow`, `research`, `software-tool`, `desktop-web-app`, và `automation` (cùng bí danh mỏng `build-project`).
-- **Ghim phiên bản PDP ở `_project/pdp.json`:** Giữ nguyên `PROJECT.json` schema v1, lưu `pdp_id`, `pdp_version`, `pdp_sha256` và `local_overlay_paths` trong `workspaces/<id>/_project/pdp.json`. Khi nâng cấp PDP, luôn đối chiếu diff với `presets/presets_manifest.json` trước để không ghi đè phần tùy chỉnh cục bộ.
-- **Quy tắc `Zero-Orphan MCP-Skill` & MCP tùy chọn:** Bản Public Starter **không** cài sẵn MCP server nào nên toàn bộ `89` skill đóng gói sẵn (`3` core + `86` bên thứ ba trên `16` kho permissive) có `0` phụ thuộc `mcp:*` bắt buộc. Các MCP tùy chọn (`basic-memory`, `context7`, `serena`, `playwright`, `chrome-devtools`, `markitdown`, `github`, `firecrawl`, Google Workspace) chỉ được đề xuất ở Stage 1 Tool Discovery (`presets/INDEX.md`) và cài cùng skill khi bạn chủ động đồng ý.
-- **Utility CLI phi-AI (`domain_utility`), Trình xem Vault cục bộ & `nlm` Opt-in:** Các công cụ như **`NotebookLM CLI` (`nlm`)**, `pandoc`, `rg`, `ruff`, `ast-grep` luôn là tùy chọn theo từng dự án (`0` gói bắt buộc, `0` MCP thừa), được dò chỉ-đọc qua `sync-capabilities --dry-run --include-utilities`. Trình xem đồ họa cục bộ như `Obsidian Desktop (Local v1.12+)` không đưa vào probe CLI headless mà mở trực tiếp trên vault `basic-memory-local` sẵn có (`0` kho tri thức song song, `0` thư mục `.obsidian/` trong repo Git). Khi được duyệt **Cloud `Data-Egress Gate` tại Gate 1** và đăng nhập `nlm login`, các lệnh `nlm` đã kiểm chứng gồm `nlm notebook create`, `nlm source add <id> --file <path> --wait`, `nlm source list`, `nlm notebook query`, `nlm cross query`, `nlm research start`, `nlm report create`, `nlm mindmap create`, và `nlm data-table create`.
-- **Vòng Phản Biện External AI 3 Tầng & Cầu nối Web-AI (`pack-context` & `ingest-return`):** Kết hợp **Tầng A** (`pack-context` / `ingest-return` đóng gói ZIP khóa kép Group `D` và cách ly `UNTRUSTED_EXTERNAL_RETURN`), **Tầng B** (Filesystem/GitHub MCP chỉ-đọc), và **Tầng C** (cầu kiểm chứng/phản biện trực tiếp như Desktop Commander phía Web/Desktop AI bên ngoài — tuyệt đối không cài vào IDE Orchestrator chính). Vai trò mặc định là nghiên cứu, kiểm chứng thực nghiệm và phản biện; **cho phép người dùng ủy quyền tạo báo cáo độc lập, hồ sơ nghiên cứu, checkpoint và handoff** trong đường dẫn được duyệt hoặc Basic Memory, nhưng **CẤM tuyệt đối ghi đồng thời vào mã nguồn/dữ liệu production cùng Orchestrator**. Lưu ý bảo mật (`SECURITY.md`): danh sách như `allowedDirectories` của Desktop Commander chỉ là **lan can khuyến nghị (advisory guardrail), không phải OS sandbox** — luôn cô lập secret và dữ liệu production nhạy cảm.
-- **Cấu hình runtime trung tính theo máy:** Bản Public Starter đặt `config/runtime_profiles.json` hoàn toàn trung tính (`forbidden_opaque_aliases: []`, `model_effort_caps: {}`) và cho phép mức `xhigh` khi CLI hỗ trợ. Người vận hành có thể thêm luật riêng vào `config/runtime_profiles.local.json` (git-ignore).
-
----
-
-## 4. Văn Phong Trình Độ 2 Lớp (`vibe | balanced | expert`) & Nhịp Vận Hành
-
-- **Chuẩn Giao Tiếp Lấy Con Người Làm Trung Tâm ([communication-protocol.md](communication-protocol.md)):** Tùy chọn máy cục bộ (`chat_language`, tùy chọn Web-AI và trạng thái nhắc nâng cấp) nằm trong tệp git-ignored `config/user_preferences.local.json`, không còn công tắc `/level` hay dòng `Communication Mode` thừa. Agent luôn giải thích rõ ràng, tự điều chỉnh độ sâu theo câu hỏi thực tế trong khi mọi Gate an toàn và kỷ luật phản biện luôn bất biến.
-- **Nhịp thực thi ([execution-rhythm.md](execution-rhythm.md)) & Phân tầng ý tưởng phát sinh giữa chừng (`W1–W5`):** Vận hành theo `Session` -> `Wave` -> `Stop` với 3 làn `Quick` / `Fast` / `Full` (nhịp kế hoạch `1-vs-2` + chấm kích thước bảo toàn 5 trục sang `Volume V1..V4 × Risk R1..R3` + cột mốc opt-in), kèm `Goal-Blind Research`, `Feasibility Probe`, `KV-Cache`, truy vết `Req ID -> Check -> Receipt` và `Tried & Failed Guard`. Khi bạn nêu ý tưởng lắt nhắt giữa Wave hay dồn nhiều vấn đề lớn suốt `W1–W5`, agent sẽ cô lập thao tác ghi đang chạy, chấm mỗi ý theo 4 trục (**Tác động | Khối lượng & Ảnh hưởng | Rủi ro làm lại nếu hoãn | Độ sâu cần nghiên cứu**) rồi xuất bảng phân luồng rõ ràng (`Inline | Re-Wave & Plan Wave 2 | Phiên song song | Backlog W5`) thay vì làm nông. Dùng `python -B wb.py --json skills-sync --list`, `skills-sync --source <id> --dry-run` và `skills-sync --source <id>` khi rà và đồng bộ nguồn skill cộng đồng (gồm cả các gói `Apache-2.0` opt-in trong `skills/curated_skill_sources.json`) vào `skills/local_catalog/`. Người dùng Antigravity IDE/CLI có thể xem thêm hướng dẫn tùy chọn tại [Antigravity Native Adapter](adapters/antigravity.md).
-
----
-
-## 5. Vận Hành Hằng Ngày & Học Hỏi (`CSE`)
-
-- **`--host` minh bạch:** Truyền `--host <ade>` hoặc đặt `WORKBENCH_HOST=<ade>`; nếu không khai báo, `wb.py` tự nhận diện biến môi trường ADE hoặc phát cảnh báo `HOST_FALLBACK_UNSPECIFIED`.
-- **Định tuyến skill & xử lý `NO_MATCH`:** Dịch ý định tiếng Việt sang từ khóa kỹ thuật tiếng Anh trước khi gọi `python -B wb.py --json route "<query>"`. Nếu gặp `NO_MATCH`, mở `skills/registry/skills_catalog_compact.json` tra đúng ID/tag thay vì nới lỏng ngưỡng router.
-- **Ghi nhận cải tiến (`CSE`), `W5` 3 Cấp Độ (`project reopen`), Mượn Năng Lực Chéo (`--mixin`), Living Evolution Radar & `skill-ablation`:** Ghi chuỗi `Issue` -> `Lesson` -> `Candidate` -> `Approved Work` vào `workspaces/<id>/_project/registers/*.md`. Khi ở `W5`, chọn đúng cấp độ tương xứng mà vẫn khóa bất biến `deliverables/v1`: **Cấp 1 `Micro-Fix`** (`0` lễ nghi), **Cấp 2 `W5 Mini-Loop`**, hoặc **Cấp 3 `Hồi quy lồng ghép`** (`python -B wb.py --json project reopen <id> --mode <sub_w1_recon|sub_w4_audit|full_v2_upgrade> --job <JOB> --gate <GATE>`). Dự án lai ghép có thể khai báo tối đa 2 công thức mượn (`--mixin <preset>:<primitive>`) trong `_project/pdp.json`. Kiểm tra chu kỳ Evolution Radar offline bằng `evolution-status`, tạm hoãn/tắt nhắc bằng `evolution-toggle`, quét delta phân trang không mất dữ liệu `PARTIAL_CURSOR` cho Git (`<last_sha>..HEAD`, tùy chọn `--include-dirty`) hoặc thư mục ZIP bằng `evolution-diff`, ghi quyết định nguyên tử (`Snapshot -> Ledger -> Watermark`, khóa Controlled Self-Pruning 4 trục, tùy chọn `--ack-truncated`, `DECISION_LEDGER.md <= 150` dòng) bằng `evolution-record`, và đo giá trị/chi phí skill offline bằng `python -B wb.py --json skill-ablation <skill_id>` (xem [evolution-radar.md](evolution-radar.md)). Chuẩn bị sớm nền tảng phát hành ngay từ `W1` qua [docs/publishing/INDEX.md](publishing/INDEX.md), nâng cấp an toàn qua [UPGRADE.md](../UPGRADE.md) và đóng góp ngược theo [two-way-exchange-guide.vi.md](publishing/two-way-exchange-guide.vi.md) + [CONTRIBUTING.md](../CONTRIBUTING.md).
-
----
-
-## 6. Đã Ship & Kiểm Chứng vs Dự Kiến
-
-- **Đã ship & kiểm chứng (`v1.5.2`):** **ArborGraft** *(tiền thân `APWU`)* bộ engine **giấy phép MIT** (`Copyright (c) 2026 Minsea`, tuyên bố `Output Ownership` 100%) thuần stdlib `wb.py` (kèm lá chắn khởi động Class 0 thuần stdlib) / `workbench_core` (lệnh `arborgraft` + alias `workbench-core`) hỗ trợ **Python 3.11–3.15** (`verify-core [--test-pattern <glob>]` chạy 1 lần `lint()` & khóa `verification_scope` `FULL | TARGETED_SUBSET | PARTIAL_SKIP_TESTS` xuyên consumer, `doctor [--check-update] [--check-workspaces]` kèm phân lớp sự cố 5 tầng `incidents` & `recovery_summary` chỉ-đọc, `route`, `load`, `project [create --mixin | ready | lock-plan | reopen]`, `pack-context`, `ingest-return`, `skills-sync`, `sync-capabilities [--include-utilities]` gồm `ruff`/`ast-grep`, `evolution-status`, `evolution-toggle`, `evolution-diff`, `evolution-record`, `skill-ablation`), Step 0 `/arborgraft-new` (alias `/apwu-new`; `5` nhóm phân loại gồm `W5_EXISTING_DISPATCH`) + `research/00_onboarding_recon.md` + `project ready` nguyên tử + `project lock-plan` + `W5` 3 cấp độ hồi quy nhân quả, **`89` skill OSS thuần permissive (`3` core + `86` bên thứ ba trên `16` kho, `0` phụ thuộc `mcp:*` bắt buộc)** + `19` nguồn skill chuẩn hóa + cụm phân xử hòa điểm `mechanisms.json`, **đủ `5` PDP sâu + Mượn Năng Lực Chéo 7 nguyên thủy đóng (`<= 2` mixin)**, Living Evolution Radar phân trang không mất dữ liệu `PARTIAL_CURSOR` + Controlled Self-Pruning + `skill-ablation`, chấm kích thước bảo toàn 5 trục `Volume × Risk` + Adaptive Scope/Risk QA + Red-Team QA 2 pha theo rủi ro + Tự phục hồi chủ động `Pre-/new -> W5` & ranh giới Local Owner vs Upstream + `7/7` BMAD v7.2 + cơ chế phục hồi `RESUME FIRST — RE-DISPATCH LAST` + Vòng Phản Biện External AI 3 Tầng, [Antigravity Native Adapter](adapters/antigravity.md) tùy chọn, [Hồ Sơ Dự Án](project-profile.md), cầu nối Web-AI khóa kép Group `D`, cấu hình `runtime_profiles.json` trung tính, chuẩn giao tiếp `7` intent, trang chủ README EN/VI trực quan với sơ đồ SVG Light/Dark & Terminal, và `verify-core --portable`.
-- **Lộ trình mở:** Bổ sung thêm pack skill & adapter cho IDE mới, và tinh chỉnh công thái học từ các dự án thực chiến.
+Khi được phép kết nối GitHub, dùng `python -B wb.py doctor --check-update` để xem phiên bản mới. Đọc [cách nâng cấp](../UPGRADE.md), sao lưu và thử bản mới ở thư mục riêng trước khi chuyển sang dùng.

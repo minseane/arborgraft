@@ -206,9 +206,10 @@ def load(root, selection, *, approved_roots, references=(), contract=None):
     ):
         if within(skill_posix, [protected_prefix], case_insensitive=True) and not skill_posix.startswith(protected_prefix + "/"):
             raise ValueError(f"non-canonical protected skill path casing rejected: {skill_posix}")
-    read_root = root
-    if skill_posix.startswith(("02_SKILL_LIBRARY/local_catalog/", "skills/local_catalog/")) and not (Path(root) / skill_posix).is_file():
-        read_root = resolve_library_root(root)
+    # Choose the same immutable library as the index builder, even in a partial checkout.
+    # Public local skills and tracked Core packs must never fall back to a private library.
+    is_core_canonical = skill_posix.startswith("02_SKILL_LIBRARY/local_catalog/")
+    read_root = resolve_library_root(root) if is_core_canonical else root
     is_core_third_party = skill_posix.startswith("02_SKILL_LIBRARY/third_party/")
     tp_manifest_hashes = None
     if is_core_third_party:
@@ -235,7 +236,6 @@ def load(root, selection, *, approved_roots, references=(), contract=None):
         "02_SKILL_LIBRARY/source_candidates/",
         "02_SKILL_LIBRARY/source_variants/",
     ))
-    is_core_canonical = skill_posix.startswith("02_SKILL_LIBRARY/local_catalog/")
     for ref in requested:
         if ref not in links or PurePosixPath(ref).suffix.lower() not in REF_TYPES:
             raise ValueError(f"reference is not an approved linked document: {ref}")

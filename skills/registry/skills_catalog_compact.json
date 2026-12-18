@@ -488,7 +488,7 @@
       "license": "MIT",
       "partition": "core",
       "path": "skills/core/qa-funnel/SKILL.md",
-      "summary": "Execute the 3-tier verification and cross-model QA funnel (deterministic Tier 0 -> surface sweep Tier 1 -> blind deep review Tier 2) with...",
+      "summary": "Test a change in its intended environment and arrange independent review when the impact warrants it.",
       "upstream": "starter-core"
     },
     {
@@ -512,7 +512,7 @@
       "license": "MIT",
       "partition": "core",
       "path": "skills/core/release-hygiene/SKILL.md",
-      "summary": "Prepare clean public releases using Epoch-Locked Pragmatic SemVer, leak guards, permissive OSS license checks, and batched changelogs",
+      "summary": "Check a local ArborGraft candidate before an approved public release.",
       "upstream": "starter-core"
     },
     {
@@ -696,7 +696,7 @@
       "license": "MIT",
       "partition": "core",
       "path": "skills/core/workbench-router/SKILL.md",
-      "summary": "Route a task to minimal verified Workbench skills and verify SHA-256 readback before execution",
+      "summary": "Find and verify a relevant ArborGraft skill when local guidance would change the outcome.",
       "upstream": "starter-core"
     },
     {

@@ -3,7 +3,17 @@
 All notable changes to **ArborGraft** — *The Governed Self-Evolving Universal Agentic Project Workbench* *(formerly Agentic Project Workbench Unified / `APWU`; package `arborgraft`, legacy script alias `workbench-core`)* are documented here.
 Releases follow **Epoch-Locked Pragmatic SemVer** (`PATCH` default for backwards-compatible upgrades, `MINOR` for architectural era shifts, `MAJOR` for breaking schema changes).
 
-## [1.5.3] - 2026-12-12
+## [2.0.0] - 2026-12-19
+
+- **Migration for 1.5.2 users.** Update scripts and custom project templates before switching. New templates require schema version 2. Existing project files stay in place. See the [migration table](UPGRADE.md).
+- `search` returns ranked candidates in `candidates` with status `MATCHES` or `NO_MATCH`. It never selects a primary skill or creates a plan. It hides archived entries by default, even for an exact ID. Use `route` for selection and `--support`.
+
+- Small authorized offline projects start with `STATE.md` and `deliverables/`. Answers and examples stay in chat.
+- Use `project create <id> --type <type>` and `project list`. Existing projects can be inspected without automatically migrating their contents.
+- **Breaking changes** include removal of the former task lifecycle, workspace registry, mandatory job files for ordinary work, legacy onboarding alias and automated evolution prompts. Review [upgrade guidance](UPGRADE.md) before changing an existing installation.
+- Refreshed five project guides, local skill discovery, scoped research checks and instructions for both language editions. The public catalog retains 89 skills.
+
+## [1.5.3] - 2026-12-12 (local pre-2.0.0 checkpoint, untagged)
 
 ### Added & Simplified — Adaptive Harness Root Simplification, Google Drive Transient Resilience & Applicable-Only Tool Obligations
 - **Google Drive Desktop Transient Resilience (`paths.py`, `ledger.py`, `linter.py`, `export_public_starter.py`, `.gitignore`):**

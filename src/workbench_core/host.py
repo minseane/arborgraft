@@ -13,7 +13,7 @@ from pathlib import Path
 import re
 
 from .layout import detect_layout
-from .ledger import SENSITIVE
+from .paths import SENSITIVE
 from .paths import read_json
 
 CONFIG = "03_CAPABILITY_ROUTING/config"

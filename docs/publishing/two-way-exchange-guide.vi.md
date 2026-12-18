@@ -6,7 +6,7 @@
 
 ## 1. Chuẩn Bị Nền Tảng Đích Ngay Từ `W1` (Trước Khi Đóng Gói `W5`)
 
-Đừng đợi code xong mới nghĩ tới chuyện phát hành. Ngay ở **`W1` Discovery / Recon** (`research/00_onboarding_recon.md`), AI phải tự rà yêu cầu thực tế của nền tảng mà sản phẩm sẽ chạy:
+Đừng đợi code xong mới nghĩ tới chuyện phát hành. Ngay ở **`W1` Discovery / Recon** , AI phải tự rà yêu cầu thực tế của nền tảng mà sản phẩm sẽ chạy:
 - **GitHub OSS / CLI / Package:** Giấy phép (`MIT`/`Apache-2.0`/`BSD` + tuyên bố Output Ownership), README hướng người dùng (không dính ghi chú dev nội bộ), hướng dẫn cài đặt & nâng cấp, tag SemVer và tệp `.zip` + `.sha256`.
 - **Web App / SaaS:** Tên miền, HTTPS, CORS/CSP, phân tách staging/prod, quyền dữ liệu riêng tư (`Group D`), khả năng truy cập (`WCAG`) và tốc độ tải (`LCP`).
 - **Mobile (`Google Play` / `App Store`):** Định dạng gói (`AAB`/`IPA`), khóa ký ứng dụng ngoài Git, khai báo quyền riêng tư, kênh thử nghiệm nội bộ trước khi mở toàn bộ người dùng.
@@ -38,10 +38,10 @@
 ### Chiều Xuôi: Chủ Repo (`main`) -> Người Dùng (Kiểm Tra Bản Mới & Nâng Cấp An Toàn)
 - **Kiểm tra phiên bản mới chủ động (`0` gọi mạng ngầm):** Người dùng hoặc trợ lý AI chạy `python -B wb.py --json doctor --check-update` (hoặc hỏi *"Kiểm tra bản cập nhật ArborGraft"*). Lệnh tự nhận diện máy đang dùng `git_clone` hay `zip_extract`, báo bản mới từ GitHub Releases và hướng dẫn từng bước — **không** tự ý ghi đè dữ liệu.
 - **Cách A — Đang dùng `git clone`:** Chạy `git checkout main && git pull --ff-only origin main` (tránh pull nhầm khi đang ở nhánh phụ; `workspaces/`, `config/*.local.json`, `config/private_leak_rules.json` và `skills/local_catalog/` vẫn nguyên vẹn), sau đó chạy `doctor` và `verify-core --portable`.
-- **Cách B — Tải bản Release `.zip` (không dùng Git):** Kiểm tra `.sha256`, giải nén bản mới sang một **thư mục mới cùng cấp** (không giải nén đè lên thư mục cũ), chỉ sao chép `workspaces/`, `config/*.local.json`, `config/private_leak_rules.json` (nếu có) và `skills/local_catalog/` từ thư mục cũ sang (hợp nhất thêm `config/project_registry.json` nếu từng bật `--track-registry`), đối chiếu xanh `python -B wb.py --json doctor` + `verify-core --portable` rồi mới lưu trữ thư mục cũ.
-- **Xem trước thay đổi Preset (`2-Way Update Preview`):** Nếu dự án có ghim `_project/pdp.json`, đối chiếu `pdp_sha256` với `presets/presets_manifest.json` để xem diff trước khi cập nhật, bảo toàn phần tùy chỉnh cục bộ (`local_overlay_paths`).
+- Với bản ZIP, kiểm mã SHA-256, giải nén vào thư mục mới và sao lưu dự án trước khi chuyển dữ liệu. Kiểm lại bản sao và chạy `doctor` cùng `verify-core --portable` tại đích.
+- So sánh hướng dẫn mới với quyết định riêng còn hiệu lực trước khi áp dụng.
 
 ### Chiều Ngược: Người Dùng -> Chủ Repo (Báo Lỗi & Đóng Góp `CSE -> PR`)
-- Người dùng ghi nhận lỗi hoặc cải tiến vào `_project/registers/lessons.md`, gửi Issue qua mẫu trong `.github/ISSUE_TEMPLATE/` (kèm output `doctor`, **không** gửi kèm đường dẫn máy cá nhân hay secret).
+- Khi gửi báo lỗi, mô tả cách tái hiện bằng dữ liệu mẫu đã loại bỏ thông tin cá nhân.
 - Khi gửi Pull Request: giữ lõi thuần Python chuẩn (`dependencies = []`), kèm ít nhất 1 test tái hiện, giấy phép skill permissive tương thích (`MIT`/`Apache-2.0`/`BSD`, `0` phụ thuộc `mcp:*` bắt buộc), và chạy xanh `python -B wb.py --json verify-core --portable`.
 - Ranh giới giữa repo riêng của tác giả và repo Public luôn đi một chiều qua exporter sạch (config runtime Public giữ trung tính `[]` / `{}`), còn bài học từ cộng đồng chỉ được chọn lọc đưa lên lõi khi dùng chung cho `>= 2` loại dự án và không làm phình hệ thống.

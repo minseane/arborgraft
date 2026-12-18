@@ -8,11 +8,10 @@ import tempfile
 
 from .frontmatter import parse
 from .layout import detect_layout
-from .ledger import _lock
 from .loader import REF_TYPES, _link_paths
 from .paths import (
     HEX,
-    JSON_MISSING,
+    _lock,
     _safe_link_count,
     atomic_replace_with_retry,
     is_junction,
@@ -32,16 +31,12 @@ SUMS = LIBRARY + "/LOCAL_SKILL_LIBRARY_SHA256SUMS.txt"
 RETIRED = LIBRARY + "/retired_31/RETIRED_SKILLS.md"
 REGISTRY = LIBRARY + "/registry/SHARED_SKILL_REGISTRY_V0.1.json"
 REGISTRY_V2 = LIBRARY + "/registry/SHARED_SKILL_REGISTRY_V0.2.json"
-MECHANISMS = LIBRARY + "/registry/MECHANISM_REGISTRY_V0.1.json"
-RULES = "03_CAPABILITY_ROUTING/config/routing_rules.json"
 SCOPE_ALIASES = "03_CAPABILITY_ROUTING/config/scope_aliases.json"
 V2_POLICY = "03_CAPABILITY_ROUTING/config/skill_v2_policy.json"
-BRANCH_REGISTRY = "04_PROJECT_FACTORY/PROJECT_BRANCH_REGISTRY.json"
 IMPORTED_FILES = LIBRARY + "/registry/IMPORTED_SKILL_FILES_SHA256_MANIFEST_V0.1.json"
 CORE_THIRD_PARTY = LIBRARY + "/third_party"
 THIRD_PARTY_MANIFEST = LIBRARY + "/registry/THIRD_PARTY_SKILL_FILES_SHA256_MANIFEST_V0.1.json"
 PARTITIONS = {"main": "main", "secondary": "secondary", "secondary_design": "design"}
-_ALLOWED_RULE_KEYS = frozenset({"dependencies", "supported_hosts", "negative_triggers", "positive_triggers", "conflicts_with"})
 _COMPACT_CATALOG_MAX_BYTES = 50 * 1024
 
 
@@ -49,16 +44,6 @@ def _raise_walk_error(exc):
     raise ValueError(f"unable to inspect upstream pack directory {getattr(exc, 'filename', '')!r}: {exc}") from exc
 
 
-def _validate_rule_entry(sid, rule):
-    if not isinstance(rule, dict):
-        raise ValueError(f"routing rule for {sid} must be a JSON object")
-    extra = set(rule) - _ALLOWED_RULE_KEYS
-    if extra:
-        raise ValueError(f"unsupported routing rule keys for {sid}: {sorted(extra)}")
-    for key, val in rule.items():
-        if not isinstance(val, list) or not all(isinstance(item, str) and item.strip() for item in val):
-            raise ValueError(f"routing rule {sid}.{key} must be a list of non-empty strings")
-    return rule
 CANDIDATE_DEPENDENCIES = {
     "bmad-deep-recon": "runtime:bmad-project",
     "bmad-review": "runtime:bmad-project",
@@ -103,7 +88,8 @@ def _record(root, path, checksum, skill_id, **fields):
     meta = parse(data)
     return dict(id=skill_id, path=path, sha256=actual, **meta, **fields)
 
-def _canonical(root, exclusions, rules):
+def _canonical(root, exclusions):
+    dependencies = read_json(root, V2_POLICY).get("tool_dependencies", {})
     lib_root = resolve_library_root(root)
     expected = sums(root, SUMS)
     found = set()
@@ -125,14 +111,12 @@ def _canonical(root, exclusions, rules):
             rel = f"{partition}/skills/{skill_id}/SKILL.md"
             if skill_id in exclusions or rel not in expected or rel in found:
                 raise ValueError(f"invalid canonical Skill: {rel}")
-            rule = _validate_rule_entry(skill_id, rules.get(skill_id, {}))
             result.append(_record(lib_root, f"{LOCAL}/{rel}", expected[rel], skill_id,
                                   key=skill_id, partition=partition, status="canonical",
                                   route_enabled=True, source_version="0.3.7",
                                   source={"archive": archive, "archive_sha256": manifest["source_archive_sha256"].lower(),
                                           "manifest": manifest_path},
-                                  routing_evidence=RULES if rule else None,
-                                  **({"dependencies": []} | rule)))
+                                  dependencies=dependencies.get(skill_id, [])))
             found.add(rel)
         actual = {p.parent.name for p in safe_path(lib_root, f"{LOCAL}/{partition}/skills").glob("*/SKILL.md")}
         if actual != set(ids):
@@ -143,7 +127,7 @@ def _canonical(root, exclusions, rules):
     return sorted(result, key=lambda row: row["id"])
 
 
-def _core_third_party(root, exclusions, rules, seen_ids):
+def _core_third_party(root, exclusions, seen_ids):
     """Load and verify tracked Core third-party MIT/Apache-2.0/BSD skill packs."""
     root_path = Path(root).resolve(strict=True)
     tp_dir = safe_path(root_path, CORE_THIRD_PARTY)
@@ -213,7 +197,6 @@ def _core_third_party(root, exclusions, rules, seen_ids):
             rel = f"{CORE_THIRD_PARTY}/{upstream_dir.name}/{sid}/SKILL.md"
             if rel not in expected_files:
                 raise ValueError(f"Core third-party Skill missing from manifest: {rel}")
-            rule = _validate_rule_entry(sid, rules.get(sid, {}))
             rec = _record(
                 root_path,
                 rel,
@@ -231,9 +214,8 @@ def _core_third_party(root, exclusions, rules, seen_ids):
                     "license_file": lic_name,
                     "manifest": THIRD_PARTY_MANIFEST,
                 },
-                routing_evidence=RULES if rule else None,
                 reference_hashes=_oss_reference_hashes(root_path, rel),
-                **({"dependencies": []} | rule),
+                dependencies=[],
             )
             _validate_third_party_skill_license(
                 rec.get("license"), spdx, f"{upstream_dir.name}/{sid}/SKILL.md"
@@ -311,29 +293,11 @@ def _imports(root, canonical, exclusions):
 
 def build(root):
     exclusions = retired(root)
-    rules = read_json(root, RULES)
-    if not isinstance(rules, dict):
-        raise ValueError("routing_rules.json must be a JSON object")
-    archive_canonical = _canonical(root, exclusions, rules)
+    archive_canonical = _canonical(root, exclusions)
     seen_ids = {row["id"] for row in archive_canonical}
-    tp_canonical = _core_third_party(root, exclusions, rules, seen_ids)
+    tp_canonical = _core_third_party(root, exclusions, seen_ids)
     canonical = sorted(archive_canonical + tp_canonical, key=lambda row: row["id"])
     _unique([item["id"] for item in canonical], "canonical IDs")
-    canonical_ids = {item["id"] for item in canonical}
-    if set(rules) - canonical_ids:
-        raise ValueError("routing rule points to unknown Skill")
-    for sid, rdata in rules.items():
-        if not isinstance(rdata, dict):
-            continue
-        conflicts = rdata.get("conflicts_with") or []
-        if not isinstance(conflicts, list):
-            raise ValueError(f"conflicts_with for {sid} must be a list")
-        for peer in conflicts:
-            if peer == sid or peer not in canonical_ids:
-                raise ValueError(f"invalid conflicts_with target {peer!r} for {sid}")
-            peer_conflicts = (rules.get(peer) or {}).get("conflicts_with") or []
-            if sid not in peer_conflicts:
-                raise ValueError(f"asymmetric conflicts_with relation between {sid} and {peer}")
     candidates, variants = _imports(root, {row["id"]: row for row in canonical}, exclusions)
     links = defaultdict(list)
     for row in variants:
@@ -347,46 +311,21 @@ def build(root):
     return dict(schema_version=1, canonical=canonical, candidates=candidates, variants=variants,
                 exclusions=exclusions, counts=counts)
 
-def _read_scope_ids(root_path, rel_path, *, optional=False):
-    branch_data = read_optional_json(root_path, rel_path) if optional else read_json(root_path, rel_path)
-    if branch_data is JSON_MISSING:
-        return set()
-    if (not isinstance(branch_data, dict)
-            or type(branch_data.get("schema_version")) is not int
-            or branch_data["schema_version"] != 1
-            or not isinstance(branch_data.get("projects"), list)):
-        raise ValueError(f"{rel_path}: invalid project registry structure")
-    ids = set()
-    for entry in branch_data["projects"]:
-        if not isinstance(entry, dict):
-            raise ValueError(f"{rel_path}: project entry must be an object")
-        pid = entry.get("project_id")
-        if not isinstance(pid, str) or not pid.strip():
-            raise ValueError(f"{rel_path}: project entry requires non-empty string project_id")
-        if pid in ids:
-            raise ValueError(f"{rel_path}: duplicate project_id {pid}")
-        ids.add(pid)
-    return ids
+def _policy_scopes(policy):
+    assignments = policy.get("branch_scope_assignments", {})
+    if not isinstance(assignments, dict) or any(not scope.strip() for scope in assignments):
+        raise ValueError("invalid skill scope assignments")
+    return frozenset({"CORE", "GENERAL", *assignments})
 
 
 def valid_project_scopes(root, *, include_local=False):
-    """Return fixed system scopes plus dynamic branch project_ids from tracked (and optional local) registry."""
-    root_path = Path(root)
-    layout = detect_layout(root_path)
-    tracked_ids = _read_scope_ids(root_path, layout.branch_registry_path, optional=include_local)
-    branch_ids = set(tracked_ids)
-    if include_local:
-        local_ids = _read_scope_ids(root_path, layout.local_branch_registry_path, optional=True)
-        overlap = sorted(tracked_ids & local_ids)
-        if overlap:
-            raise ValueError(
-                f"duplicate project across tracked and local branch registries: {', '.join(overlap)}"
-            )
-        branch_ids.update(local_ids)
-    return frozenset({"CORE", "GENERAL"}) | branch_ids
+    """Skill scopes are categories, independent of any project inventory."""
+    if detect_layout(root).mode == "oss":
+        return frozenset({"CORE", "GENERAL"})
+    return _policy_scopes(read_optional_json(root, V2_POLICY, {}))
 
 
-def _apply_v2_policy(canonical_rows, allowed_scopes, policy, mechanisms):
+def _apply_v2_policy(canonical_rows, allowed_scopes, policy):
     canon_ids = {row["id"] for row in canonical_rows}
 
     protected_ids = set(policy.get("protected_active_ids", []))
@@ -409,20 +348,10 @@ def _apply_v2_policy(canonical_rows, allowed_scopes, policy, mechanisms):
         if unknown:
             raise ValueError(f"v2 policy branch {branch_id} contains unknown canonical IDs: {sorted(unknown)}")
 
-    for cluster in mechanisms.get("clusters", []):
-        cluster_ids = (
-            set(cluster.get("canonical_owner", []))
-            | set(cluster.get("siblings_or_aliases", []))
-            | set(cluster.get("distinct_mechanism", {}).keys())
-            | set(cluster.get("demote_or_conflict", []))
-        )
-        unknown = cluster_ids - canon_ids
-        if unknown:
-            raise ValueError(f"mechanism cluster {cluster.get('cluster_id')} has unknown IDs: {sorted(unknown)}")
-
-    unknown_branch_scopes = sorted(set(branch_assignments) - set(allowed_scopes))
-    if unknown_branch_scopes:
-        raise ValueError(f"branch_scope_assignments references unknown scope(s): {unknown_branch_scopes}")
+    for sid, deps in policy.get("tool_dependencies", {}).items():
+        if (sid not in canon_ids or not isinstance(deps, list) or not deps
+                or any(not isinstance(dep, str) or not re.fullmatch(r"(?:cli|mcp):[\w.-]+", dep) for dep in deps)):
+            raise ValueError(f"invalid tool dependencies for {sid!r}")
 
     active_ids = protected_ids | extra_ids
     canonical_v2 = []
@@ -460,16 +389,15 @@ def _apply_v2_policy(canonical_rows, allowed_scopes, policy, mechanisms):
 
 def build_v2(root):
     base = build(root)
-    allowed_scopes, policy, mechanisms = _validate_v2_policy_and_mechanisms(root)
-    canonical_v2 = _apply_v2_policy(base["canonical"], allowed_scopes, policy, mechanisms)
+    allowed_scopes, policy = _v2_policy(root)
+    canonical_v2 = _apply_v2_policy(base["canonical"], allowed_scopes, policy)
 
     counts = dict(base["counts"])
     counts["active"] = sum(1 for row in canonical_v2 if row["lifecycle_tier"] == "ACTIVE")
     counts["cold_archive"] = sum(1 for row in canonical_v2 if row["lifecycle_tier"] == "COLD_ARCHIVE")
     return dict(
         schema_version=2,
-        scope_source=BRANCH_REGISTRY,
-        mechanisms_path=MECHANISMS,
+        scope_source=V2_POLICY,
         valid_scopes=sorted(allowed_scopes),
         canonical=canonical_v2,
         candidates=base["candidates"],
@@ -479,11 +407,9 @@ def build_v2(root):
     )
 
 
-def _validate_v2_policy_and_mechanisms(root):
-    allowed_scopes = valid_project_scopes(root, include_local=False)
+def _v2_policy(root):
     policy = read_json(root, V2_POLICY)
-    mechanisms = read_json(root, MECHANISMS)
-    return allowed_scopes, policy, mechanisms
+    return _policy_scopes(policy), policy
 
 
 def validate_portable(root, path=REGISTRY):
@@ -500,6 +426,7 @@ def validate_portable(root, path=REGISTRY):
         raise ValueError("registry exclusions differ from RETIRED_SKILLS.md")
 
     expected_sums = sums(root, SUMS)
+    dependencies = read_json(root, V2_POLICY).get("tool_dependencies", {})
     canonical = actual.get("canonical") or []
     canon_by_id = {}
     found_rels = set()
@@ -516,6 +443,10 @@ def validate_portable(root, path=REGISTRY):
                 raise ValueError(f"canonical Skill path missing from SHA manifest: {sid}")
             if row.get("sha256") != expected_sums[expected_rel]:
                 raise ValueError(f"canonical Skill SHA differs from manifest: {sid}")
+            if row.get("dependencies") != dependencies.get(sid, []):
+                raise ValueError(f"canonical Skill dependency mismatch: {sid}")
+            if {"routing_evidence", "positive_triggers", "negative_triggers", "conflicts_with"} & row.keys():
+                raise ValueError(f"obsolete routing metadata: {sid}")
             found_rels.add(expected_rel)
         canon_by_id[sid] = row
     if found_rels != set(expected_sums):
@@ -532,10 +463,7 @@ def validate_portable(root, path=REGISTRY):
         or tp_man_path.is_symlink()
     )
     if has_tp_surface:
-        rules = read_json(root, RULES)
-        if not isinstance(rules, dict):
-            raise ValueError("routing_rules.json must be a JSON object")
-        expected_tp = _core_third_party(root, exclusions, rules, set(legacy_ids))
+        expected_tp = _core_third_party(root, exclusions, set(legacy_ids))
     else:
         expected_tp = []
     if len(tp_rows) != len(expected_tp):
@@ -591,10 +519,10 @@ def validate_portable(root, path=REGISTRY):
             raise ValueError(f"portable registry count mismatch for {key!r}")
 
     if version == 2:
-        allowed_scopes, policy, mechanisms = _validate_v2_policy_and_mechanisms(root)
-        if actual.get("valid_scopes") != sorted(allowed_scopes):
-            raise ValueError("v2 valid_scopes differs from PROJECT_BRANCH_REGISTRY.json")
-        expected_canonical_v2 = _apply_v2_policy(canonical, allowed_scopes, policy, mechanisms)
+        allowed_scopes, policy = _v2_policy(root)
+        if actual.get("scope_source") != V2_POLICY or actual.get("valid_scopes") != sorted(allowed_scopes):
+            raise ValueError("v2 valid_scopes differs from skill scope policy")
+        expected_canonical_v2 = _apply_v2_policy(canonical, allowed_scopes, policy)
         if canonical != expected_canonical_v2:
             raise ValueError("v2 canonical skills differ from active scope/lifecycle policy")
         active_count = sum(1 for row in expected_canonical_v2 if row["lifecycle_tier"] == "ACTIVE")
@@ -782,10 +710,6 @@ def build_oss(root):
     """Build deterministic v2-compatible index from clean OSS layout (skills/core + skills/third-party)."""
     root_path = Path(root).resolve(strict=True)
     layout = detect_layout(root_path)
-    rules_rel = f"{layout.config_dir}/routing_rules.json"
-    rules = read_json(root_path, rules_rel) if (root_path / rules_rel).is_file() else {}
-    if not isinstance(rules, dict):
-        raise ValueError("routing_rules.json must be a JSON object")
     allowed_scopes = ["CORE", "GENERAL"]
 
     canonical = []
@@ -806,7 +730,6 @@ def build_oss(root):
                 raise ValueError(f"duplicate OSS core skill id: {sid}")
             seen_ids.add(sid)
             rel = f"skills/core/{sid}/SKILL.md"
-            rule = _validate_rule_entry(sid, rules.get(sid, {}))
             rec = _record(
                 root_path,
                 rel,
@@ -821,10 +744,9 @@ def build_oss(root):
                 demotion_reason=None,
                 source_version="1.0.0",
                 source={"type": "core", "upstream": "starter-core", "license": root_spdx or "MIT"},
-                routing_evidence=rules_rel if rule else None,
                 reference_hashes=_oss_reference_hashes(root_path, rel),
                 variants=[],
-                **({"dependencies": []} | rule),
+                dependencies=[],
             )
             core_lic = rec.get("license")
             if core_lic not in APPROVED_OSS_LICENSES:
@@ -853,7 +775,6 @@ def build_oss(root):
                     raise ValueError(f"duplicate OSS skill id across packs: {sid}")
                 seen_ids.add(sid)
                 rel = f"skills/third-party/{upstream_dir.name}/{sid}/SKILL.md"
-                rule = _validate_rule_entry(sid, rules.get(sid, {}))
                 rec = _record(
                     root_path,
                     rel,
@@ -873,10 +794,9 @@ def build_oss(root):
                         "license": spdx,
                         "license_file": lic_name,
                     },
-                    routing_evidence=rules_rel if rule else None,
                     reference_hashes=_oss_reference_hashes(root_path, rel),
                     variants=[],
-                    **({"dependencies": []} | rule),
+                    dependencies=[],
                 )
                 _validate_third_party_skill_license(
                     rec.get("license"), spdx, f"{upstream_dir.name}/{sid}/SKILL.md"
@@ -897,21 +817,6 @@ def build_oss(root):
                     )
                 canonical.append(rec)
 
-    # Validate routing rule keys and symmetric conflicts_with invariants across discovered skills.
-    unknown_rule_keys = sorted(set(rules) - seen_ids)
-    if unknown_rule_keys:
-        raise ValueError(f"routing_rules.json references unknown skill IDs: {unknown_rule_keys}")
-    for sid, rdata in rules.items():
-        conflicts = rdata.get("conflicts_with") or []
-        if not isinstance(conflicts, list):
-            raise ValueError(f"conflicts_with for {sid} must be a list")
-        for peer in conflicts:
-            if peer == sid or peer not in seen_ids:
-                raise ValueError(f"invalid conflicts_with target {peer!r} for {sid}")
-            peer_conflicts = (rules.get(peer) or {}).get("conflicts_with") or []
-            if sid not in peer_conflicts:
-                raise ValueError(f"asymmetric conflicts_with relation between {sid} and {peer}")
-
     canonical.sort(key=lambda row: row["id"])
     core_count = sum(1 for row in canonical if row["partition"] == "core")
     tp_count = sum(1 for row in canonical if row["partition"] == "third-party")
@@ -927,7 +832,6 @@ def build_oss(root):
     return {
         "schema_version": 2,
         "layout": "oss",
-        "scope_source": layout.branch_registry_path,
         "valid_scopes": allowed_scopes,
         "canonical": canonical,
         "candidates": [],
@@ -938,7 +842,6 @@ def build_oss(root):
 
 
 OSS_COMPACT_REGISTRY = "skills/registry/skills_catalog_compact.json"
-OSS_MECHANISMS = "skills/registry/mechanisms.json"
 
 
 def _concise_summary(description):
@@ -1065,9 +968,6 @@ def write_oss_registry(root, path=OSS_REGISTRY):
                 f"OSS compact skill catalog size ({len(compact_bytes)} bytes) exceeds < {_COMPACT_CATALOG_MAX_BYTES} byte limit"
             )
         _atomic_pair_write(target, content, compact_target, compact_bytes)
-        mech_target = safe_path(root, OSS_MECHANISMS)
-        if not mech_target.exists() and not mech_target.is_symlink():
-            _atomic_pair_write(mech_target, json_bytes({"schema_version": 1, "clusters": []}))
     else:
         _atomic_pair_write(target, content)
     return validate_oss(root, path)
@@ -1107,45 +1007,4 @@ def validate_oss(root, path=OSS_REGISTRY):
                 "(run 'python wb.py build-registry' or 'PYTHONPATH=src python -B -m workbench_core build-registry' "
                 "if you intentionally edited a skill)"
             )
-        if not (root_path / OSS_MECHANISMS).is_file():
-            raise ValueError(f"missing OSS mechanisms registry: {OSS_MECHANISMS}")
-        mech = read_json(root_path, OSS_MECHANISMS)
-        if (
-            not isinstance(mech, dict)
-            or type(mech.get("schema_version")) is not int
-            or mech["schema_version"] != 1
-            or not isinstance(mech.get("clusters"), list)
-        ):
-            raise ValueError(f"invalid OSS mechanisms registry: {OSS_MECHANISMS}")
-        if safe_path(root_path, OSS_MECHANISMS).read_bytes() != json_bytes(mech):
-            raise ValueError(f"{OSS_MECHANISMS} differs from canonical JSON format")
-        seen_ids = {row["id"] for row in expected["canonical"]}
-        seen_clusters = set()
-        for cluster in mech["clusters"]:
-            if not isinstance(cluster, dict):
-                raise ValueError(f"invalid cluster entry in {OSS_MECHANISMS}")
-            cid = cluster.get("cluster_id")
-            if not isinstance(cid, str) or not cid.strip() or cid in seen_clusters:
-                raise ValueError(f"invalid or duplicate cluster_id in {OSS_MECHANISMS}: {cid!r}")
-            seen_clusters.add(cid)
-            distinct = cluster.get("distinct_mechanism")
-            if distinct is not None:
-                if not isinstance(distinct, dict) or any(
-                    not isinstance(k, str)
-                    or not isinstance(v, list)
-                    or not all(isinstance(p, str) and p.strip() for p in v)
-                    for k, v in distinct.items()
-                ):
-                    raise ValueError(f"invalid distinct_mechanism mapping in cluster {cid!r}")
-            cluster_ids = (
-                set(cluster.get("canonical_owner", []))
-                | set(cluster.get("siblings_or_aliases", []))
-                | set((distinct or {}).keys())
-                | set(cluster.get("demote_or_conflict", []))
-            )
-            unknown = cluster_ids - seen_ids
-            if unknown:
-                raise ValueError(
-                    f"OSS mechanism cluster {cid} references unknown IDs: {sorted(unknown)}"
-                )
     return expected["counts"]

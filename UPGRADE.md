@@ -11,45 +11,34 @@ python -B wb.py --json doctor --check-update
 - Reads local version + upstream repo from `pyproject.toml` and checks GitHub's latest release API read-only (`0` local edits, `"auto_applied": false`), seamlessly handling same-owner GitHub repository renames (`minseane/agentic-project-workbench-unified` <-> `minseane/arborgraft`).
 - Automatically detects whether your folder is a **`git_clone`** or a **`zip_extract`** and outputs exact safe upgrade steps (`UPDATE_AVAILABLE`, `UP_TO_DATE`, `OFFLINE_OR_UNREACHABLE`, `NOT_CONFIGURED` if local `pyproject.toml` lacks valid version/GitHub repo metadata, or `NO_RELEASE_PUBLISHED` if GitHub returns HTTP 404).
 
-## 2. What Stays Safe During Upgrades
+## 2. Keep local work safe
 
-- `workspaces/<id>/` (git-ignored): your active project branches, `_project/state.md`, `_project/pdp.json`, research, staging, and deliverables.
-- `config/*.local.json` & optional `config/private_leak_rules.json` (git-ignored): local runtime overrides (`runtime_profiles.local.json`), UI preferences (`user_preferences.local.json`), custom leak rules, and tool snapshots.
-- `skills/local_catalog/` (git-ignored): curated external skills synced via `skills-sync`.
-- *(Note: if you ever opted into `--track-registry` when creating a branch, inspect and merge those entries in `config/project_registry.json` explicitly.)*
+Back up workspaces, local configuration and skills/local_catalog outside the installation.
+Compare counts and content hashes before switching. Install into a new directory.
+For Git, use a clean clone and check the intended revision. For a ZIP, verify the published SHA-256 before extraction.
+Review local changes separately. Do not copy private settings or workspaces into a distribution.
 
-## 3. Option A — Upgrading a Git Clone
+## 3. Migration from 1.5.2 to 2.0.0
 
-Confirm you are on `main` (never pull `origin main` onto an unrelated branch):
-```bash
-git checkout main
-git pull --ff-only origin main
-python -B wb.py --json doctor
-python -B wb.py --json verify-core --portable
-```
+Keep your original installation intact. In a fresh 2.0.0 installation, try a copy of a representative project and update any automation you rely on before switching.
 
-## 4. Option B — Upgrading a Downloaded Release ZIP (No Git Required)
+| In 1.5.2 | In 2.0.0 |
+|---|---|
+| `/apwu-new` | Use plain language or `/arborgraft-new` where supported. |
+| `project create` with owner, integrator, objective, name and preset flags | Use `python -B wb.py project create stock-check --type software-tool` with an unused name. Give the assistant the objective and constraints in plain language. |
+| Custom `templates/*/PROJECT.json` files | Start from the new template for that project type. Keep `schema_version` at 2, `directories` as `["deliverables"]` and the sole file `STATE.md` with its `{{project_id}}` placeholder. Changing the number alone will fail. |
+| Existing project manifests, registers and `_project/state.md` | Leave them intact. Check the latest output against the old notes. Only new templates require version 2. |
+| `project ready`, `lock-plan`, `set-status`, `reopen`, task, ledger and checkpoint commands | Remove those calls. For substantial changes, review the plan separately. Keep current decisions in project notes and final work in `deliverables/`. A project with an `ARCHIVED.md` marker stays out of the active list. |
+| `search` scripts expecting a selected skill | Read `candidates` when status is `MATCHES`. Both `primary` and `plan` are null. For selection use `route`, which retains `--support`. Check the status even when the command exits successfully. |
+| `evolution-*`, `skill-ablation`, `pack-context`, `ingest-return`, `workflow` and `verify` | Retire these calls from automation. Check the actual deliverable and test the relevant workflow. Use `verify-core --portable` to check the workbench installation itself. |
 
-Never extract a new release ZIP directly over your active working directory:
-1. Download the new release `.zip` and verify its `.sha256` checksum.
-2. Extract it into a **new sibling directory** (e.g., `arborgraft-v1.5.0/` alongside `agentic-project-workbench-unified-v1.4.2/`).
-3. Copy **only** these user-owned folders/files from your old directory into the new one (verify hashes/counts before archiving the old folder — all `v1.4.x` `workspaces/`, `PROJECT.json`, `_project/pdp.json`, `JOB*.json`, and `*.local.json` files stay 100% compatible in `v1.5.0`):
-   - `workspaces/` (if present)
-   - `config/*.local.json` and optional `config/private_leak_rules.json` (if present; merge `config/project_registry.json` entries only if you used `--track-registry`)
-   - `skills/local_catalog/` (if you synced extra external skills)
-4. Inside the new directory, run:
-   ```bash
-   python -B wb.py --json doctor
-   python -B wb.py --json verify-core --portable
-   ```
-5. Archive or remove the old folder once all checks report `PASS`. *(You can also ask your AI assistant in the new folder to verify migrated workspaces after explicit confirmation.)*
+The untagged 1.5.3 checkpoint also had local experiments such as `context-budget` and `tool-check`. They were absent from the 1.5.2 release.
 
-## 5. Preset `2-Way Update Preview` (`_project/pdp.json`)
+## 4. Resume deliberately
 
-For any active branch pinning a preset in `presets/`, compare `_project/pdp.json` (`pdp_sha256`, `pdp_version`) against the updated `presets/presets_manifest.json` and review diffs before adopting new preset guidance — preserving all Layer-3 paths listed in `local_overlay_paths`. Review [CHANGELOG.md](CHANGELOG.md) for any new CLI flags.
-
-## 6. Local Installation Owner vs Upstream Maintainer Authority & Sanitized Bug Reports
-
-- **Local Installation Owner (Your Autonomy — No Developer Wait Needed):** You (and your local AI assistant within approved `JOB` bounds) have full authority to configure `config/*.local.json`, manage `workspaces/`, sync `skills/local_catalog/`, run `python -B wb.py --json doctor --check-workspaces`, execute safe local recovery (`recover_accepted`, expired lease reclaim, checkpoint restore, Git/ZIP rollback), and apply local workarounds without waiting for upstream developers or learning engine internals.
-- **Upstream Maintainer (`src/workbench_core/`, `presets/`, `templates/`, `skills/registry/`):** Core engine and shared preset/registry changes flow through the 3-Gate Selective Core Upstream Evolution process + full `verify-core` (`verification_scope == "FULL"`).
-- **Sanitized Bug Report (for `CLASS_4_CORE_BUG`):** When `doctor` reports an upstream engine defect (`STOP_AND_REPORT_UPSTREAM`), freeze mutations to protect progress and strip all private project names, local user/home paths, proprietary files, and secrets/tokens — share only ArborGraft version, OS/Python version, `incident_class`, minimal reproduction command, and sanitized `doctor --json` output.
+Open the old workspace read-only and compare the latest output with STATE.md or the legacy _project/state.md.
+Older files remain useful evidence. No automatic conversion or reactivation takes place.
+Check active projects with `python -B wb.py project list`. Archived folders stay on disk.
+Keep local overrides private and compare changed presets before borrowing new advice.
+Run `python -B wb.py --json verify-core --portable` at the new root, then test a copy of a representative project.
+Keep the old installation until the copy works. Restore it if the comparison fails.

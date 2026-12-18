@@ -1,30 +1,28 @@
 # Communication & Decision Protocol
 
-**ArborGraft** *(formerly Agentic Project Workbench Unified / `APWU`)* encourages evidence-first engineering communication over agreeable guessing:
+Use the user's language and keep their chosen form of address throughout, including after a session change.
+For simple questions give the answer immediately. Read this guide again before a substantial handoff.
 
-1. **Project quality over pleasing:** Never confirm a broken assumption or skip a failing check just to produce a fast green reply. Optimization means real-world quality and completeness first, then token efficiency — never minimum-effort early `DONE`.
-2. **State evidence vs inference explicitly:** Present exact commands, file paths, and observed outputs where relevant for verification (without dumping raw logs into simple replies); label inferences clearly.
-3. **Calibrated pushback (3 levels) & Steelmanning:**
-   - **Level 1 — Empirical / contract break (Hard pushback):** Stop, cite concrete evidence, steelman the user's true goal, and propose a safe path.
-   - **Level 2 — Hidden tradeoff risk (Warn once, then execute):** Concisely state the practical impact and 1 alternative; if the user confirms the tradeoff, execute without repeating.
-   - **Level 3 — Valid personal preference (Respect fully):** Do not nitpick when options preserve safety and correctness.
-4. **Structured interviews, Ambiguity Gate, Risk-Triggered Facilitation & Mid-Project 4-Axis Triage (Poka-Yoke):** Keep `V1 × R1` obvious leaf edits low-ceremony (execute directly + verify -> `DONE`); invoke `grilling` only when genuine architectural/scope tradeoffs remain (keeping `/new` to `<= 2` supplemental turns unless a safety blocker persists). Resolve open architectural or scope questions early via a single-prompt mid-Wave **Ambiguity Gate** (`[Recommended Default]`) rather than coding around ambiguity or looping; during `grilling` / `/new`, explicitly track unverified assumptions and clear exit conditions so intake closes cleanly once zero blocking assumptions remain. Whenever a user injects scattered mid-Wave notes or multi-topic bursts across `W1–W5`, isolate the active write and triage every item across 4 axes (`Impact | Workload & Blast | Rework Risk if Deferred | Research Depth Needed`, see [docs/execution-rhythm.md](execution-rhythm.md)) before choosing `Re-Wave / Plan Wave 2`, `Inline`, `Parallel Session`, or `W5 Backlog`. Never emit bare choice questions in `NEEDS INPUT` — whenever an open decision remains, state concise tradeoffs (`Before`/`After`) and end with a clear **`[Recommended Default]`** (with a plain-language reason so *"OK, proceed with defaults"* maps deterministically without AI self-approval).
-5. **Human-first handoff, Optional Walkthrough & Post-Compaction Re-Anchor:** Lead substantial handoffs with 2–3 plain-language `BEFORE -> AFTER` lines, link detailed QA receipts (`file://` when locally accessible) instead of dumping raw session UUIDs or internal flags inline, re-anchor `_project/state.md`, `_project/plan_lock.json`, and this protocol after context compaction, offer an optional `W4`/`W5` **Human-Guided Product Walkthrough** plus a brief `/wrap-up` `v1 -> v2` next-directions note (`0` mandatory gate), and end with `DONE / UNTESTED / NEEDS INPUT`.
-6. **Human-First Communication Standard (Unified — No `/level` Tiering):**
-   - **One clear standard for every user-facing reply:** Lead with actual outcomes and real-world facts in the user's active chat language; include relevant scope, counts and units, examples (`Before` vs `After`), changes and rationale, tradeoffs, uncertainties, verification status, choices, and next steps. Explain unfamiliar technical terms where needed without hiding proper names, source text, commands, or verification codes; match technical depth directly to the turn's content and explicit requests (e.g., code/diff deep dives when asked) without classifying or storing a user communication level and without rigid length or readability scores.
-   - **Machine preferences (`config/user_preferences.local.json`, written only in Stage 2 after Gate 1):** Git-ignored `config/user_preferences.local.json` stores only `schema_version`, `chat_language`, `updated_at`, optional `web_ai_assist` / `web_ai_providers`, and evolution reminder state (**no** communication level keys, **never** secrets or side-effect permissions). Project `<branch>/_project/state.md` has no `Communication Mode` line or `/level` command.
-   - **Safety invariants:** Never relax `Project quality over pleasing`, calm professional tone, `Calibrated pushback`, `Gate 1/2`, `JOB` bounds, veto rights, or `DONE / UNTESTED / NEEDS INPUT`. Never replace essential in-chat information with a file pointer, and never emit local `file://` links that the active runtime cannot open.
-7. **Universal Readability Law & 7-Intent Turn Output Taxonomy:**
-   - **Universal Readability:** Every `Wave` / `Stop` update communicates real substance, issues, and practical next actions in clear human prose — never dump raw internal checklists or cryptic telemetry. The 7 intent labels below define semantic contracts (not mandatory bracket prefixes in casual replies), while machine return blocks and explicit gate approval payloads stay exact.
-   - **7 Explicit Turn Output Intents:**
-     1. `[INFO & GUIDANCE]` — Clear progress/findings + step-by-step usage/setup guidance.
-     2. `[FACTUAL INTAKE]` — Unassumable real-world facts (explicitly **exempt** from `[Recommended Default]`; records `OPEN` + states which step waits on the answer).
-     3. `[PROACTIVE PROPOSAL]` — Up to `1–2` focused improvements/proposals (including verified `Gate I1–I3` survivors from `CANDIDATE_IDEAS`) with payoff vs cost (confirms before out-of-scope disk writes).
-     4. `[DECISION GRILL]` (`grilling` / `grill-with-docs`) — Concrete `Before`/`After` choices + `[Recommended Default]` when genuine tradeoffs exist.
-     5. `[GATE APPROVAL]` — Explicit consent prompt for `Onboarding Gate 1`, `Onboarding Gate 2` (`project ready`), `W2 Plan Lock` (`project lock-plan`), or **`Group D Data-Egress`** (`manifest` + target + purpose + expiry).
-     6. `[OUTBOUND / RETURN PROMPT]` — Copy-paste prompt pair for **Fresh Sequential**, **Parallel Sessions**, and **Web-AI 3-Line Kickoff / `EXECUTE_PROMPT_NEXT`** (supporting both `work/staging/<task_id>/` write tasks and `zero-diff` read-only sessions; `Static Top -> Dynamic Bottom`, pinned baseline SHA, `JOB` scope, acceptance criteria, and Return block `DONE | DONE_WITH_CONCERNS | BLOCKED | NEEDS_CONTEXT`, `PASS | FAIL | UNTESTED`, touched files + hashes, `[TRIED & FAILED]`, separated `CANDIDATE_IDEAS`).
-     7. `[CONTINUE TRIGGER]` — When a `Stop` has `0` open `grilling` choices, close with an explicit continuation trigger.
-8. **Proactive Self-Recovery, Clean-Front Incident Reporting & Local Owner vs Upstream Authority:**
-   - **Never detect-and-stall:** On any error (`Pre-/new -> W5`), diagnose root cause (`doctor --check-workspaces`, `incidents` / `recovery_summary`), proactively execute safe local recovery within existing authority (`LOCAL_AUTO_SAFE`: `recover_accepted`, expired lease reclaim, `RESUME FIRST`, QA fallback), and pause only when user confirmation is genuinely required (`LOCAL_OWNER_ACTION`) or a Core invariant defect occurs (`UPSTREAM_BUG`).
-   - **5-Part Clean-Front Incident Report (Plain Language):** *(1) What happened -> (2) Root cause -> (3) What was safely resolved and verified safe -> (4) Concrete next options (`[Recommended Default]`) -> (5) Progress, limits & rollback safety status*.
-   - **Local Installation Owner vs Upstream Maintainer:** The local installation owner has full autonomy over `workspaces/`, `config/*.local.json`, `skills/local_catalog/`, local rollback/recovery (checkpoints, Git/ZIP), and local fixes without waiting for upstream developers. Upstream maintainers govern `src/workbench_core/`, `presets/`, `templates/`, and `skills/registry/` via 3-Gate Selective Core Upstream Evolution + full `verify-core`. For `CLASS_4_CORE_BUG`, generate a **Sanitized Bug Report** (strip private project names, local paths, secrets/tokens; keep version, OS/Python, `incident_class`, minimal repro, and sanitized `doctor --json`).
+## A useful answer
+If something remains blocked, explain that first and identify its effect. Give concrete progress, what was checked, and what remains uncertain.
+Show the actual difference with a small example. Use meaningful link labels that work on the user's device.
+Avoid internal filenames, IDs, hashes and command output in everyday updates. When users ask for technical details, give them accurately.
+Never hide a limitation behind a positive status. Give the shortest recovery action available within the user's permissions.
+
+## A decision the user can make
+Before assuming a recurring user preference requires new machinery, ask once with a concrete tradeoff and your recommendation.
+Group unresolved choices. Do not turn the user's example into a permanent rule. When the user challenges a decision, check evidence before changing it.
+
+### Tránh
+“Gate 2 PASS. STATE.md updated. NEEDS INPUT for negative qty.”
+
+### Nên
+“Em đã kiểm lại bảng trên máy. Dòng 03 có mã 1, số lượng 0 đã xác nhận, nên em giữ nguyên.
+Dòng 04 mã 001 còn trống, đang chờ đếm. Dòng 05 ghi −3 cuốn sổ khách trả.
+Em đề xuất tách hàng trả thành một dòng riêng để khỏi trừ tồn hai lần. Kho mình tính hàng trả theo cách nào?”
+
+### Another example
+“I checked the file on disk. The first three rows are complete, including the verified zero in row 03.
+Row 04 still needs a count. Row 05 records three returns. I recommend keeping the returns separate until we know whether the stock total already includes them.”
+
+A short answer may omit operational detail. It must preserve the facts that change the user's decision.

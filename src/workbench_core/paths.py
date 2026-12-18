@@ -4,6 +4,8 @@ Note: path checks provide cooperative local confinement (rejecting traversal,
 symlinks, junctions, unrecognized hard-link aliases, and non-regular files)
 rather than an OS-kernel sandbox.
 """
+import errno
+from contextlib import contextmanager
 import hashlib
 import json
 import os
@@ -369,3 +371,89 @@ def resolve_library_root(root):
             if _is_clean_dir(candidate) and _has_library_dirs(candidate):
                 return candidate
     return root_path
+
+
+SENSITIVE = re.compile(
+    r"(?i)(?:(?:api[-_]?key|secret(?:[-_]?key)?|password|access[-_]?token|private[-_]?key)[\"']?\s*[:=]\s*\S+|"
+    r"\bbearer\s+(?:(?=[A-Za-z0-9._\-+/=]*[0-9._\-+/=])[A-Za-z0-9._\-+/=]{8,}|[A-Za-z0-9._\-+/=]{16,})|"
+    r"gh[pousr]_[A-Za-z0-9_]{8,}|sk-[A-Za-z0-9]{8,}|"
+    r"AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----)"
+)
+
+def _win_lock_helpers():
+    import ctypes
+    import ctypes.wintypes as wt
+
+    k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+
+    class _Offset(ctypes.Structure):
+        _fields_ = [("Offset", wt.DWORD), ("OffsetHigh", wt.DWORD)]
+
+    class _OffsetUnion(ctypes.Union):
+        _fields_ = [("s", _Offset), ("Pointer", ctypes.c_void_p)]
+
+    class _Overlapped(ctypes.Structure):
+        _anonymous_ = ("u",)
+        _fields_ = [
+            ("Internal", ctypes.c_void_p),
+            ("InternalHigh", ctypes.c_void_p),
+            ("u", _OffsetUnion),
+            ("hEvent", wt.HANDLE),
+        ]
+
+    k32.LockFileEx.argtypes = [wt.HANDLE, wt.DWORD, wt.DWORD, wt.DWORD, wt.DWORD, ctypes.POINTER(_Overlapped)]
+    k32.LockFileEx.restype = wt.BOOL
+    k32.UnlockFileEx.argtypes = [wt.HANDLE, wt.DWORD, wt.DWORD, wt.DWORD, ctypes.POINTER(_Overlapped)]
+    k32.UnlockFileEx.restype = wt.BOOL
+    return ctypes, k32, _Overlapped
+
+
+_WIN_LOCK = _win_lock_helpers() if os.name == "nt" else None
+
+
+@contextmanager
+def _lock(stream, *, shared=False, path=None):
+    info = os.fstat(stream.fileno())
+    lock_path = Path(path) if path is not None else (
+        Path(stream.name) if isinstance(getattr(stream, "name", None), (str, os.PathLike)) else None
+    )
+    link_ok = _safe_link_count(lock_path, info) if lock_path is not None else (info.st_nlink == 1)
+    if not stat.S_ISREG(info.st_mode) or not link_ok:
+        raise ValueError("lock requires a regular file without hardlink aliases")
+    if os.name == "nt":
+        import msvcrt
+        ctypes_mod, k32, overlapped_cls = _WIN_LOCK
+        handle = msvcrt.get_osfhandle(stream.fileno())
+        flags = 0x1 if shared else 0x3  # LOCKFILE_FAIL_IMMEDIATELY [| LOCKFILE_EXCLUSIVE_LOCK]
+        for attempt in range(100):
+            ov = overlapped_cls()
+            if k32.LockFileEx(handle, flags, 0, 1, 0, ctypes_mod.byref(ov)):
+                break
+            winerr = ctypes_mod.get_last_error()
+            if winerr not in {32, 33}:
+                raise ctypes_mod.WinError(winerr)
+            if attempt == 99:
+                raise TimeoutError("timed out acquiring file lock") from ctypes_mod.WinError(winerr)
+            time.sleep(0.05)
+        try:
+            yield
+        finally:
+            ov_u = overlapped_cls()
+            k32.UnlockFileEx(handle, 0, 1, 0, ctypes_mod.byref(ov_u))
+    else:
+        import fcntl
+        lock_mode = (fcntl.LOCK_SH if shared else fcntl.LOCK_EX) | fcntl.LOCK_NB
+        for attempt in range(100):
+            try:
+                fcntl.flock(stream, lock_mode)
+                break
+            except OSError as exc:
+                if exc.errno not in {errno.EACCES, errno.EAGAIN}:
+                    raise
+                if attempt == 99:
+                    raise TimeoutError("timed out acquiring file lock") from exc
+                time.sleep(0.05)
+        try:
+            yield
+        finally:
+            fcntl.flock(stream, fcntl.LOCK_UN)

@@ -28,7 +28,6 @@
         "references/adr-template.md": "5358a320854825bf3bdd05da663c817dd2568cc4ee5541c2278a8e91ed01f41c"
       },
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "01c15ed303fddebdd8fafd87c0fa4f42221e93cbfc5d381afdff29c1e7769bf6",
       "source": {
         "license": "MIT",
@@ -66,7 +65,6 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "64f57e232c3533877403703bc95b3c75df9de23f657899a306f13c703009ff57",
       "source": {
         "license": "MIT",
@@ -104,7 +102,6 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "6d79c5a080cc6ed4cc11782da08a875e208da3b13eb43d9e7574bf4879ce5541",
       "source": {
         "license": "MIT",
@@ -142,7 +139,6 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "4b3821713abe41a484bf514b9f848527ca11a1a06eb37658950b4448cdcc9de3",
       "source": {
         "license": "MIT",
@@ -182,7 +178,6 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "cb566d5e7754c915df740a42d3759f11f2c6da2146c6aecb46ec1ca91f8f5ed9",
       "source": {
         "license": "MIT",
@@ -218,7 +213,6 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "58e89e5812ba2e0a41ca460866e19b84f8cc8ad62f574af9c7809d63d6734990",
       "source": {
         "license": "Apache-2.0",
@@ -256,7 +250,6 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "74afde3fa6e8423bdbf43f53b24c7b4a8b441648a1ad8f23953dc6eba3378409",
       "source": {
         "license": "MIT",
@@ -295,7 +288,6 @@
         "references/sources.md": "64889bf5b96207ed5ea40245540025572245ce561b863e92a884256d5862879a"
       },
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "b179eaae200cffb54eaa5ce7f2a0f21eaca081e76373248ed1f0e666b7def0bd",
       "source": {
         "license": "MIT",
@@ -335,7 +327,6 @@
         "visual-companion.md": "6ffcb038b53254bd31debaa15e12dcd4ff24bd63d690e0b644ac6396701cf2e2"
       },
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "79802941e7d0a8ddc703b5d8187348f80f0c3b21ed8b7a8e6ab99eabadd12729",
       "source": {
         "license": "MIT",
@@ -372,7 +363,6 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "050ff356f743abc485686db2939263bc69875da484168685404c3f7259900cba",
       "source": {
         "license": "MIT",
@@ -411,7 +401,6 @@
         "references/agent-cli-patterns.md": "ac11612b780a80a97b15a5ffca23b21a182f854003911cce2363dd69b6126272"
       },
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "c0ddab41a4183e2e8c1ede8c063c139d5326430950acc6c110fb65d93903d771",
       "source": {
         "license": "Apache-2.0",
@@ -426,9 +415,6 @@
     {
       "allowed-tools": null,
       "compatibility": null,
-      "conflicts_with": [
-        "requesting-code-review"
-      ],
       "demotion_reason": null,
       "dependencies": [],
       "description": "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\".",
@@ -451,7 +437,6 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": "config/routing_rules.json",
       "sha256": "9c921a8d88138a41401d8897ca1bb852088ab1b7b605cdd04edc13e3e8aab6dd",
       "source": {
         "license": "MIT",
@@ -491,7 +476,6 @@
         "DESIGN-IT-TWICE.md": "c222ab5a82e0405672eb9062d62496139a08828e45d07fc5f18e4952c10fac1a"
       },
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "2c20617f87ec8af6a434859f381b2f061a69b530444e74eb39e78bb016a6d1e2",
       "source": {
         "license": "MIT",
@@ -531,7 +515,6 @@
         "references/profiling-protocol.md": "23902d85b5f27ca03bb309bc8ae876b26d4db9ed36052f98a2cae736fb3b25fd"
       },
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "8e85f608fdd731ce8b1e18a2868a8a879a9df0123251e8931a08797a1931efb2",
       "source": {
         "license": "MIT",
@@ -569,7 +552,6 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "ca3aecc4025c1f6bba69f0052b6f8ff7b3b784ada64bff86eb63092494e52569",
       "source": {
         "license": "MIT",
@@ -608,7 +590,6 @@
         "references/evaluation-framework.md": "2584d5ab6c1322c0df7a581a6f5354be052bae077e16f76ef7c772f750ef81d2"
       },
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "0af9be7b7f837997ab127fcecf1c8a62f1ae0116e0028e04f2b5b7ec72e84f15",
       "source": {
         "license": "MIT",
@@ -647,7 +628,6 @@
         "references/patterns.md": "da00f69e62c1f0d9fecc7c890cd9e2bfc736282dc25c60db02bf75b24c349337"
       },
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "4e1896f641ddc99cc9cb14322606c6133b9fd520c84d3af0541e64f553c7f928",
       "source": {
         "license": "MIT",
@@ -686,7 +666,6 @@
         "references/context-components.md": "a2deabba79769ab610ce941a6d94ed769512842a639c87ef92fc29e68c25fc33"
       },
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "03b56e1c40edc6314b1f204498c3ba40163a32e63bdbceaeba93513ccddcaba6",
       "source": {
         "license": "MIT",
@@ -725,7 +704,6 @@
         "references/optimization_techniques.md": "8fa1c2eaca5965d5e9bdf1823236514f83ed8cf0f6b5a21511c139ffce061bec"
       },
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "f89cb27df4f6f517ff915c0489975eae79a26ca8649febda495b2be62d383341",
       "source": {
         "license": "MIT",
@@ -762,7 +740,6 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "1ff983b6e45385da77a890018055bef7d698399c6f10b32064511a0f252cc1cf",
       "source": {
         "license": "MIT",
@@ -800,7 +777,6 @@
         "calibration-set.md": "57cbae49a3dde822fffe1d3513c6952128eafa2b97e8d9b695bb9aaecd246849"
       },
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "f2294772e484230afceb5c68ce2173da2188aef10d1eeff27b375dc60a1e5657",
       "source": {
         "license": "MIT",
@@ -848,7 +824,6 @@
         "templates/quality-report.md": "e963cebb36b94ecb3988cd6bf558c9783013cb5449f3f1140de216a78a2dcfdd"
       },
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "dbfa56418849da350ce078575b2e949843469d9e8b726ec5ecec9cc4ab9bf866",
       "source": {
         "license": "MIT",
@@ -889,7 +864,6 @@
         "references/paper-mode.md": "99d8c5703aeb887b1e86396a393e5c57de14607900615e475d5cbd46cc6bf4bf"
       },
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "ba12792414eba77ec419e372daccc3b695c4f0c09d8040b77a50c24b3f7a46a8",
       "source": {
         "license": "MIT",
@@ -940,7 +914,6 @@
         "sections/test-bootstrap.md": "653cd534cc97ee4c10c8ab3529cb70c45c12cc5ac3b8bd3d29030fc824132b76"
       },
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "779210456d120aaf34598b141429b378229b0c701d01ec30821f4b7b0a02f6a5",
       "source": {
         "license": "MIT",
@@ -985,7 +958,6 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "27d12565c7784ed299a926312a4a94c18ef16d8925f57d4f709025e13534b47a",
       "source": {
         "license": "MIT",
@@ -1022,7 +994,6 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "849198df88cdb65fd0d97236604c1fca7ff2f22d2f705f9724a800d0266b118d",
       "source": {
         "license": "MIT",
@@ -1071,7 +1042,6 @@
         "templates/report.md": "38295d0fd785e8608f330815c59ebd7047942002ec7085aecbed54681f56b0c1"
       },
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "3143de8695c5a2d63e8b1675f33837578076f464deb127c2ebdd0b46fceef886",
       "source": {
         "license": "MIT",
@@ -1112,7 +1082,6 @@
         "references/ste-rules.md": "34f6e8a2712c957ff0a25bc488edc48da2db7d8a23169e8eb7685c7e23fe8f31"
       },
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "d04434b870347aed33f91fea731ea948a04a3e799f7f78a9f28abc4aaac680f2",
       "source": {
         "license": "MIT",
@@ -1149,7 +1118,6 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "1968923066f3b707eb01d1992cdf4c42284c3855f70253b9cd5000ff45fca13c",
       "source": {
         "license": "MIT",
@@ -1189,7 +1157,6 @@
         "references/artifact-role-contract.md": "ea861b28882416f6028382f663a98bf4e9faa3588080eaf50a94f95c3198ae43"
       },
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "46f1a9fb999db9dfb8eb952b495b1a83723afaadb0ee8e43b98f813bc5ba5ab0",
       "source": {
         "license": "MIT",
@@ -1225,7 +1192,6 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "bd3208905ec2a7da2948eac7b76975aaec52f14de9ba4f738ef9ba7c3585e527",
       "source": {
         "license": "MIT",
@@ -1262,7 +1228,6 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "a55e540b4544237c2d76873965869e2e6add1e7eee935324f194411eee11e096",
       "source": {
         "license": "MIT",
@@ -1302,7 +1267,6 @@
         "GLOSSARY-FORMAT.md": "479bb4d9cae0ef5cca8fa23ffb5ed5b1b93b41490878315551ceb0c727146cb6"
       },
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "7b925d7b1e341a2eeae33ad68a8a8c0ab889a38ddd22a7598e4c240e5a7556a3",
       "source": {
         "license": "MIT",
@@ -1341,7 +1305,6 @@
         "references/shared/orchestration-patterns.md": "61e543d86f19f86b83074f8c1c769455c7085a2c72dd47b1da21a8c63785be4a"
       },
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "f2f381941259630dde8163c7a1640b04b8a4675f0b25d3db3cf7e73abc4c64f8",
       "source": {
         "license": "MIT",
@@ -1379,7 +1342,6 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "3a5339a5a80099a5c9d55da9b6c8e05a690f5befc6f78d779c75dd79d818ca07",
       "source": {
         "license": "MIT",
@@ -1394,11 +1356,6 @@
     {
       "allowed-tools": null,
       "compatibility": null,
-      "conflicts_with": [
-        "implement-spec",
-        "plan-orchestrate",
-        "subagent-driven-development"
-      ],
       "demotion_reason": null,
       "dependencies": [],
       "description": "Use when executing an implementation plan in the current session as the implementer yourself — your human partner chose inline execution, or no subagent tool is available",
@@ -1421,7 +1378,6 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": "config/routing_rules.json",
       "sha256": "a35717470c20132ddef1e4093abb12c8d22ff8b29836f2fc0a75b989d3706b8a",
       "source": {
         "license": "MIT",
@@ -1460,7 +1416,6 @@
         "references/implementation-patterns.md": "78380a2f426f43bcae4658d6498e0953470c3398673e807d861c268d9b96b6b2"
       },
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "91cd7f071e38dbeee15dbebd9dd549c9116affae939702f05409ed1952355f50",
       "source": {
         "license": "MIT",
@@ -1497,7 +1452,6 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "daf70c347e788917e2f9522470936dc13712bf73ffecdc58036cf97f3bad2ff1",
       "source": {
         "license": "MIT",
@@ -1535,7 +1489,6 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "116e6a80c995a84ac20243b503d16da238910af4e5285095315030b4c3756cd4",
       "source": {
         "license": "MIT",
@@ -1575,7 +1528,6 @@
         "references/ecc-release-checklist.md": "abeda37b5364854c0b3610227d3029706d6f42ec287573397abe795f4af8a463"
       },
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "281e19fbf138c8d7ac7379864825721aa6f6efcf4008e976a6ea34b3c96e2b54",
       "source": {
         "license": "MIT",
@@ -1612,7 +1564,6 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "7de372c13488f1ee96cc11cd8907b56b6809cc93eef776eeddd37de6b6cbe3fe",
       "source": {
         "license": "MIT",
@@ -1649,7 +1600,6 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "a146842ed93ca43d833550fa9adf02e58cb63c83fea9d4b4522995b82242d4e2",
       "source": {
         "license": "MIT",
@@ -1686,7 +1636,6 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "4cbb043950dad2ffd3662ff1a5a0b51ae676004b5cae10e3787e8ee7a4ee69d3",
       "source": {
         "license": "MIT",
@@ -1723,7 +1672,6 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "dde3d8f46d4d09dbab41358baa3e8310d7fdfcd2fbefa127153ac4f6b5ef7b16",
       "source": {
         "license": "MIT",
@@ -1738,11 +1686,6 @@
     {
       "allowed-tools": null,
       "compatibility": null,
-      "conflicts_with": [
-        "executing-plans",
-        "plan-orchestrate",
-        "subagent-driven-development"
-      ],
       "demotion_reason": null,
       "dependencies": [],
       "description": "Implement the result of /to-spec and /to-tickets in code.",
@@ -1765,7 +1708,6 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": "config/routing_rules.json",
       "sha256": "1993a473cec40ac85d081c112cdffdc63ec3267c2e412055ad09e013a2f623d1",
       "source": {
         "license": "MIT",
@@ -1803,7 +1745,6 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "81215cd5f7108137b84e0aa72d553630e19782035e5d96890beaa270fc2489c9",
       "source": {
         "license": "MIT",
@@ -1845,7 +1786,6 @@
         "reference/python_mcp_server.md": "2da52f77e675191014ca2e146a4b95aa04d0ca7dd7e2b100322df15ade685e80"
       },
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "31e21937c2ea4b48d29e0540bdfd0eb1b71a4e9459a74b13d095ab0fc7a9b4cc",
       "source": {
         "license": "Apache-2.0",
@@ -1883,7 +1823,6 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "64c5d50329dce8aff649829bd044ada023989489c8570049e86bc107d657d209",
       "source": {
         "license": "MIT",
@@ -1922,7 +1861,6 @@
         "references/frameworks.md": "9bdfc21927dba6390c8ca38b13b32601c2936a30e6821beff8466ad95e3beb76"
       },
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "786ff9345eb49f1d8e1bc5183e437a6d882f15b50bdb2ce0055a9d54390a3ce2",
       "source": {
         "license": "MIT",
@@ -1960,7 +1898,6 @@
         "references/methods.md": "5c167ab3b40a06251239b735c42c9b4b743d872ded3ec9a22277c79fe582638d"
       },
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "523d13cb93428bc48b413622ef22d69def3702219e26f9458070568a9f8922d4",
       "source": {
         "license": "MIT",
@@ -1975,11 +1912,6 @@
     {
       "allowed-tools": null,
       "compatibility": null,
-      "conflicts_with": [
-        "planning-and-task-breakdown",
-        "to-spec",
-        "writing-plans"
-      ],
       "demotion_reason": null,
       "dependencies": [],
       "description": "Open plans and HTML artifacts in a local browser canvas where the human annotates elements, chats, and approves or requests changes without leaving the page. Use when presenting a plan for review, or when feedback like \"move this, change that\" is easier pointed at than typed.",
@@ -2004,7 +1936,6 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": "config/routing_rules.json",
       "sha256": "0ee9356f9305eb8ceec671753700a0a7a438c76dca9983ed87c66be0b5681b64",
       "source": {
         "license": "MIT",
@@ -2019,11 +1950,6 @@
     {
       "allowed-tools": null,
       "compatibility": null,
-      "conflicts_with": [
-        "executing-plans",
-        "implement-spec",
-        "subagent-driven-development"
-      ],
       "demotion_reason": null,
       "dependencies": [],
       "description": "Read a plan document, decompose it into steps, classify each step, and emit the ready-to-paste ECC slash command for that step, carrying the step identifier and scope in the command's own documented argument form. Generative only — never invokes commands itself and never claims to control what a command runs internally. Steps whose command cannot carry plan scope fail closed instead of being emitted. Use when the user has a multi-step plan and wants the right command for each step without picking it by hand.",
@@ -2047,7 +1973,6 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": "config/routing_rules.json",
       "sha256": "df127a46f7b5db2608f00da04d0cdfe5ed4a075ecc7e2876189e1de26c99d4fe",
       "source": {
         "license": "MIT",
@@ -2062,11 +1987,6 @@
     {
       "allowed-tools": null,
       "compatibility": null,
-      "conflicts_with": [
-        "plan-canvas",
-        "to-spec",
-        "writing-plans"
-      ],
       "demotion_reason": null,
       "dependencies": [],
       "description": "Breaks work into ordered tasks. Use when you have a spec or clear requirements and need to break work into implementable tasks. Use when a task feels too large to start, when you need to estimate scope, or when parallel work is possible.",
@@ -2091,7 +2011,6 @@
         "references/shared/definition-of-done.md": "d1c75d2ae65d2c7a9cd01f93fa8de63e00e75f2fe5d08be224d576157054dcee"
       },
       "route_enabled": true,
-      "routing_evidence": "config/routing_rules.json",
       "sha256": "79a81f25f4e32ad94fb654e6fa85f63cc69455f1ff2edc8704647d4e0d6c23e1",
       "source": {
         "license": "MIT",
@@ -2133,7 +2052,6 @@
         "references/lang-typescript.md": "eadede5e2cd56820a792be23c1e17efb804cd9e5014381e9654035fefb56ac15"
       },
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "fac4308b0fc01423005a97b097c8ac6203fb19e7c0711db565adf7ae86e32dd0",
       "source": {
         "license": "MIT",
@@ -2175,7 +2093,6 @@
         "references/solve-decide.md": "ba543b8d8db6e47b57362b60197b051ae526f36f61de18d360a9eb99f6b27c3e"
       },
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "562e5234896f9efc7774726e8fb94a07ccfd672549923770659230e8d91209e2",
       "source": {
         "license": "MIT",
@@ -2215,7 +2132,6 @@
         "references/pipeline-patterns.md": "d27c755a0e8dcca6d2c92ff7260a0a884f5fe76fef0d492de6b8eecf8cc4619a"
       },
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "acfeda3048cf6213be2d0c4699c1884914a1a044ca2707094483ca6423d17a11",
       "source": {
         "license": "MIT",
@@ -2258,7 +2174,6 @@
         "references/rust.md": "c3dbd609e077e79d59ad110e2c8ac8c7f3627f22c0baaa6df099b8e0ebea7b2a"
       },
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "17ba50a74816c668318cc387e182e3e7b754670bccf9da606691cdddcabe9971",
       "source": {
         "license": "MIT",
@@ -2296,7 +2211,6 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "61e3149493729d95bf7ff44723c359287df2c0fd2417e9137506dbde6fa0c369",
       "source": {
         "license": "MIT",
@@ -2334,7 +2248,6 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "79e149c2ee2837b6a72961224f42f41c674ddbdd9599beaa11b635b63f9ea2be",
       "source": {
         "license": "MIT",
@@ -2351,7 +2264,7 @@
       "compatibility": null,
       "demotion_reason": null,
       "dependencies": [],
-      "description": "Execute the 3-tier verification and cross-model QA funnel (deterministic Tier 0 -> surface sweep Tier 1 -> blind deep review Tier 2) with honest provenance tracking. Use before shipping major changes, releases, or security-sensitive PRs.",
+      "description": "Test a change in its intended environment and arrange independent review when the impact warrants it.",
       "id": "qa-funnel",
       "issues": [
         "missing:compatibility",
@@ -2371,8 +2284,7 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": null,
-      "sha256": "41fae516328acf658e0df435ea4d917701f0ca72dabbf377eebabb648f4287cc",
+      "sha256": "2eeb4fd298b2a4fa1a771b0c1ee911c79e612f0173b8d4188deb19eec97e2693",
       "source": {
         "license": "MIT",
         "type": "core",
@@ -2412,7 +2324,6 @@
         "references/checks.md": "dd0fe4fa1c22debaf0ecc00a24818af4b20bc96fc44a2c5ec0fd99219b8423eb"
       },
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "be62b2317aea5a7828a6fd7887566e182345f7570e5c9f0af2e88e23c6595ccf",
       "source": {
         "license": "MIT",
@@ -2449,7 +2360,6 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "922248abeebb8374b232fae47a2556094c6773ca88c5c1283ef34b847b26ed18",
       "source": {
         "license": "MIT",
@@ -2466,7 +2376,7 @@
       "compatibility": null,
       "demotion_reason": null,
       "dependencies": [],
-      "description": "Prepare clean public releases using Epoch-Locked Pragmatic SemVer, leak guards, permissive OSS license checks, and batched changelogs. Use before tagging a GitHub Release or syncing upstream starter changes.",
+      "description": "Check a local ArborGraft candidate before an approved public release.",
       "id": "release-hygiene",
       "issues": [
         "missing:compatibility",
@@ -2486,8 +2396,7 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": null,
-      "sha256": "d18f6d8a657430977ff519f8b2f8d3df4c02386adabfbabcf21d05eb1b4fda29",
+      "sha256": "d0679249d0dcb7f71f21ddfc3285242481cb253123269db25d85cb005dd38a4d",
       "source": {
         "license": "MIT",
         "type": "core",
@@ -2500,9 +2409,6 @@
     {
       "allowed-tools": null,
       "compatibility": null,
-      "conflicts_with": [
-        "code-review"
-      ],
       "demotion_reason": null,
       "dependencies": [],
       "description": "Use when completing tasks, implementing major features, or before merging to verify work meets requirements",
@@ -2527,7 +2433,6 @@
         "code-reviewer.md": "82e370be6b3447523816286195571e4216ba56ba1ad6ad0e87862294c4c78dcb"
       },
       "route_enabled": true,
-      "routing_evidence": "config/routing_rules.json",
       "sha256": "472f55effd0cd832d56f07a4ed62416773160bc6c684bffe97a977a794af8426",
       "source": {
         "license": "MIT",
@@ -2564,7 +2469,6 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "1f629e18ab899412683bc6a1c4efb4339999e27c2fdac328f26ee10a8c031d33",
       "source": {
         "license": "MIT",
@@ -2602,7 +2506,6 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "114d0e5480ce3ad263316c639ce0c401396e1d9fbec3cf15b3c962ae16f376db",
       "source": {
         "license": "MIT",
@@ -2640,7 +2543,6 @@
         "references/methods.md": "b9ad28841c25c836881639e02d8acabe6f2b587e393b7be8e81008353fba2708"
       },
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "598b89d8c35731a5a776d983614474fb3c9e0c6c26a5d1e2a04234fb100c9424",
       "source": {
         "license": "MIT",
@@ -2678,7 +2580,6 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "76835db48dd910061d2e4271b1151793d2fddbabeb2d2866eed068b3580c55d5",
       "source": {
         "license": "MIT",
@@ -2693,9 +2594,6 @@
     {
       "allowed-tools": null,
       "compatibility": null,
-      "conflicts_with": [
-        "security-review"
-      ],
       "demotion_reason": null,
       "dependencies": [],
       "description": "Hardens code against vulnerabilities. Use when auditing an input handler for vulnerabilities, when handling user input, authentication, data storage, or external integrations, or when checking a login flow is safe against the OWASP Top Ten. Use when building any feature that accepts untrusted data, manages user sessions or session cookies, or interacts with third-party services. Use when auditing dependencies for known vulnerabilities, triaging package-manager audit findings, or assessing supply-chain risk in a new package. Use when personal data or privacy compliance (GDPR, CCPA) is involved.",
@@ -2721,7 +2619,6 @@
         "references/shared/security-checklist.md": "594615c28ae13b90c53bf723aa5d43fd96dc2f0e707b3f56727dc91243a2815a"
       },
       "route_enabled": true,
-      "routing_evidence": "config/routing_rules.json",
       "sha256": "61eb8050566ffab5ab0f891c247cacae615f685b83f0d9e02283561761ea692b",
       "source": {
         "license": "MIT",
@@ -2736,9 +2633,6 @@
     {
       "allowed-tools": null,
       "compatibility": null,
-      "conflicts_with": [
-        "security-and-hardening"
-      ],
       "demotion_reason": null,
       "dependencies": [],
       "description": "Security review checklist and patterns for adding authentication, handling user input, managing secrets, creating API endpoints, or implementing payment and sensitive features.",
@@ -2762,7 +2656,6 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": "config/routing_rules.json",
       "sha256": "58fe0f172e73c3f870cb2e65b9dc171316643808e95e8c1a2b6ea59fc3291760",
       "source": {
         "license": "MIT",
@@ -2801,7 +2694,6 @@
         "references/loop-design-evidence.md": "d68c7b33fa01466ec98f99b4cedc7c48ee8489ce1fe74045a8cd46fef717d255"
       },
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "de088dd42e92de999da54c6d1a17bed7daf3404688888482735deaa4f482d846",
       "source": {
         "license": "MIT",
@@ -2841,7 +2733,6 @@
         "references/harness-protocol.md": "029484e7b1a695017f65b6125a5f231a3e27156aae9865b16a26079ad8794b2c"
       },
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "49104f9b93e4885cb4e9179877d0c1a0b21214cf508b3a446e5d9f01ac049a0f",
       "source": {
         "license": "MIT",
@@ -2879,7 +2770,6 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "d511dd504b53a284d523174697428687cc3c09de552a75f6c61a213dc60d3442",
       "source": {
         "license": "Apache-2.0",
@@ -2918,7 +2808,6 @@
         "references/scars.md": "a0143534676dfec8dde67265905fe25bb42392743f07177d8527adae4741dc44"
       },
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "d85b2b0c472748efa2fe8f99b80f9f53f4e477e6776ce5f6ac00ecd55c03ae69",
       "source": {
         "license": "MIT",
@@ -2933,11 +2822,6 @@
     {
       "allowed-tools": null,
       "compatibility": null,
-      "conflicts_with": [
-        "executing-plans",
-        "implement-spec",
-        "plan-orchestrate"
-      ],
       "demotion_reason": null,
       "dependencies": [],
       "description": "Use when executing implementation plans with independent tasks in the current session",
@@ -2970,7 +2854,6 @@
         "task-reviewer-prompt.md": "61a04c2fb29907887d8babee1594f5e35ae26d461e7e584f5b7c283215165e08"
       },
       "route_enabled": true,
-      "routing_evidence": "config/routing_rules.json",
       "sha256": "1baf70e307bde682c462513c86116333f1f066168c6710f45145bf5f0b00828d",
       "source": {
         "license": "MIT",
@@ -3011,7 +2894,6 @@
         "root-cause-tracing.md": "75b933b6a8c40bdb2031b10f21654395b56ec6ab6bc7b018c18d3fe57aeb7fb8"
       },
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "0d601a7932035f60d65058277339b1cb8f2bdcc4380a0fdbe0b9e7aee371de01",
       "source": {
         "license": "MIT",
@@ -3050,7 +2932,6 @@
         "writing-good-tests.md": "51471c853306ff92ca8bb41dcaea05f31c0e46b03651f8f3c99754b7172f4ae1"
       },
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "ce92d15fd0a06e472f0c32d930c3da711470a229fb4de16b93c786a4a7db84fe",
       "source": {
         "license": "MIT",
@@ -3087,7 +2968,6 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "b5eb929842ee0e93d867c5e906d183d350f2f2d149eaeaa86967d94d8eda1d3b",
       "source": {
         "license": "MIT",
@@ -3102,11 +2982,6 @@
     {
       "allowed-tools": null,
       "compatibility": null,
-      "conflicts_with": [
-        "plan-canvas",
-        "planning-and-task-breakdown",
-        "writing-plans"
-      ],
       "demotion_reason": null,
       "dependencies": [],
       "description": "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed.",
@@ -3129,7 +3004,6 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": "config/routing_rules.json",
       "sha256": "43ad9cf318e5e7d3d1fa360253a37021796dc87a0c2e595ad262661a10f85088",
       "source": {
         "license": "MIT",
@@ -3166,7 +3040,6 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "56ec23c5b2782785d4e65bff9e315b6d3aeb4ef977c174a219e99489fada1995",
       "source": {
         "license": "MIT",
@@ -3206,7 +3079,6 @@
         "OUT-OF-SCOPE.md": "1fbf9b432130c6380aa65813b55553cfda150309b27c595e183f8e335b8a190d"
       },
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "917b0baf74be583e74f110857ed45df2766617f75c00baf61fd136d7af515edf",
       "source": {
         "license": "MIT",
@@ -3243,7 +3115,6 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "1972bc1f7beb8610023ecef4fe52c9016669df6fde324fedf76da04cfa6ee8d2",
       "source": {
         "license": "MIT",
@@ -3258,9 +3129,6 @@
     {
       "allowed-tools": null,
       "compatibility": null,
-      "conflicts_with": [
-        "workbench-router"
-      ],
       "demotion_reason": null,
       "dependencies": [],
       "description": "Use when starting any conversation - establishes how to find and use skills, requiring skill invocation before ANY response including clarifying questions",
@@ -3276,14 +3144,6 @@
       "lifecycle_tier": "ACTIVE",
       "metadata": null,
       "name": "using-superpowers",
-      "negative_triggers": [
-        "apwu-new",
-        "arborgraft-new",
-        "bare /new",
-        "step 0 triage",
-        "ambiguous stop",
-        "workbench-router"
-      ],
       "partition": "third-party",
       "path": "skills/third-party/obra-superpowers/using-superpowers/SKILL.md",
       "project_scopes": [
@@ -3298,7 +3158,6 @@
         "references/pi-tools.md": "703dbc83d23ecab9c6f388460c38abc482e9dee2fe6772a8c7a255152ad3a4d5"
       },
       "route_enabled": true,
-      "routing_evidence": "config/routing_rules.json",
       "sha256": "82c5c8866ad7f5dd4440ce66bd7806ba48a2f13771beae5cf112e53f08fe36ba",
       "source": {
         "license": "MIT",
@@ -3328,21 +3187,13 @@
       "lifecycle_tier": "ACTIVE",
       "metadata": null,
       "name": "verification-before-completion",
-      "negative_triggers": [
-        "draft only"
-      ],
       "partition": "third-party",
       "path": "skills/third-party/obra-superpowers/verification-before-completion/SKILL.md",
-      "positive_triggers": [
-        "verify release evidence",
-        "verify artifact hashes"
-      ],
       "project_scopes": [
         "GENERAL"
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": "config/routing_rules.json",
       "sha256": "fb0d15d43a9601f1c488acc06555f6d044a88c7d7bf0d7e7f77095dcbefd72b4",
       "source": {
         "license": "MIT",
@@ -3379,7 +3230,6 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "0c9fa96791aebf3b7d654cf35c6aadde97d81f57c17b07d13b27c14d9c46561f",
       "source": {
         "license": "MIT",
@@ -3394,12 +3244,9 @@
     {
       "allowed-tools": null,
       "compatibility": null,
-      "conflicts_with": [
-        "using-superpowers"
-      ],
       "demotion_reason": null,
       "dependencies": [],
-      "description": "Route a task to minimal verified Workbench skills and verify SHA-256 readback before execution. Use when starting structured engineering work, selecting minimal skills under a JOB contract, or verifying loaded skill integrity.",
+      "description": "Find and verify a relevant ArborGraft skill when local guidance would change the outcome.",
       "id": "workbench-router",
       "issues": [
         "missing:compatibility",
@@ -3417,12 +3264,9 @@
         "CORE",
         "GENERAL"
       ],
-      "reference_hashes": {
-        "SKILL.md": "ad00ba7eac12a01c2384a9725e573be093d1f1359f012b152df238a959c7745e"
-      },
+      "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": "config/routing_rules.json",
-      "sha256": "ad00ba7eac12a01c2384a9725e573be093d1f1359f012b152df238a959c7745e",
+      "sha256": "4bad9d28815cc66f8e52377e16ea15fe3da720af646e55b640212c190b662565",
       "source": {
         "license": "MIT",
         "type": "core",
@@ -3459,7 +3303,6 @@
         "SKILL-MECHANICS.md": "c768e6307c7c10728c401c213f2c4ba71c542127eeb7ad2956aabd15a0fa0059"
       },
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "551adca942227b44192edba88acd4e8db911f0121ce58ad16944ccf6a896a74a",
       "source": {
         "license": "MIT",
@@ -3474,11 +3317,6 @@
     {
       "allowed-tools": null,
       "compatibility": null,
-      "conflicts_with": [
-        "plan-canvas",
-        "planning-and-task-breakdown",
-        "to-spec"
-      ],
       "demotion_reason": null,
       "dependencies": [],
       "description": "Use when you have a spec or requirements for a multi-step task, before touching code",
@@ -3501,7 +3339,6 @@
       ],
       "reference_hashes": {},
       "route_enabled": true,
-      "routing_evidence": "config/routing_rules.json",
       "sha256": "7a76ce259390ac0766a70c5048108cf28d3200c6949ce3a70b9b737906fb8e7d",
       "source": {
         "license": "MIT",
@@ -3543,7 +3380,6 @@
         "references/testing-skills-with-subagents.md": "ed8a6862c085900135962390530d9dc7637ad6d650b4324ce3b051287a5c3f22"
       },
       "route_enabled": true,
-      "routing_evidence": null,
       "sha256": "0a49c16b336130f40ccaeec714cd5116d0a8e96c5472663a4393d3d87ce8de2d",
       "source": {
         "license": "MIT",
@@ -3568,7 +3404,6 @@
   "exclusions": [],
   "layout": "oss",
   "schema_version": 2,
-  "scope_source": "config/project_registry.json",
   "valid_scopes": [
     "CORE",
     "GENERAL"

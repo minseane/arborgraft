@@ -1,22 +1,13 @@
 ---
 name: release-hygiene
-description: Prepare clean public releases using Epoch-Locked Pragmatic SemVer, leak guards, permissive OSS license checks, and batched changelogs. Use before tagging a GitHub Release or syncing upstream starter changes.
+description: Check a local ArborGraft candidate before an approved public release.
 license: MIT
 ---
 
-# Release Hygiene
+# Check a public candidate
 
-Keep commits frequent on the default branch while batching user-facing GitHub Releases cleanly.
-
-## Epoch-Locked Pragmatic SemVer Cadence
-
-- **Default (`95%` of upgrades) — `PATCH` (`vX.Y.Z+1`):** Use `Z` for all backwards-compatible upgrades (bugfixes, security hardening, UX/docs refreshes, Python version support, preset mixins, and additive non-breaking CLI helpers).
-- **Rare — `MINOR` (`vX.Y+1.0`):** Reserve for intentional architectural era/generation shifts.
-- **Strict — `MAJOR` (`vX+1.0.0`):** Bump ONLY on breaking CLI, workspace, or schema changes requiring user migration.
-
-## Pre-Release Checklist
-
-1. Verify every vendored pack under `skills/third-party/` carries an explicit approved permissive OSS `LICENSE` / `LICENSE.txt` (`MIT`, `Apache-2.0`, or `BSD` — rejecting `AGPL-3.0`, `GPL-3.0`, `CC-BY-NC`, and unlicensed repos), carries `0` mandatory `mcp:*` dependencies (**Zero-Orphan MCP-Skill Rule**), and `THIRD_PARTY_LICENSES.md` is current.
-2. Confirm `L01_INSTRUCTION_BUDGET` (including OSS Human-First README length/hygiene & zero internal telemetry) and `L08_SECRET_PII_AND_PORTABILITY_GUARD` pass cleanly, and confirm `config/runtime_profiles.json` remains neutral (`[]` / `{}`).
-3. Rebuild `skills/registry/skills_index.json` and `skills/registry/skills_catalog_compact.json` if skills changed and run `python -B wb.py --json verify-core --portable`.
-4. Update `CHANGELOG.md`, `pyproject.toml`, GitHub About/Topics tags, clean `git archive` ZIP + `.sha256`, and create an annotated SemVer tag (`vX.Y.Z`) following `docs/publishing/github-publishing-and-community.md`.
+- Identify the revision and intended audience. Describe breaking CLI or workspace changes and a reversible migration before assigning a version. Review the change log and both language guides.
+- Inspect the exact files to be distributed. Exclude private paths, workspaces, secrets, local preferences, credentials and machine-specific defaults. Verify the licenses and attribution of all included skills against `THIRD_PARTY_LICENSES.md`.
+- Check that bundled skills have no mandatory MCP dependencies. When skill content changes, refresh the public index and compact catalog from the distributed files. Verify the digests again in the candidate.
+- In the destination directory run `python -B wb.py verify-core --portable`. Try the published quick start on a clean copy. Record any untested platforms.
+- Get explicit authorization before pushing, tagging or publishing. Require green GitHub Actions for the exact release revision. Check the archive contents and SHA-256 before sharing.

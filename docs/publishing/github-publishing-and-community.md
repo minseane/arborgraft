@@ -10,7 +10,7 @@ Before announcing a public repository or cutting a release:
 1. **About & Topics (`Tags`):** Set a concise user-facing description (< 200 chars), homepage/docs URL if applicable, and **8–15 accurate lowercase Topics** covering architecture, language, AI tools, QA, and license (e.g., `ai-agents`, `agentic-workflow`, `python`, `zero-dependencies`, `qa-automation`, `claude-code`, `codex`, `cursor`, `mit`).
 2. **Governance & Community Files:** Keep root `LICENSE`, `THIRD_PARTY_LICENSES.md`, `SECURITY.md`, `CONTRIBUTING.md`, `UPGRADE.md`, and `.github/ISSUE_TEMPLATE/` current.
 3. **Human-First README Discipline (3-Surface Rule):**
-   - Root `README.md` (and optional `docs/readme.vi.md`) speaks strictly to **GitHub visitors**: core pain solved, 5-phase workflow overview (`PDL-5W`), `< 60s` Quick Start, presets, CLI summary, two-way upgrade/contribute paths, and FAQ.
+   - Root `README.md` (and optional `docs/readme.vi.md`) speaks strictly to **GitHub visitors**: core pain solved, practical examples, `< 60s` Quick Start, presets, CLI summary, two-way upgrade/contribute paths, and FAQ.
    - **Zero internal sprint telemetry** (`Cycle`, `Wave`, internal Q/R tags, raw handoff/QA paths) belongs in `README.md`; detailed operational mechanics live in `docs/`.
 4. **Front-Page Visual Craft & First-Impression Standard (3-Second Rule):**
    - **3-Second Above-the-Fold Clarity:** Every GitHub repo front page must communicate *what it solves*, *how it works visually*, and *engineering polish* within 3 seconds without scrolling or zooming (clean centered header, restrained badges, high-contrast hero visual, and concrete terminal/UI proof — never a wall of text).
@@ -55,11 +55,11 @@ ArborGraft *(formerly `APWU`)* is designed so upstream improvements flow smoothl
 1. **Opt-In Update Check & AI Notice (`0` Silent Network Calls):** Run `python -B wb.py --json doctor --check-update` (or ask your AI assistant *"Check for ArborGraft updates"*). ArborGraft checks `https://api.github.com/repos/<owner>/<repo>/releases/latest` read-only, detects `git_clone` vs `zip_extract`, tells you calmly if a newer SemVer release exists, and **never** auto-overwrites local files (`"auto_applied": false`).
 2. **Isolated User State:** Personal projects live under git-ignored `workspaces/<id>/`; machine runtime policies, UI preferences, tool snapshots, and custom leak rules stay in `config/*.local.json` and optional `config/private_leak_rules.json`; external synced skills stay in `skills/local_catalog/`.
 3. **Option A — Git Clone Upgrade:** Run `git checkout main && git pull --ff-only origin main` (never pull `origin main` while checked out on a feature branch), then run `python -B wb.py --json doctor` and `python -B wb.py --json verify-core --portable`.
-4. **Option B — Downloaded Release ZIP Upgrade (No Git Needed):** Verify the `.sha256` checksum, extract the new ZIP into a **new sibling folder** (never overwrite an active folder in place), copy **only** `workspaces/`, `config/*.local.json`, optional `config/private_leak_rules.json`, and optional `skills/local_catalog/` from the old folder (merge `config/project_registry.json` entries only if `--track-registry` was used), verify the copy with `doctor` & `verify-core --portable`, then archive the old folder.
-5. **Preset 2-Way Update Preview (`_project/pdp.json`):** When a new release updates `presets/*.md` in `presets/presets_manifest.json`, compare pinned `pdp_sha256` against the manifest and diff changes **before** adopting — keeping Layer-3 `local_overlay_paths` intact.
+4. For a ZIP upgrade verify the checksum and extract to a fresh sibling directory. Back up and compare local work and settings before copying authorized items. Run `doctor` and `verify-core --portable` there before switching.
+5. Review changes to shared guides against existing local decisions before adopting them.
 
 ### 3.2 Upstream: Users -> Maintainer (`CSE` -> Issues / PRs)
-1. **Structured Capture (`CSE`):** Capture real bugs, OS quirks, or missing workflows inside `_project/registers/lessons.md` (`Issue -> Lesson -> Candidate -> Verified Fix`).
+1. Capture a real example and its practical consequence. Keep private material out of public issues.
 2. **Two-Way Community Intake:** Use `.github/ISSUE_TEMPLATE/` (`bug_report.md`, `feature_or_preset.md`) and `.github/pull_request_template.md` with exact reproduction steps, anonymized logs, and `python -B wb.py --json doctor` output (never include secrets or personal home paths).
 3. **PR Acceptance Bar:**
    - Pure Python `3.11–3.15` standard library (`dependencies = []`) for engine changes.

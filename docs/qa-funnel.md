@@ -1,37 +1,22 @@
-# Three-Tier QA Funnel
+# Check the result in its destination
 
-Never rely solely on unisolated self-review for non-trivial changes. Run verification strictly from cheapest deterministic checks upward:
+A check should answer a question about the result someone will use. Start small. Expand the review when a failure could affect multiple users, expose private data or break recovery.
 
-## Tier 0 — Deterministic Python Gate (Mandatory, 0 Tokens)
-Run before every commit or PR:
-```bash
-python -B wb.py --json verify-core --portable
-```
-Executes in fail-fast order: `lint (L01–L08)` -> `validate` (skill SHA-256 & license checks) -> `doctor` (reusing the precomputed lint report so `lint()` runs once) -> `unittest`.
+## A small tool
 
-- **Explicit `verification_scope` & Fail-Closed Consumers:** `verify-core` emits top-level `verification_scope` (`FULL | TARGETED_SUBSET | PARTIAL_SKIP_TESTS`), `tests_skipped`, and `skipped_stages`. Use `--test-pattern <glob>` (e.g., `--test-pattern test_starter.py`) for fast localized re-checks (`TARGETED_SUBSET`), or `--skip-tests` (`PARTIAL_SKIP_TESTS`) for dry structural checks. Release and export gates (`require_full_verification` / `projects.validate_full_verification_receipt` / public starter export `--verify`) strictly fail closed unless `status == "PASS"`, `verification_scope == "FULL"`, `tests_skipped is False`, and `skipped_stages == []`.
+For an invoice checker, try two suppliers issuing the same invoice number. Add a repeated number for the same supplier, a zero amount and an empty amount. Check the reported conflicts against the source and verify the original bytes. Run the tool again with an existing output to expose accidental overwrites.
 
-## Tier 1 — Independent Specialist Red-Team (Read-Only)
-When changes span multiple modules, contracts, docs, or skills, assign focused read-only reviewers matched to real risk and specialty (never generic *"review the whole repo"* prompts or overlapping scopes without verification purpose). Each brief specifies:
-- Role, objective, authoritative files/diffs, and concrete failure hypotheses, edge seams, negative controls, and business invariants to test.
-- Explicit permission to challenge both the implementation and the plan, honoring real business intent over literalism, and preferring root-cause simplification over new gates, schemas, or receipts.
-- Evidence-graded findings (`severity | file:line | evidence | impact | root cause | simplest fix`) clearly distinguishing `reproduced`, `code-confirmed`, `hypothesis`, and `verification-limit`.
+Report what ran and which cases remain uncertain. A passing help command proves little about the parser.
 
-For broad multi-repo or cross-cutting builds, splitting disjoint tracks (e.g., Architecture/UX/Docs, Data Integrity/Recovery, and Plan-to-Implementation Audit) is a proven pattern — adapt reviewer count, tracks, model, and effort dynamically to real risk, scope, and quota rather than hardcoding fixed counts or model names.
+## A change to the workbench
 
-## Tier 2 — Fresh-Context Blind Verification (Compact Diff Pack)
-Send only a clean, current-revision **Blind Diff Pack** (exact diff and target files, without builder rationale, prior reviewer conclusions, or stale artifacts) to an independent read-only CLI (`codex` or `claude-code`) or a fresh-context blind subagent if external CLIs are unavailable or out of quota, to independently verify patches, blind spots, negative controls, and critical claims. Verify the actual executed model from runtime logs — never silently fall back and misreport provenance.
+1. Reproduce the failure and test the fix plus a nearby valid case. Follow shared code into other commands, templates and both user guides. Verify the actual result after the final edit.
+2. In the target installation run `python -B wb.py --json verify-core --portable`. Inspect failures, warnings and skipped cases. A successful test in a temporary tree cannot certify another checkout.
+3. For consequential changes, give an independent reviewer the request, exact scope, constraints and diff without the builder's conclusions. Ask for the most damaging plausible failure, a reproducible example and its location. Recheck each finding.
+4. Distinguish a second look by the same author, a fresh context and an independent model. If the reviewer is unavailable, disclose the missing review. Avoid sending a private diff to a remote reviewer without explicit authorization.
 
-- **Active Main Adjudication, Real-World First / Release Last & Adaptive Scope/Risk QA:** Main Orchestrator actively synthesizes findings, filters false positives and bloat, merges duplicates, chooses the simplest root-cause fix, re-verifies ONLY the fixed seam and affected downstream consumers (`--test-pattern` + targeted check), and preserves valid prior receipts for untouched scopes. **Real-World Validation First, Public Release Certification Last:** Separate risk-scoped candidate QA prior to real-world validation (safety/contract tests + independent QA on the active diff) from full public/distribution release matrix certification (packaging, install/user/public docs, release assets, and deferred high-value release checks) at the final release stage — reusing valid prior receipts and dropping redundant checks, with final public release strictly after owner approval. Adjudicate every finding (including `P2`) by real impact, risk, and fix cost rather than auto-labeling `P2` as optional polish, never substitute reviewer headcount for primary evidence, and stop once solid acceptance evidence exists. Keep **Tree system QA** strictly separate from any **Leaf domain QA** inside project branches.
-- **Risk-Triggered 2-Phase Blind Red-Team QA (Opt-In for High-Stakes `R2/R3` Seams):** When a change modifies safety-critical gates, schemas, or multi-stage contracts (skip for simple `R1` edits), pair Primary Blind QA (`INDEPENDENT`) with a 2-phase **Red-Team Challenge** (`REDTEAM_CHALLENGE`: Phase 2a true blind on the target seam -> Phase 2b targeted falsification of Primary QA's verdict). Main Orchestrator adjudicates strictly on primary source/code/test evidence (`cap = 2`, zero voting, zero 3rd arbiter; unresolved disputes require a live-SHA anti-waiver `adjudication_receipt` with human sign-off rather than silent override).
-- **Scale- & Project-Adaptive Efficiency Patterns (Zero Bloat):**
-  - *Equivalence-First In-Process CLI Testing:* When a project's test suite slows down due to hundreds of repeated CLI subprocess spawns, prove `100%` stdout/stderr/exit-code equivalence on a representative matrix, run bulk CLI cases in-process, and **always retain real cold-subprocess smoke tests** for entrypoints, OS locks, crash recovery, and encoding/env boundaries.
-  - *`O(1)` Canonical State Digests:* In long-running multi-chunk pipelines, replace linearly growing pin arrays with a deterministic `O(1)` SHA-256 digest + count/watermark (preserving backward-compatible read support for legacy array states).
-- **Optional 3-Tier External AI Advisory Loop:** Pair Tier A (`pack-context`/`ingest-return` behind Dual Group `D`), Tier B (read-only Filesystem/GitHub MCP), or Tier C (live verification & critique bridge such as Desktop Commander on an external Web/Desktop AI — never inside the primary IDE Orchestrator). Default role is research, verification, and critique; user-authorized creation of standalone reports, research dossiers, checkpoints, and handoffs inside approved research/staging/handoff paths or Basic Memory is permitted, while **concurrent writes to production code/data alongside the primary Orchestrator are strictly forbidden**. Disclose honestly that path allowlists such as `allowedDirectories` are **advisory guardrails, not an OS-kernel sandbox**.
+## Distribution
 
-- `OpenCodeCLIAdapter` intentionally refuses `write=False` read-only execution because its CLI cannot enforce a read-only sandbox flag; use `codex` or `claude-code` for read-only CLI runs.
-- Tracked `config/runtime_profiles.json` ships neutral defaults (`forbidden_opaque_aliases: []`, `model_effort_caps: {}`) and supports `xhigh` effort when supported; team-specific alias bans or model-effort caps live cleanly in git-ignored `config/runtime_profiles.local.json`.
-- Enforce the **Plan Red-Team Gate (`project lock-plan`)** and **Dual-Audience Doc-Sync + OSS README Hygiene (`L01`)** before shipping multi-module or release changes.
-- `doctor` and `verify-core` pass the detected active host into `resolve_qa_runtime(...)`, preferring read-only external CLIs different from the active host, and label planned presence truthfully (`EXTERNAL_CLI_CANDIDATE` / `SAME_HOST_CLI_CANDIDATE` / `<active_host>-blind-subagent` / `manual-fresh-session-review` with `MANUAL_FRESH_CONTEXT_REQUIRED` on `LEGACY_FALLBACK_UNSPECIFIED`, all with `"qa_evidence_status": "PLANNED_FROM_EXECUTABLE_PRESENCE"`).
-- Reserve `CROSS_MODEL` strictly for actual executed review receipts confirming distinct model identities (`CROSS_MODEL` vs `FRESH_CONTEXT_SAME_HOST` vs `MANUAL_FRESH_CONTEXT_REQUIRED`).
-- **Self-attestation vs independent trace (`L02`):** Keep `selected`, `read`, `invoked`, `task_tested`, and `verified` distinct. Hash-bound ledger events attest recorded artifacts and digests inside ArborGraft (`workbench_core`), not an independently captured native ADE/LLM execution trace.
+Verify the intended files, licenses, clean installation, documentation links and the rendered diagrams in both themes. Compare SHA-256 digests against the actual stored bytes, preserving binary data and the repository's LF rules. A Git object ID has a different purpose.
+
+Require authorization for external actions, then verify every required GitHub Actions job on the exact revision before tagging. Test a clean extraction and compare the published checksum before announcing a usable package.

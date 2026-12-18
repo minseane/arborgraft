@@ -9,7 +9,6 @@ import subprocess
 import time
 
 from . import catalog
-from .evolution import EVOLUTION_STATE_NAME, USER_PREFERENCES_NAME, validate_evolution_state_data, validate_user_preferences_data
 from .host import inventory
 from .layout import detect_layout
 from .paths import JSON_MISSING, is_junction, read_json, read_optional_json, safe_path
@@ -31,15 +30,12 @@ _IGNORED_SCAN_PARTS = frozenset({
     ".tmp.driveupload", ".tmp.drivedownload", "_drive_superseded",
 })
 _INSTRUCTION_CAPS = (
-    ("AGENTS.md", 120),
-    ("README.md", 80),
-    ("08_HANDOFF/WORKBENCH_CORE_READ_FIRST.md", 60),
+    ("AGENTS.md", 10240),
+    ("08_HANDOFF/WORKBENCH_CORE_READ_FIRST.md", 10240),
 )
 _OSS_INSTRUCTION_CAPS = (
-    ("AGENTS.md", 120),
-    ("CLAUDE.md", 10),
-    ("README.md", 360),
-    ("docs/architecture.md", 120),
+    ("AGENTS.md", 10240),
+    ("CLAUDE.md", 2048),
 )
 _CORE_DUPLICATION_MARKERS = (
     "workbench_core",
@@ -127,9 +123,11 @@ def _check_instruction_budget(root, layout=None):
             failures.append(f"missing instruction file: {rel}")
             continue
         text = target.read_text(encoding="utf-8-sig")
-        lines = len(text.splitlines())
-        if lines > limit:
-            failures.append(f"{rel} has {lines} lines (limit {limit})")
+        if len(text.encode("utf-8")) > limit:
+            failures.append(f"{rel} exceeds {limit} UTF-8 bytes")
+        for number, line in enumerate(text.splitlines(), 1):
+            if len(line) > 200:
+                failures.append(f"{rel}:{number} exceeds 200 characters")
         if layout.mode == "oss" and rel == "CLAUDE.md" and "@AGENTS.md" not in text:
             failures.append("CLAUDE.md must reference @AGENTS.md")
     return failures
@@ -355,53 +353,6 @@ def _check_registry_invariants(root, layout=None, *, portable=False):
     except (OSError, ValueError, json.JSONDecodeError) as exc:
         errors.append(f"harness_surfaces.json invalid: {exc}")
 
-    branch_reg_path = layout.branch_registry_path
-    tracked_ids = set()
-    try:
-        branch_reg = read_json(root, branch_reg_path)
-        if not isinstance(branch_reg, dict):
-            raise ValueError("registry must be a JSON object")
-        projects = branch_reg.get("projects")
-        if type(branch_reg.get("schema_version")) is not int or branch_reg["schema_version"] != 1 or not isinstance(projects, list):
-            errors.append(f"{branch_reg_path} invalid schema_version or projects list")
-        else:
-            ids = []
-            for idx, entry in enumerate(projects):
-                if not isinstance(entry, dict) or not isinstance(entry.get("project_id"), str) or not entry["project_id"]:
-                    errors.append(f"{branch_reg_path} entries[{idx}] invalid project_id")
-                else:
-                    ids.append(entry["project_id"])
-            if len(ids) != len(set(ids)):
-                errors.append(f"{branch_reg_path} duplicate project_id")
-            tracked_ids = set(ids)
-    except (OSError, ValueError, json.JSONDecodeError) as exc:
-        errors.append(f"{branch_reg_path} invalid: {exc}")
-
-    local_branch_reg_path = layout.local_branch_registry_path
-    if not portable:
-        try:
-            local_reg = read_optional_json(root, local_branch_reg_path)
-            if local_reg is not JSON_MISSING:
-                if not isinstance(local_reg, dict):
-                    raise ValueError("registry must be a JSON object")
-                local_projects = local_reg.get("projects")
-                if type(local_reg.get("schema_version")) is not int or local_reg["schema_version"] != 1 or not isinstance(local_projects, list):
-                    errors.append(f"{local_branch_reg_path} invalid schema_version or projects list")
-                else:
-                    local_ids = []
-                    for idx, entry in enumerate(local_projects):
-                        if not isinstance(entry, dict) or not isinstance(entry.get("project_id"), str) or not entry["project_id"]:
-                            errors.append(f"{local_branch_reg_path} entries[{idx}] invalid project_id")
-                        else:
-                            local_ids.append(entry["project_id"])
-                    if len(local_ids) != len(set(local_ids)):
-                        errors.append(f"{local_branch_reg_path} duplicate project_id")
-                    overlap = sorted(tracked_ids & set(local_ids))
-                    if overlap:
-                        errors.append(f"{local_branch_reg_path} duplicates tracked project_id(s): {overlap}")
-        except (OSError, ValueError, json.JSONDecodeError) as exc:
-            errors.append(f"{local_branch_reg_path} invalid: {exc}")
-
     cfg_dir = layout.config_dir
     include_local = not portable
     if ((root / f"{cfg_dir}/runtime_profiles.json").is_file()
@@ -438,27 +389,14 @@ def _check_registry_invariants(root, layout=None, *, portable=False):
             errors.append(f"private_leak_rules invalid: {exc}")
 
     if include_local:
-        for local_name, validator_fn in (
-            (USER_PREFERENCES_NAME, validate_user_preferences_data),
-            (EVOLUTION_STATE_NAME, validate_evolution_state_data),
-        ):
-            local_rel = f"{cfg_dir}/{local_name}"
-            if (root / local_rel).exists() or (root / local_rel).is_symlink():
-                try:
-                    validator_fn(read_json(root, local_rel))
-                except (OSError, ValueError, json.JSONDecodeError) as exc:
-                    errors.append(f"{local_name} invalid: {exc}")
-
-    if layout.mode == "core":
-        mech_rel = "02_SKILL_LIBRARY/registry/MECHANISM_REGISTRY_V0.1.json"
-        if (root / mech_rel).is_file():
-            try:
-                mech = read_json(root, mech_rel)
-                if not isinstance(mech, dict) or type(mech.get("schema_version")) is not int or mech.get("schema_version") != 1 or not isinstance(mech.get("clusters"), list):
-                    errors.append("MECHANISM_REGISTRY_V0.1.json invalid structure")
-            except (OSError, ValueError, json.JSONDecodeError) as exc:
-                errors.append(f"MECHANISM_REGISTRY_V0.1.json invalid: {exc}")
-    else:
+        pref = f"{cfg_dir}/user_preferences.local.json"
+        try:
+            data = read_optional_json(root, pref, default={})
+            if not isinstance(data, dict) or not isinstance(data.get("chat_language", ""), str):
+                errors.append("Invalid local preferences or chat language")
+        except (OSError, ValueError):
+            errors.append("Cannot read local preferences")
+    if layout.mode == "oss":
         if (root / "pyproject.toml").is_file():
             root_lic = root / "LICENSE"
             if not (root_lic.exists() or root_lic.is_symlink()):
@@ -741,27 +679,10 @@ def _iter_json_items(node, key_hint=None, *, max_depth=_MAX_JSON_SCAN_DEPTH):
             yield hint, cur
 
 
-_ONBOARDING_PROJECTIONS = (
-    ".agents/skills/apwu-new/SKILL.md",
-    ".opencode/commands/apwu-new.md",
-)
 _ARBORGRAFT_ONBOARDING_PROJECTIONS = (
     ".agents/skills/arborgraft-new/SKILL.md",
     ".opencode/commands/arborgraft-new.md",
 )
-_ONBOARDING_GUARDRAIL_TERMS = (
-    "doctor",
-    "Gate 1",
-    "Gate 2",
-    "Data-Egress",
-    "--bootstrap",
-    "--approve-gate1",
-    "READY_WITH_LIMITATIONS",
-    "BLOCKED",
-    "data",
-)
-
-
 def _strip_frontmatter(text):
     lines = text.splitlines()
     if lines and lines[0].rstrip() == "---":
@@ -804,9 +725,8 @@ def _check_oss_readme_hygiene(root, layout=None):
         if telemetry:
             findings.append(f"OSS_README_INTERNAL_TELEMETRY [{rel}]: {sorted(set(telemetry))[:3]}")
         if full_repo:
-            lines = len(text.splitlines())
-            if lines < 140 or lines > 360:
-                findings.append(f"OSS_README_SUBSTANCE_RANGE [{rel}]: {lines} lines (expected 140..360)")
+            if not text.strip():
+                findings.append(f"OSS_README_EMPTY [{rel}]")
 
     if full_repo:
         en_text = texts.get("README.md")
@@ -837,12 +757,7 @@ def _check_onboarding_projections(root, layout=None):
     layout = layout or detect_layout(root)
     spec_rel = "docs/new-onboarding.md" if layout.mode == "oss" else "01_ARCHITECTURE/NEW_ONBOARDING.md"
     spec_path = root / spec_rel
-    profile_rel = "docs/project-profile.md" if layout.mode == "oss" else "01_ARCHITECTURE/PROJECT_PROFILE.md"
-    require_arborgraft = (
-        (root / profile_rel).is_file()
-        or any((root / rel).exists() or (root / rel).is_symlink() for rel in _ARBORGRAFT_ONBOARDING_PROJECTIONS)
-    )
-    active_projections = _ONBOARDING_PROJECTIONS + (_ARBORGRAFT_ONBOARDING_PROJECTIONS if require_arborgraft else ())
+    active_projections = _ARBORGRAFT_ONBOARDING_PROJECTIONS
     proj_paths = [(rel, root / rel) for rel in active_projections]
     if not _is_full_apwu_repo(root, layout) and not spec_path.exists() and not any(p.exists() or p.is_symlink() for _, p in proj_paths):
         return []
@@ -863,9 +778,8 @@ def _check_onboarding_projections(root, layout=None):
             findings.append(f"ONBOARDING_PROJECTION_UNCLOSED_FRONTMATTER: {rel}")
             continue
         visible_body = re.sub(r"<!--.*?-->", "", body, flags=re.DOTALL)
-        missing_terms = [term for term in _ONBOARDING_GUARDRAIL_TERMS if term not in visible_body]
-        if missing_terms:
-            findings.append(f"ONBOARDING_PROJECTION_BODY_DRIFT [{rel}]: missing {missing_terms}")
+        if not visible_body.strip():
+            findings.append(f"ONBOARDING_PROJECTION_EMPTY [{rel}]")
     return findings
 
 
@@ -935,7 +849,7 @@ def scan_text_for_leaks(
     domain_re=None,
     strict_rules=False,
 ):
-    """Shared deterministic secret/home-path/private-term leak scanner reused by L08 and web_bridge."""
+    """Shared deterministic secret/home-path/private-term leak scanner for L08."""
     if ((check_private and oss_private_re is None) or (check_domain and domain_re is None)) and root is not None:
         loader_fn = _load_leak_rules if strict_rules else _safe_load_leak_rules
         loaded_domain, loaded_private, _ = loader_fn(
@@ -1235,8 +1149,47 @@ def _check_secret_pii_and_portability(root, layout=None, *, include_local=True):
     return findings
 
 
+
+def scan_research(root, project_id):
+    """Opt-in, read-only scan. Never echo matched text or silently skip unreadable files."""
+    from .projects import project_prefix
+    from .paths import stable_read
+
+    findings = []
+    try:
+        base = project_prefix(root, project_id) + "/research"
+        folder = safe_path(root, base)
+        if not folder.is_dir():
+            return ["No research directory for this project"]
+        pending = [folder]
+        while pending:
+            for entry in pending.pop().iterdir():
+                rel = entry.relative_to(root).as_posix()
+                target = safe_path(root, rel)
+                label = f"Research entry {len(findings) + 1}"
+                if scan_text_for_leaks(rel, root=root, check_private=True):
+                    findings.append(f"{label}: sensitive name, redact before sharing")
+                if target.is_dir():
+                    pending.append(target)
+                    continue
+                try:
+                    raw, _ = stable_read(root, rel, max_bytes=8 * 1024 * 1024)
+                    data = raw.decode("utf-8-sig")
+                    if "\0" in data:
+                        raise ValueError("Binary input")
+                    issues = scan_text_for_leaks(data, root=root, check_private=True,
+                                                 is_json=entry.suffix.lower() == ".json")
+                    if issues:
+                        findings.append(f"{label}: sensitive content, redact before sharing")
+                except (OSError, ValueError):
+                    findings.append(f"{label}: not inspected, verify before sharing")
+    except (OSError, ValueError):
+        findings.append("Research scan incomplete: invalid project, unsafe or unreadable path")
+    return findings
+
+
 def lint(root, *, check_bridges=False, check_diff=False, allow_locked_job=False,
-         bridge_dirs=None, portable=False, base_ref=None):
+         bridge_dirs=None, portable=False, base_ref=None, research=None):
     started = time.perf_counter()
     root_path = Path(root).resolve(strict=True)
     layout = detect_layout(root_path)
@@ -1264,19 +1217,12 @@ def lint(root, *, check_bridges=False, check_diff=False, allow_locked_job=False,
     record("L03_REGISTRY_INVARIANTS", _check_registry_invariants(root_path, layout, portable=portable))
     record("L04_NO_CORE_DUPLICATION_IN_BRANCHES", _check_no_core_duplication(root_path, layout, include_local=include_local))
     record("L05_NO_DOMAIN_LEAKAGE_IN_CORE", _check_domain_leakage(root_path, layout, include_local=include_local))
+    record("L06_ONBOARDING_PROJECTIONS", _check_onboarding_projections(root_path, layout))
     if layout.mode == "oss":
-        l06_issues = (
-            _check_forbidden_model_aliases_oss(root_path, include_local=include_local)
-            + _check_onboarding_projections(root_path, layout)
-        )
-        record("L06_FORBIDDEN_MODEL_ALIASES", l06_issues)
+        record("L06_FORBIDDEN_MODEL_ALIASES", _check_forbidden_model_aliases_oss(root_path, include_local=include_local))
     else:
-        proj_issues = _check_onboarding_projections(root_path, layout)
-        bridge_issues = _check_bridge_hygiene(root_path, bridge_dirs=bridge_dirs)
-        if proj_issues:
-            record("L06_ADE_BRIDGE_HYGIENE", proj_issues + bridge_issues, warn_only=False)
-        else:
-            record("L06_ADE_BRIDGE_HYGIENE", bridge_issues, warn_only=not check_bridges)
+        record("L06_ADE_BRIDGE_HYGIENE", _check_bridge_hygiene(root_path, bridge_dirs=bridge_dirs),
+               warn_only=not check_bridges)
 
     if not check_diff:
         record("L07_LOCKED_SURFACE_GUARD", [], skipped_note="pass --check-diff to inspect git diff")
@@ -1290,6 +1236,8 @@ def lint(root, *, check_bridges=False, check_diff=False, allow_locked_job=False,
             record("L07_LOCKED_SURFACE_GUARD", l07_issues)
 
     record("L08_SECRET_PII_AND_PORTABILITY_GUARD", _check_secret_pii_and_portability(root_path, layout, include_local=include_local))
+    if research is not None:
+        record("L08_RESEARCH", scan_research(root_path, research))
 
     elapsed_ms = round((time.perf_counter() - started) * 1000, 2)
     return {

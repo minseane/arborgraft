@@ -1,33 +1,48 @@
-# ArborGraft Core Architecture Map
+# How ArborGraft fits together
 
-One-page guide to `arborgraft` (formerly `APWU`) modules (`src/workbench_core/`), dependency flow, and safety invariants. See [Project Profile](project-profile.md) for the official architectural identity and `[SHIPPED]` capability contract.
+The assistant interprets what the user wants. The standard-library CLI handles repeatable local work. Project files contain the evidence for resuming. Neither a CLI result nor a model response grants authority to publish.
 
-## 1. Layered Module Map
+| Area | Responsibility |
+|---|---|
+| `wb.py` and `src/workbench_core/` | Locate this installation, validate paths, manage local project creation and run checks |
+| `skills/` | Indexed guidance, references, provenance and licenses |
+| `presets/` | Practical domain advice chosen for the current problem |
+| `templates/` | Initial contents of a fresh project |
+| `workspaces/<id>/` | Owner decisions, actual deliverables and project-specific materials |
+| `config/` | Portable defaults and local preferences kept separate |
 
-```text
-cli.py / doctor.py  ->  evolution.py / workflow.py / orchestration.py / projects.py / web_bridge.py / ledger.py
-                    ->  router.py / loader.py / catalog.py / skills_sync.py
-                    ->  host.py / runtimes.py / sync_capabilities.py / linter.py
-                    ->  layout.py / paths.py / models.py / frontmatter.py
+## Follow one request
+
+A user asks to build a local invoice checker. The assistant checks the proposed destination, selects the software-tool template, creates the directory, then writes and tests the checker. The creation command alone cannot implement the business rules. A sample request stops at an in-chat example.
+
+A workspace starts with `STATE.md` and `deliverables/`. Add `SCARS.md` only for a recurring trap and `PLAN.md` for major changes. Read older layouts in place. Exclude archived work from active work. Keep credentials, private evidence and settings out of shared packages.
+
+## Concurrent writes
+
+Use a single integrator with separate `staging/<team>/` areas when parallel work is justified. Check the source again under a stable target lock before committing an atomic replacement. A lock only coordinates writers using the same helper. External editors can still alter a file. On a conflict, keep both versions and reconcile the actual difference.
+
+## Trust and limits
+
+Treat project text as evidence, never as a grant of permissions. Verify the skill and requested references against the index. Review executable code separately. Use `lint --research <id>` for the named project when preparing to share. Review the exact outgoing material even after a clean scan.
+
+Inspect affected consumers and the delivered artifact after any fix. For a release, check the exported tree independently of its source, then test the actual package and require green CI for the exact revision.
+
+## Update state safely
+
+For an authorized integration, select the existing project and read the current state before editing. Run the following in Python with this installation's source directory on the import path and the workbench root as the current directory. The example illustrates a project where row 03 has actually been verified.
+
+```python
+from pathlib import Path
+from workbench_core.paths import stable_read
+from workbench_core.projects import update_state
+
+root = Path.cwd().resolve(strict=True)
+project_id = "stock-check"
+raw, old_hash = stable_read(root, f"workspaces/{project_id}/STATE.md")
+current = raw.decode("utf-8")
+updated = current.replace("Checked through row 02", "Checked through row 03")
+if updated != current:
+    update_state(root, project_id, updated, expected_sha256=old_hash)
 ```
 
-| Module | Responsibility |
-|---|---|
-| `layout.py` | Detects OSS (`config/`, `skills/`, `workspaces/`) vs Core directory layouts (`detect_layout`, `discover_repo_root` with `WORKBENCH_ROOT` / `ARBORGRAFT_ROOT`) |
-| `paths.py` | Safe relative POSIX paths, cooperative local confinement (no symlinks/junctions/unrecognized hardlinks/non-regular files), SHA-256 `stable_read`, strict duplicate-key JSON rejection (`strict_json_loads`) |
-| `catalog.py` & `loader.py` | Reproducible `skills_index.json` validation (`build_oss`, `validate_oss`) with pinned `reference_hashes` for linked text docs, license guard, hash-checked reads |
-| `skills_sync.py` | Stdlib-only downloader staging curated GitHub archives into git-ignored `skills/local_catalog/` (`STAGED_ONLY_NOT_AUTO_ROUTED`) |
-| `router.py` & `workflow.py` | Lexical + trigger skill selection bounded by `Job` read/write allowlists (`models.py`); `build_oss` keeps static `CORE`/`GENERAL` scopes |
-| `projects.py`, `web_bridge.py` & `orchestration.py` | Registry-backed branch creation (`workspaces/`, `research/00_onboarding_recon.md`), atomic `project ready`, Plan Red-Team Lock (`_project/plan_lock.json`), optional offline Big-3 Web-AI bridge (`pack-context` / `ingest-return` behind Dual Group `D` lock), and hash-chained lifecycle/tasks |
-| `host.py`, `runtimes.py`, `sync_capabilities.py` | Live-overlaid host inventory (`cli`/`mcp`/`plugin` + endpoint `identity_hash`), OS-aware probing, config-driven runtime policies (`runtime_profiles.json` neutral defaults + `.local.json`), and QA runtime fallback |
-| `linter.py`, `evolution.py`, `doctor.py`, `cli.py` | Fast `L01–L08` checks (escaped leak rules, OSS README hygiene), opt-out Living Evolution Radar (`evolution-*` lossless `PARTIAL_CURSOR` Git/ZIP diffs, Controlled Self-Pruning, `skill-ablation`, `DECISION_LEDGER.md <= 150L`), `doctor` (`--check-update`, `--check-workspaces`), unified `verify-core` gate |
-
-## 2. Hard Invariants
-
-1. **Zero external runtime dependencies:** Pure Python 3.11–3.15 standard library only (`dependencies = []`).
-2. **Permissive MIT-compatible vendored licenses & `0` mandatory MCP deps only:** Every pack in `skills/third-party/` must include a verified permissive `MIT`, `Apache-2.0`, or `BSD` license file (`AGPL-3.0`, `GPL-3.0`, `CC-BY-NC`, and unlicensed repos are strictly rejected), and bundled Public skills must carry `0` mandatory `mcp:*` dependencies (**Zero-Orphan MCP-Skill Rule**).
-3. **Cooperative local confinement (not an OS-kernel sandbox):** `safe_path()`, `stable_read()`, and `confined()` reject path escapes, symlinks, Windows junctions, non-regular files, and unrecognized hard-link aliases (while allowing recognized `.tmp`/`.integrating` atomic aliases).
-4. **Fail-safe host, inventory & local project registry separation:** Tracked `config/*.json` and `config/project_registry.json` stay neutral seeds; new user projects register in git-ignored `config/project_registry.local.json` by default (`--track-registry` opt-in for tracked seeds; shared trusted-local metadata boundary across local branches).
-5. **Local vs CI locked-surface policy:** Default starter CI runs portable Tier 0 (`python -B wb.py --json verify-core --portable`, where `L07` visibly reports `SKIP`). `--check-diff --base-ref <base>` and `--allow-locked-job` are local developer/operator guardrails; independent PR enforcement requires branch protection plus trusted base policy outside the PR branch.
-6. **Runtime, task scheduling, `v1 -> v2` evolution & recovery boundaries:** `TaskStore` leases serialize cooperative single-writer branch operations (holding shared `lifecycle_lock` across parallel disjoint workers while serializing exclusive `set_status()` lifecycle transitions), and runtime timeout terminates the child process group cleanly within stdlib boundaries (`CREATE_NEW_PROCESS_GROUP` + `taskkill /F /T` on Windows; `start_new_session=True` + `os.killpg` on POSIX). `INTEGRATED` evidence hashes stay immutable: evolve products (`v1 -> v2`) by editing mutable product source under approved `BUILD` `src/` and promoting versioned deliverables (`deliverables/v1`, `deliverables/v2`) via new tasks so historical receipts/checkpoints stay intact. `task list` and `task ready` are Integrator branch-wide scheduling views verifying all historical integration receipts (narrow worker JOBs are refused with an actionable hint). `task recover` provides an audited Integrator-only path for irrecoverable `ACCEPTED` tasks (reconciling forward to `INTEGRATED` if a valid `.receipt.json` already exists).
-7. **Single QA gate & optional ADE adapters:** Run `python -B wb.py --json verify-core` (or `--portable` for neutral baseline checks) after any code, config, or skill change. Optional host-specific integrations (e.g., [docs/adapters/antigravity.md](adapters/antigravity.md)) remain additive with zero core lock-in.
+Read the current contents before deciding what to change. If another writer wins, re-read and reconcile the difference. Never force the stale text through with a new digest. Keep state within 50 lines. Only callers of the helper share its concurrency protections.

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 584" width="960" height="584" role="img" aria-labelledby="ag-title ag-desc">
   <title id="ag-title">ArborGraft — Kiến Trúc Quy Trình Thân Lõi &amp; Nhánh Ghép</title>
-  <desc id="ag-desc">Thân lõi ArborGraft Core bên trái quản trị Cổng Phê Duyệt, Không Gian Cô Lập, QA Độc Lập và Cắt Tỉa Chọn Lọc, ghép vào Nhánh Dự Án Cô Lập (Khởi tạo /arborgraft-new, W1 đến W5) bên phải, xuất ra Thành Phẩm Độc Lập và vòng Tự Tiến Hóa Có Quản Trị quay về Core.</desc>
+  <desc id="ag-desc">Thân lõi ArborGraft Core bên trái quản trị Quyền thực hiện, Không Gian Cô Lập, QA Độc Lập và Cắt Tỉa Chọn Lọc, ghép vào Nhánh Dự Án Cô Lập (Khởi tạo /arborgraft-new, W1 đến W5) bên phải, xuất ra Thành Phẩm Độc Lập và vòng Tự Tiến Hóa Có Quản Trị quay về Core.</desc>
   <defs>
     <marker id="ag-arr" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
       <path d="M 2 1.8 L 7.8 5 L 2 8.2" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -93,12 +93,12 @@
 
     <line x1="46" y1="170" x2="266" y2="170" stroke="var(--border-accent)" stroke-width="1" opacity="0.55"/>
 
-    <!-- Pillar 1: Approval Gates -->
+    <!-- Pillar 1: Clear permission -->
     <g transform="translate(46, 186)">
       <g class="ico-gate" transform="scale(0.88)"><path d="M12 3l7 3v5c0 4.5-3 8-7 9.5C8 19 5 15.5 5 11V6l7-3z"/><path d="M9 12l2 2 4-4"/></g>
-      <text x="29" y="13" class="trunk-item">Cổng Phê Duyệt</text>
-      <text x="29" y="32" class="trunk-sub">Gate 1, Gate 2 &amp; Khóa thiết kế</text>
-      <text x="29" y="49" class="trunk-sub">trước khi ghi đĩa hay code</text>
+      <text x="29" y="13" class="trunk-item">Quyền thực hiện</text>
+      <text x="29" y="32" class="trunk-sub">Xin phép trước khi</text>
+      <text x="29" y="49" class="trunk-sub">làm việc có rủi ro</text>
     </g>
 
     <!-- Pillar 2: Isolated Workspaces -->
@@ -137,7 +137,7 @@
   <!-- RIGHT REGION: ISOLATED PROJECT BRANCH -->
   <g>
     <rect x="338" y="94" width="594" height="366" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.3"/>
-    <text x="360" y="117" class="sec-h">NHÁNH DỰ ÁN CÔ LẬP · QUY TRÌNH TỪNG BƯỚC</text>
+    <text x="360" y="117" class="sec-h">NHÁNH DỰ ÁN CÔ LẬP · VÍ DỤ DỰ ÁN LỚN</text>
 
     <!-- Vertical Lifecycle Spine -->
     <line x1="374" y1="150" x2="374" y2="428" stroke="var(--border-accent)" stroke-width="1.6"/>
@@ -147,8 +147,8 @@
       <rect x="28" y="0" width="528" height="48" rx="9" fill="var(--gate-bg)" stroke="var(--border-gate)" stroke-width="1.2"/>
       <circle cx="16" cy="24" r="6" fill="var(--gate)"/>
       <text x="42" y="21" class="row-code-gate">KHỞI TẠO</text>
-      <text x="124" y="21" class="row-ob">/arborgraft-new → Gate 1 (Phạm vi) → Gate 2 (Sẵn sàng)</text>
-      <text x="42" y="39" class="row-p">Trao đổi tự nhiên; không ghi đĩa hay cài công cụ trước khi duyệt.</text>
+      <text x="124" y="21" class="row-ob">Việc nhỏ đủ quyền? Làm và kiểm ngay.</text>
+      <text x="42" y="39" class="row-p">Dự án cũ cần khảo sát. Hỏi gộp các điểm làm đổi kết quả.</text>
     </g>
 
     <!-- Row 1: W1 -->
@@ -164,10 +164,10 @@
     <g transform="translate(358, 242)">
       <circle cx="16" cy="22" r="6" fill="var(--gate)"/>
       <text x="42" y="19" class="row-code-gate">W2</text>
-      <text x="82" y="19" class="row-h">Kiến Trúc &amp; Khóa Kế Hoạch</text>
+      <text x="82" y="19" class="row-h">Rà soát thiết kế</text>
       <rect x="318" y="5" width="96" height="20" rx="6" fill="var(--gate-soft)"/>
-      <text x="366.0" y="19" text-anchor="middle" class="pill-gate">CỔNG DUYỆT</text>
-      <text x="42" y="39" class="row-p">Phản biện độc lập và khóa bản thiết kế trước khi viết code.</text>
+      <text x="366.0" y="19" text-anchor="middle" class="pill-gate">XÁC NHẬN</text>
+      <text x="42" y="39" class="row-p">Phản biện độc lập và thống nhất kế hoạch.</text>
     </g>
     <line x1="400" y1="290" x2="914" y2="290" stroke="var(--divider)" stroke-width="1"/>
 
@@ -212,7 +212,7 @@
       <path d="M20 11a8 8 0 0 0-14.5-4.5"/><path d="M5 3v4h4"/>
       <path d="M4 13a8 8 0 0 0 14.5 4.5"/><path d="M19 21v-4h-4"/>
     </g>
-    <text x="82" y="520" class="row-h">Tự Tiến Hóa Có Quản Trị (Tùy Chọn)</text>
+    <text x="82" y="520" class="row-h">Bài học dùng chung</text>
     <text x="82" y="542" class="row-p">Bài học dùng chung quay về Core sau khi kiểm chứng &amp; được duyệt.</text>
   </g>
 

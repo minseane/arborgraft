@@ -15,9 +15,6 @@ class RepoLayout:
     registry_dir: str
     templates_dir: str
     presets_dir: str
-    branch_registry_path: str
-    local_branch_registry_path: str
-    registry_lock_path: str
     projects_dir: str
     qa_dir: str
     qa_runs_dir: str
@@ -38,9 +35,6 @@ CORE_LAYOUT = RepoLayout(
     registry_dir="02_SKILL_LIBRARY/registry",
     templates_dir="04_PROJECT_FACTORY/templates",
     presets_dir="04_PROJECT_FACTORY/presets",
-    branch_registry_path="04_PROJECT_FACTORY/PROJECT_BRANCH_REGISTRY.json",
-    local_branch_registry_path="04_PROJECT_FACTORY/PROJECT_BRANCH_REGISTRY.local.json",
-    registry_lock_path="04_PROJECT_FACTORY/.project-registry.lock",
     projects_dir="10_PROJECTS",
     qa_dir="06_QA",
     qa_runs_dir="06_QA/workbench_runs",
@@ -61,9 +55,6 @@ OSS_LAYOUT = RepoLayout(
     registry_dir="skills/registry",
     templates_dir="templates",
     presets_dir="presets",
-    branch_registry_path="config/project_registry.json",
-    local_branch_registry_path="config/project_registry.local.json",
-    registry_lock_path="config/.project-registry.lock",
     projects_dir="workspaces",
     qa_dir="workspaces/qa",
     qa_runs_dir="workspaces/qa/runs",

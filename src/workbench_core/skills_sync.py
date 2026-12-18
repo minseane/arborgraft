@@ -15,7 +15,7 @@ import uuid
 import zipfile
 
 from .layout import detect_layout
-from .ledger import _lock
+from .paths import _lock
 from .paths import (
     HEX,
     _safe_link_count,

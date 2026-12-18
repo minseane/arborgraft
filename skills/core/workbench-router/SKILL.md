@@ -1,17 +1,14 @@
 ---
 name: workbench-router
-description: Route a task to minimal verified Workbench skills and verify SHA-256 readback before execution. Use when starting structured engineering work, selecting minimal skills under a JOB contract, or verifying loaded skill integrity.
+description: Find and verify a relevant ArborGraft skill when local guidance would change the outcome.
 license: MIT
 ---
 
-# Workbench Router
+# Choose a skill
 
-Select only the minimal active skills needed for a task and bind every read to verified SHA-256 checksums.
+Start from the task and its failure modes. If a skill would help, search using short technical terms. Preserve the user's language when answering.
 
-## Workflow
-
-1. Run `python -B wb.py --json doctor` to confirm `layout: "oss"`, clean `lint`, and healthy skill index.
-2. Browse `skills/registry/skills_catalog_compact.json` or route skills with `python -B wb.py --json route "<english keywords>"` (never load full `skills_index.json` into context).
-3. If the user request is non-English (for example Vietnamese), normalize/translate the intent into concise English technical keywords before invoking `route` so lexical BM25 matching stays accurate.
-4. Load primary/supporting skills via `python -B wb.py --json load <skill_id> --job <JOB.json>` or `workflow` so `loader.py` confirms the SHA-256 digest of `SKILL.md` and every requested linked text reference (`reference_hashes`) matches `skills/registry/skills_index.json` (pass `--json` before the subcommand; scripts are never auto-executed or blanket-hashed).
-5. Keep workspace paths strictly within `workspaces/<project_id>/` using relative POSIX paths without symlinks, junctions, or unrecognized hard-link aliases.
+1. From the workbench root run `python -B wb.py route "validate tabular data"`. Use `python -B wb.py search "review"` to compare candidates without selecting one.
+2. Check the fit, prerequisites and restrictions of a promising result. Run `python -B wb.py load <skill_id>` to check the indexed text against its SHA-256 digest. Open the returned path to read it. Put `--json` before `load` for Base64-encoded bytes.
+3. Read only the references needed. A verified text file does not grant permission to run scripts, install packages or send data elsewhere. If a digest differs, stop using that copy and report the path.
+4. Apply the useful steps in the current workspace, respecting the user's scope. Avoid sibling workspaces and links that cross the boundary.

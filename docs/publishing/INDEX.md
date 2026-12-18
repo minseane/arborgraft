@@ -8,9 +8,9 @@ Why prepare distribution in `W1` instead of after coding? Because deployment tar
 
 ## 1. General `W1` Platform Research Rule (Principle-First)
 
-1. Summarize the real shipping surface(s) in chat during Stage 1 **before** Gate 1 (`0` disk writes before Gate 1), then record them into `research/00_onboarding_recon.md` in Stage 2 and lock by `W1 Recon Closeout`.
+1. Identify where the result will run and who may publish it. Show a sample in chat when that is all the user requests.
 2. Verify **current official requirements** from primary documentation at build time (store policies, web host limits, or CLI flags change regularly — never rely on stale memory).
-3. Record concrete operational constraints in `_project/state.md` and `harness_surfaces.json`: required artifacts, credential boundaries (`*.local.json`, native CLI auth, zero repo tokens), verification checks, and rollback/post-launch bug intake rules.
+3. Keep essential constraints in `STATE.md`. Include credential boundaries, verification steps and recovery where applicable.
 
 ---
 
@@ -32,5 +32,5 @@ Why prepare distribution in `W1` instead of after coding? Because deployment tar
 Shipping `v1.0` is **not** the end of maintenance:
 1. Keep a deterministic bug-triage & reproduction path ready (Issue templates, sanitized debug info, failing test first).
 2. Protect user state on upgrades so fixes (`W5`) never overwrite local configurations, workspaces, or production data.
-3. Feed recurring field friction back into `_project/registers/lessons.md`, `CHANGELOG.md`, and regression suites (`CSE`) while updating User Guides (`README`, `docs/`) in the same change.
+3. Turn recurring failures into regression tests and update the affected guides. Keep project-specific lessons local.
 4. For Vietnamese teams working on GitHub, see [two-way-exchange-guide.vi.md](two-way-exchange-guide.vi.md).

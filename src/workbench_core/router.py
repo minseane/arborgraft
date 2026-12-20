@@ -1,6 +1,6 @@
 """All-partition Skill selection with separate local-read and native-host evidence."""
 from .host import adapter
-from .retrieval import _NEGATION_HEAD_RE, phrase_in, positive_query, search, words
+from .retrieval import _NEGATION_HEAD_RE, excluded_skill, phrase_in, search, split_query, words
 
 
 def _tier(item):
@@ -80,8 +80,7 @@ def _pool(canonical, scope, include_cold, secondary):
             and (not secondary or item.get("partition") != "main")]
 
 
-def _negative_trigger(item, query):
-    positive_q = positive_query(query)
+def _negative_trigger(item, query, positive_q):
     return next(
         (
             trigger for trigger in item.get("negative_triggers", [])
@@ -103,11 +102,13 @@ def search_skills(registry, query, *, host="codex", secondary=False, project_sco
     if not key:
         return result
     # Filter before exact matches. Only explicit route/load can bypass the cold filter.
+    positive, excluded = split_query(query)
     items = [item for item in _pool(canonical, scope, include_cold, secondary)
              if item["id"].casefold() not in exclusions and item["id"].casefold() not in inactive
              and item["status"] == "canonical"
              and (item["route_enabled"] is True or item.get("lifecycle_tier") == "COLD_ARCHIVE")
-             and not _negative_trigger(item, query)]
+             and not excluded_skill(item, excluded)
+             and not _negative_trigger(item, query, positive)]
     hits = search(items, query)
     exact = next((item for item in items if item["id"].casefold() == key), None)
     if exact:
@@ -201,7 +202,10 @@ def route(registry, query, *, host="codex", secondary=False, supporting=None, co
         elif item["status"] != "canonical" or item["route_enabled"] is not True:
             reject(key, "ROUTE_DISABLED", score)
             return False
-        anti = _negative_trigger(item, query)
+        if excluded_skill(item, excluded):
+            reject(key, "NEGATED_IN_QUERY", score)
+            return False
+        anti = _negative_trigger(item, query, positive)
         if anti:
             reject(key, "ANTI_TRIGGER", score, anti)
             return False
@@ -220,6 +224,7 @@ def route(registry, query, *, host="codex", secondary=False, supporting=None, co
         return True
 
     query = query.strip()
+    positive, excluded = split_query(query)
     exact = query.casefold()
     if exact in exclusions:
         reject(exact, "NO_ROUTE")

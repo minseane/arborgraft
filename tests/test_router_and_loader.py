@@ -95,6 +95,50 @@ class SearchTests(unittest.TestCase):
         self.assertEqual(proc.returncode, rc, proc.stderr[-500:])
         return json.loads(proc.stdout) if not rc else proc.stderr
 
+    def test_excluded_skill_cannot_return_by_description_or_support(self):
+        data = registry()
+        data["canonical"].extend([
+            skill("data-cleaning", "validate tabular data"),
+            dict(skill("python-testing"), name="Python Checks"),
+        ])
+        for query in ("không dùng skill data-cleaning nhưng validate tabular data",
+                      "do not use the data-cleaning skill but validate tabular data",
+                      "validate tabular data, đừng dùng data-cleaning",
+                      "validate tabular data except data-cleaning",
+                      "no data-cleaning, just validate tabular data"):
+            with self.subTest(query=query):
+                self.assertIsNone(route(data, query)["primary"])
+                self.assertNotIn("data-cleaning", [x["id"] for x in search_skills(data, query)["candidates"]])
+        for name in ("python-testing", "python testing", "Python Checks"):
+            query = f"không dùng skill {name} nhưng validate tabular data"
+            result = route(data, query, supporting={"python-testing": "check"})
+            self.assertEqual(result["plan"]["skill_ids"], ["data-cleaning"])
+            self.assertIn(("python-testing", "NEGATED_IN_QUERY"),
+                          [(r["id"], r["reason"]) for r in result["rejected"]])
+        self.assertEqual(route(data, "skip proof, use web-proof")["primary"]["id"], "web-proof")
+        for key in ("proof", "skill-creator", "root-and-branch", "using-superpowers", "book-to-skill"):
+            if key != "proof":
+                data["canonical"].append(skill(key))
+            result = route(data, f"no {key}, just validate tabular data", supporting={key: "check"})
+            self.assertEqual(result["plan"]["skill_ids"], ["data-cleaning"], key)
+
+    def test_routing_intent_on_shipped_index(self):
+        for query, expected in (
+            ("Giúp tôi chạy python testing cho module này", "python-testing"),
+            ("Hãy giúp anh làm data cleaning cho file CSV này", "data-cleaning"),
+            ("avoid data-cleaning and run python tests", "python-testing"),
+            ("thay vì dùng data-cleaning, hãy python testing", "python-testing"),
+            ("đừng bỏ qua python testing", "python-testing"),
+        ):
+            with self.subTest(query=query):
+                self.assertEqual((self.cli("route", query)["primary"] or {}).get("id"), expected)
+        for query in ("clean and validate invoice csv spreadsheet",
+                      "clean and validate circuit diagram hardware"):
+            self.assertEqual(self.cli("route", query)["status"], "NO_MATCH")
+        error = self.cli("load", "desktop-web-app", rc=2)
+        self.assertIn(b"UNKNOWN_SKILL_ID", error)
+        self.assertNotIn(b"(SELECTED)", error)
+
     def test_cli_distinguishes_search_and_selection(self):
         self.assertIn(b"--support", self.cli("search", "review", "--support", "proof=why", rc=2))
         self.assertIn(b"--support", subprocess.check_output([sys.executable, "-B", "wb.py", "route", "--help"], cwd=ROOT))

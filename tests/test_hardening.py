@@ -624,6 +624,19 @@ class HardeningTests(unittest.TestCase):
             self.assertEqual(rep_dup["detail"], "invalid release metadata json")
             self.assertNotIn("sensitive_key", json.dumps(rep_dup))
 
+    def test_negation_keeps_requests_and_list_boundaries(self):
+        for prefix in ("đừng dùng", "tránh dùng", "bỏ qua", "không xài", "cấm dùng",
+                       "ngoại trừ", "thay vì dùng", "instead of", "except", "not using", "no"):
+            self.assertFalse(retrieval.words(retrieval.positive_query(prefix + " python-testing")), prefix)
+        for prefix in ("đừng quên", "đừng bỏ qua", "don't forget", "don’t skip", "do not skip"):
+            self.assertEqual(retrieval.words(retrieval.positive_query(prefix + " python testing")),
+                             ["python", "test"], prefix)
+        for query in ("don't forget to skip python testing", "đừng quên bỏ qua python testing",
+                      "avoid python-testing and data-cleaning"):
+            self.assertFalse(retrieval.words(retrieval.positive_query(query)), query)
+        self.assertIn("validate", retrieval.positive_query("avoid data-cleaning and validate tabular data"))
+        self.assertIn("python", retrieval.positive_query("thay vì dùng data-cleaning, hãy python testing"))
+
     def test_negation_frontmatter_semver_and_header_identity(self):
         # 1. Negation strips 'please' clauses & Vietnamese negation, frontmatter bounds huge bodies
         self.assertEqual(retrieval.words(retrieval.positive_query("do not please generate slides")), [])

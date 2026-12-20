@@ -92,7 +92,9 @@ def _selection(index, skill_id, host):
     selected = route(index, skill_id, host=host, root=ROOT)
     item = selected["primary"]
     if not item or item["id"].casefold() != skill_id.casefold():
-        raise ValueError(f"Skill unavailable for load: {skill_id} ({selected['status']})")
+        reason = next((r["reason"] for r in selected["rejected"]
+                       if r["id"].casefold() == skill_id.casefold()), "UNKNOWN_SKILL_ID")
+        raise ValueError(f"Skill unavailable for load: {skill_id} ({reason})")
     original = None if LAYOUT.mode == "oss" else catalog.sums(ROOT, catalog.SUMS)
     _bind_selection(item, original)
     return item

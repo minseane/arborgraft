@@ -11,19 +11,27 @@ _BASE_STOP = frozenset(
 STOP = _BASE_STOP | frozenset(
     "what which who where why into onto about just say hello hi thanks thank please "
     "one two three plus minus yes no not dont does did have has had "
-    "this that these those there here".split()
+    "this that these those there here giúp anh em hãy làm chạy dùng này".split()
 )
-_NEGATION_HEAD_RE = re.compile(
-    r"(?i)(?:\b(?:no\s+need\s+(?:for|to)|do\s+not|don['’]?t|without|skip|avoid|never)\b|\bkhông\s+(?:dùng|cần)\b)"
+_REMINDER_RE = re.compile(
+    r"(?i)\b(?:(?:do\s+not|don['’]?t)\s+(?:forget|skip)|đừng\s+(?:quên|bỏ\s+qua))\b"
 )
+_NEGATION_HEAD = (
+    r"\b(?:no\s+need\s+(?:for|to)|do\s+not|don['’]?t|without|skip|avoid|never|"
+    r"instead\s+of|except|not\s+using|no(?=\s+[\w-]+(?:\s*[,.;:!?]|\s*$|\s+(?:but|and|or)\b))|"
+    r"không\s+(?:dùng|cần|xài)|(?:đừng|tránh|cấm)\s+(?:dùng|xài)|"
+    r"bỏ\s+qua|ngoại\s+trừ|thay\s+vì)\b"
+)
+_NEGATION_HEAD_RE = re.compile(_NEGATION_HEAD, re.I)
 _NEGATION_PARENTHETICAL_RE = re.compile(
-    r"(?i)\b(no\s+need\s+(?:for|to)|do\s+not|don['’]?t|without|skip|avoid|never)\s*,\s*[^,.;:!?\n]{1,40},\s*"
+    rf"(?i)({_NEGATION_HEAD})\s*,\s*[^,.;:!?\n]{{1,40}},\s*"
 )
 _NEGATION_SPAN_RE = re.compile(
-    r"(?i)(?:\b(?:no\s+need\s+(?:for|to)|do\s+not|don['’]?t|without|skip|avoid|never)\b|\bkhông\s+(?:dùng|cần)\b)"
+    rf"(?i){_NEGATION_HEAD}"
     r"(?:[,\s]+please\b)?"
-    r"(?:(?!(?:\b(?:but|however|instead|please|nhưng)\b|"
-    r",\s*(?:only|then|instead|still|just|also|check|verify|validate|test|run|build|create|write|read|edit|update|"
+    r"(?P<body>(?:(?!(?:\b(?:but|however|instead|please|nhưng)\b|"
+    r"\b(?:and|và)\s+(?:run|validate|verify|use|chạy|hãy|dùng)\b|"
+    r",\s*(?:hãy|chỉ|dùng|only|then|instead|still|just|also|check|verify|validate|test|run|build|create|write|read|edit|update|"
     r"design|route|find|search|load|inspect|analyze|audit|review|summarize|summarise|translate|convert|export|import|"
     r"sync|deploy|package|release|debug|fix|implement|generate|extract|parse|format|refactor|optimize|scan|list|show|"
     r"compare|merge|archive|record|use|keep|preserve|harden|dịch|tóm|kiểm|tạo|viết|đọc|sửa|chạy|tìm|quét|xuất|nhập|đồng|"
@@ -32,7 +40,7 @@ _NEGATION_SPAN_RE = re.compile(
     r"(?=[^,.;:!?\n]*\b(?:is|are|was|were|be|has|have|had|do|does|did|can|could|should|must|will|would|may|might|"
     r"pass|passes|passed|build|builds|built|run|runs|work|works|keep|keeps|stay|stays|succeed|succeeds|remain|remains|"
     r"use|uses|need|needs|support|supports|require|requires|allow|allows|make|makes|enforce|enforces)\b))|"
-    r"[.;:!?\n])).)*"
+    r"[.;:!?\n])).)*)"
 )
 _PRESERVE_TRAILING_S = frozenset({
     "this", "thus", "plus", "less", "pass", "mass", "loss", "boss",
@@ -132,10 +140,33 @@ def words(value):
     return [_stem(word) for word in _raw_words(value) if word not in STOP]
 
 
-def positive_query(query):
-    nfkc = unicodedata.normalize("NFKC", query or "")
+def split_query(query):
+    """Keep explicit exclusions separate so a later task cannot reselect them."""
+    nfkc = _REMINDER_RE.sub(" ", unicodedata.normalize("NFKC", query or ""))
     normalized = _NEGATION_PARENTHETICAL_RE.sub(r"\1 ", nfkc)
-    return _NEGATION_SPAN_RE.sub(" ", normalized)
+    excluded = set()
+
+    def remove(match):
+        # Strip prose before tokenizing so skill-creator and root-and-branch stay intact.
+        for part in re.split(r"(?i),|\s+(?:and|or|nor|và|hay|hoặc)\s+", match["body"]):
+            part = re.sub(r"(?i)^(?:(?:use|using|the|dùng|xài|skill)\s+)+|\s+skill$", "", part.strip())
+            label = " ".join(_raw_words(part))
+            if label:
+                excluded.add(label)
+        return " "
+
+    positive = _NEGATION_SPAN_RE.sub(remove, normalized)
+    return positive, excluded
+
+
+def positive_query(query):
+    return split_query(query)[0]
+
+
+def excluded_skill(item, excluded):
+    return bool(excluded) and any(
+        " ".join(_raw_words(label)) in excluded for label in (item["id"], item.get("name"))
+    )
 
 
 _positive_query = positive_query

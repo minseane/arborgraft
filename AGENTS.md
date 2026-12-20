@@ -17,7 +17,7 @@
 - Stay within the selected project. Preserve originals, decline path escapes and links, check collisions, and verify backups before risky operations.
 
 ## Work with the project
-- Use workspaces/<id>/deliverables/ for standalone outputs. Keep state at the project root. Never alter sibling projects, shared code or settings as a side effect.
+- Use workspaces/<id>/deliverables/ for standalone outputs. Keep pending decisions in workspaces/<id>/STATE.md. Never alter sibling projects, shared code or settings as a side effect.
 - On a legacy project, consult existing files and _project/state.md where relevant. Do not replay old prompts, migrate silently or reopen archived work.
 - Keep STATE.md current in at most 50 lines. Record purpose, current result, decisions in force, limitations and next concrete action. Include only useful items.
 - Add SCARS.md only for a reusable trap (at most 80 lines). Give When / Trap / Fix / Do NOT apply when. Prefer a # WHY comment and a regression test at the cause for code defects.

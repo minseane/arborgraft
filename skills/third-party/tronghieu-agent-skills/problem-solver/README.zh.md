@@ -61,7 +61,7 @@ npx skills add tronghieu/agent-skills --skill problem-solver
 
 只有三个关口：你确认精炼后的问题陈述；主要原因候选得到验证——或者你明确承担继续推进的风险；以及你作出最终决定。该技能不会角色扮演利益相关者，也不会编造他们会说什么。视角问题只能帮助扩展鱼骨图，而你始终是事实来源。
 
-在“解决”阶段，如可用，它会交接给 [Brainstorm Coach](../brainstorm-coach/README.zh.md) 做围绕原因的发散创意；若不可用，则继续轻量、以用户想法优先的创意过程，不会因缺少配套技能而停下。它不定义常驻多智能体小组或“party”。
+在“解决”阶段，如可用，它会交接给 Brainstorm Coach (upstream) 做围绕原因的发散创意；若不可用，则继续轻量、以用户想法优先的创意过程，不会因缺少配套技能而停下。它不定义常驻多智能体小组或“party”。
 
 ## 体验与交付物
 
@@ -73,12 +73,12 @@ npx skills add tronghieu/agent-skills --skill problem-solver
 
 ## 配套技能
 
-- [Brainstorm Coach](../brainstorm-coach/README.zh.md) — 根因验证后，用于扩展解决方案。
-- [Design Thinking](../design-thinking/README.zh.md) — 当真正的不确定性在于用户需求、感受、采用或行为时。
+- Brainstorm Coach (upstream) — 根因验证后，用于扩展解决方案。
+- Design Thinking (upstream) — 当真正的不确定性在于用户需求、感受、采用或行为时。
 - [Critical Thinking](../critical-thinking/README.zh.md) — 用于审查诊断或决策的推理。
-- [Strategy Board](../strategy-board/README.zh.md) — 当选定修复已成为公司级战略押注时。
-- [Market Researcher](../market-researcher/README.zh.md) — 当原因或方案依赖你尚未掌握的市场事实时。
-- [Project Manager](../project-manager/README.zh.md) — 当计划变成包含多个工作流和利益相关者的多周项目时。
+- Strategy Board (upstream) — 当选定修复已成为公司级战略押注时。
+- Market Researcher (upstream) — 当原因或方案依赖你尚未掌握的市场事实时。
+- Project Manager (upstream) — 当计划变成包含多个工作流和利益相关者的多周项目时。
 
 ## 限制
 

@@ -6,7 +6,7 @@ If you discover a path-traversal issue, symlink escape, secret leak, or unsafe c
 
 ## Built-In Hardening
 
-- Strict `paths.safe_path()` and `projects.confined()` reject symlinks, Windows junctions, and path escapes inside workspaces.
-- Hash-checked skill reads (`stable_read`) verify exact SHA-256 integrity before loading skill contents.
-- `skills-sync` validates archive sizes, rejects zip symlinks, and strips traversal entries before extraction.
-- Linter checks `L05` and `L08` guard tracked files against accidental credential patterns and home-directory leaks.
+- Project operations check paths, reject escapes and unsupported links, and keep archived projects out of active work. A state update checks the expected digest under lock. External editors do not participate in that lock.
+- Portable checks inspect distributed guides, references, license information, generated host files and common leak patterns. Opening a guide directly does not verify its digest. Compare suspicious files with a trusted release before using any scripts.
+- ZIP upgrades require a verified source, checksum and manifest. Inspect the preview before authorizing replacement or retirement. Keep recovery files private. See [upgrades](UPGRADE.md).
+- Workspaces are organizational boundaries. Check actual host access and cloud settings before opening private information. A clean scan cannot authorize sending files. Remove personal paths, credentials and identifying examples from reports.

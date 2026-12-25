@@ -7,6 +7,8 @@ description: Guide for creating high-quality MCP (Model Context Protocol) server
 license: Complete terms in LICENSE.txt
 ---
 
+**Adapted for ArborGraft.** The optional evaluator uses packages in `scripts/requirements.txt` and calls an external model even for a local server. Review the server, tools, data, cost and permissions before use. Supply an authorized model identifier explicitly.
+
 # MCP Server Development Guide
 
 ## Overview

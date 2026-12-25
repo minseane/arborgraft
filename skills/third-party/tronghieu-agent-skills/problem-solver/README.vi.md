@@ -61,7 +61,7 @@ Mức độ quy trình tăng theo mức độ rủi ro: vấn đề nhỏ có th
 
 Có đúng ba cổng: bạn xác nhận problem statement đã tinh chỉnh; ứng viên nguyên nhân hàng đầu được kiểm chứng—hoặc bạn chấp nhận rõ ràng rủi ro khi tiếp tục; và bạn ra quyết định cuối cùng. Skill không đóng vai stakeholder hay bịa điều họ sẽ nói. Câu hỏi theo góc nhìn chỉ giúp mở rộng fishbone, còn bạn vẫn là nguồn sự thật.
 
-Ở pha Giải pháp, skill bàn giao sang [Brainstorm Coach](../brainstorm-coach/README.vi.md) nếu có để brainstorm phân kỳ theo nguyên nhân. Nếu chưa có, nó tiếp tục một lượt lên ý tưởng nhẹ, ưu tiên ý tưởng của bạn; không bị chặn vì thiếu skill bổ trợ. Skill không thiết lập một nhóm multi-agent hay “party” thường trực.
+Ở pha Giải pháp, skill bàn giao sang Brainstorm Coach (upstream) nếu có để brainstorm phân kỳ theo nguyên nhân. Nếu chưa có, nó tiếp tục một lượt lên ý tưởng nhẹ, ưu tiên ý tưởng của bạn; không bị chặn vì thiếu skill bổ trợ. Skill không thiết lập một nhóm multi-agent hay “party” thường trực.
 
 ## Trải nghiệm và đầu ra
 
@@ -73,12 +73,12 @@ Bạn nhận được: problem statement đã xác nhận; ranh giới Is/Is-Not
 
 ## Skill bổ trợ
 
-- [Brainstorm Coach](../brainstorm-coach/README.vi.md) — sau khi đã kiểm chứng nguyên nhân, để mở rộng giải pháp.
-- [Design Thinking](../design-thinking/README.vi.md) — khi bất định thực sự nằm ở nhu cầu, cảm nhận, adoption hoặc hành vi người dùng.
+- Brainstorm Coach (upstream) — sau khi đã kiểm chứng nguyên nhân, để mở rộng giải pháp.
+- Design Thinking (upstream) — khi bất định thực sự nằm ở nhu cầu, cảm nhận, adoption hoặc hành vi người dùng.
 - [Critical Thinking](../critical-thinking/README.vi.md) — để kiểm tra lập luận của chẩn đoán hoặc quyết định.
-- [Strategy Board](../strategy-board/README.vi.md) — khi cách sửa đã thành một đặt cược chiến lược cấp công ty.
-- [Market Researcher](../market-researcher/README.vi.md) — khi nguyên nhân hay phương án phụ thuộc dữ kiện thị trường bạn chưa có.
-- [Project Manager](../project-manager/README.vi.md) — khi kế hoạch trở thành dự án nhiều tuần, nhiều luồng việc và stakeholder.
+- Strategy Board (upstream) — khi cách sửa đã thành một đặt cược chiến lược cấp công ty.
+- Market Researcher (upstream) — khi nguyên nhân hay phương án phụ thuộc dữ kiện thị trường bạn chưa có.
+- Project Manager (upstream) — khi kế hoạch trở thành dự án nhiều tuần, nhiều luồng việc và stakeholder.
 
 ## Giới hạn
 

@@ -8,4 +8,4 @@
 | Compare evidence or test a hypothesis | [Research](research.md) |
 | Design and verify a user interface | [Desktop or web app](desktop-web-app.md) |
 
-Use the relevant advice directly. A second guide can help with a specific issue, for example safe retries inside a desktop app. The catalog entry `build-project` points to the software-tool guide. A project keeps its own decisions even if the shared guidance changes.
+Use the relevant advice directly. A second guide can help with a specific issue, for example safe retries inside a desktop app. A project keeps its own decisions even if the shared guidance changes.

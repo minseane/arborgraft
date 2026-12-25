@@ -1,10 +1,6 @@
 """Regression tests shared by both layouts, using synthetic isolated projects."""
-import hashlib
-import json
 import os
 from pathlib import Path
-import runpy
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -12,12 +8,9 @@ import unittest
 from unittest.mock import patch
 
 BASE = Path(__file__).resolve().parents[1]
-ROOT = BASE.parent if BASE.name == "03_CAPABILITY_ROUTING" else BASE
 sys.path.insert(0, str(BASE / "src"))
 from workbench_core import projects, linter, paths
-from workbench_core.layout import detect_layout
 
-LAYOUT = detect_layout(ROOT)
 
 
 class DirectPath(unittest.TestCase):
@@ -25,24 +18,8 @@ class DirectPath(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name).resolve(strict=True) / "Dự án"
-        for name in (LAYOUT.config_dir, LAYOUT.skills_dir, LAYOUT.projects_dir):
-            (self.root / name).mkdir(parents=True)
-        shutil.copytree(ROOT / LAYOUT.templates_dir, self.root / LAYOUT.templates_dir)
-        self.dir = self.root / LAYOUT.projects_dir
-
-    def test_template_version_is_separate_from_legacy_history(self):
-        spec = self.root / LAYOUT.templates_dir / "software-tool/PROJECT.json"
-        data = json.loads(spec.read_text(encoding="utf-8"))
-        self.assertEqual(data["schema_version"], 2)
-        schema = ROOT / ("templates" if LAYOUT.mode == "oss" else "04_PROJECT_FACTORY/schemas")
-        rule = json.loads((schema / "project-manifest.schema.json").read_text(encoding="utf-8"))
-        self.assertEqual(rule["properties"]["schema_version"]["const"], 2)
-        # A v1 number must fail even if every other field already has the new shape.
-        data["schema_version"] = 1
-        spec.write_bytes(paths.json_bytes(data))
-        with self.assertRaisesRegex(ValueError, "Invalid project template"):
-            projects.create_project(self.root, "old")
-        self.assertFalse((self.dir / "old").exists())
+        self.dir = self.root / "workspaces"
+        self.dir.mkdir(parents=True)
 
     def test_only_requested_workspace(self):
         for kind in projects.PROJECT_TYPES:
@@ -61,6 +38,10 @@ class DirectPath(unittest.TestCase):
         (old / "_project").mkdir(parents=True)
         (old / "_project/state.md").write_bytes(b"done")
         self.assertEqual(projects.list_projects(self.root)[0]["project_id"], "legacy")
+        (old / "PROJECT.json").write_bytes(b"{")
+        self.assertEqual(projects.list_projects(self.root), [])
+        (old / "PROJECT.json").write_bytes(b'{"project_id":"legacy"}')
+        self.assertEqual(len(projects.list_projects(self.root)), 1)
         (old / "state").mkdir()
         (old / "state/lifecycle.json").write_bytes(b'{"status":"CLOSED"}')
         self.assertFalse(projects.list_projects(self.root))
@@ -88,11 +69,13 @@ class DirectPath(unittest.TestCase):
         with self.assertRaises(ValueError):
             projects.update_state(self.root, "new", "x", expected_sha256=paths.digest(new.read_bytes()))
 
+        self.assertFalse((new.parent / ".state.lock").exists())
+
     def test_writers_share_one_base(self):
         target = self.root / projects.create_project(self.root, "one")["entry"]
         old = target.read_bytes()
         base = paths.digest(old)
-        with patch.object(projects, "atomic_replace_with_retry", side_effect=OSError("busy")):
+        with patch.object(paths, "atomic_replace_with_retry", side_effect=OSError("busy")):
             with self.assertRaises(OSError):
                 projects.update_state(self.root, "one", "update", expected_sha256=base)
         self.assertEqual(target.read_bytes(), old)
@@ -144,14 +127,72 @@ except ValueError as e:
         self.assertFalse(linter.scan_research(self.root, "publish"))
         self.assertTrue(linter.scan_research(self.root, "../publish"))
 
-    def test_scoped_surfaces(self):
-        surfaces = json.loads((ROOT / LAYOUT.surfaces_path).read_text(encoding="utf-8"))["surfaces"]
-        self.assertIn(f"{LAYOUT.projects_dir}/*/STATE.md", surfaces["EDITABLE"])
-        self.assertFalse(any("WORK.json" in p or "ledger" in p for group in surfaces.values() for p in group))
+    def test_google_drive_transient_hardlink_allowed_while_external_hardlink_rejected(self) -> None:
+        import os
+        from workbench_core import paths
 
-    def test_public_id_set_matches_distribution(self):
-        registry = json.loads((ROOT / LAYOUT.default_registry).read_text(encoding="utf-8"))
-        ids = sorted(row["id"] for row in registry["canonical"])
-        self.assertEqual(len(ids), 89)
-        self.assertEqual(hashlib.sha256("\n".join(ids).encode()).hexdigest(),
-                         "a5f29009d03fa89a3dafe62543adfbdb1e9d3b6ee9f1f5819b7c16c6505e8467")
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td).resolve(strict=True)
+            ws = base / "ws"
+            ws.mkdir()
+            target = ws / "job.json"
+            target.write_text('{"ok": true}\n', encoding="utf-8")
+            drive_tmp = ws / ".tmp.driveupload"
+            drive_tmp.mkdir()
+            drive_alias = drive_tmp / "123456"
+            try:
+                os.link(target, drive_alias)
+            except OSError as exc:
+                self.skipTest(f"hardlinks unavailable: {exc}")
+            try:
+                self.assertEqual(paths.read_json(ws, "job.json"), {"ok": True})
+            finally:
+                drive_alias.unlink(missing_ok=True)
+
+            # Arbitrary external hardlink MUST still be rejected
+            outside = base / "secret.json"
+            outside.write_text('{"secret": 1}\n', encoding="utf-8")
+            bad = ws / "evil.json"
+            os.link(outside, bad)
+            try:
+                with self.assertRaisesRegex(ValueError, "hard-link"):
+                    paths.read_json(ws, "evil.json")
+            finally:
+                bad.unlink(missing_ok=True)
+
+
+
+    def test_partial_create_is_never_adopted(self):
+        with patch.object(os, "fsync", side_effect=OSError("disk full")), self.assertRaises(OSError):
+            projects.create_project(self.root, "sample")
+        self.assertEqual(projects.list_projects(self.root), [])
+        self.assertFalse((self.dir / "sample/STATE.md").exists())
+        with self.assertRaisesRegex(FileExistsError, "sample"):
+            projects.create_project(self.root, "sample")
+
+    def test_invalid_inputs_and_transient_retry(self):
+        for name in ("../bad", "a/../../b", "c:bad", "con.txt", "a/NUL", "a/aux", "b.", "//server/x"):
+            with self.assertRaises(ValueError):
+                paths.safe_path(self.root, name)
+        with self.assertRaises(ValueError):
+            paths.strict_json_loads('{"x":{"z":1,"z":2}}')
+        self.assertTrue(paths.within("ABC/z", ["abc"], case_insensitive=True))
+        for code in (5, 32):
+            busy = PermissionError()
+            busy.winerror = code
+            from unittest.mock import Mock
+            fn = Mock(side_effect=[busy, None])
+            paths.atomic_replace_with_retry("a", "b", os_name="nt", replace_fn=fn, delay_s=0)
+            self.assertEqual(fn.call_count, 2)
+
+    def test_directory_alias(self):
+        alias = self.root / "alias"
+        if os.name == "nt":
+            # Create an actual NTFS junction without requiring developer mode.
+            command = Path(os.environ["SYSTEMROOT"]) / "System32/cmd.exe"
+            subprocess.run([command, "/d", "/c", "mklink", "/J", "alias", "workspaces"],
+                           check=True, cwd=self.root, capture_output=True)
+        else:
+            alias.symlink_to(self.dir, target_is_directory=True)
+        with self.assertRaises(ValueError):
+            paths.safe_path(self.root, "alias/test")

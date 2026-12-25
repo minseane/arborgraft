@@ -7,6 +7,8 @@ metadata:
   short-description: Create or update a skill
 ---
 
+**Adapted for ArborGraft.** Trial the proposed instructions on a real request and a tempting near miss before broad use. Compare against an unassisted attempt. Keep the step that corrected the observed failure. Recheck whether the agent can locate the essential reference without loading unrelated material. The examples here describe a Codex layout. Check the actual host before relying on automatic discovery.
+
 # Skill Creator
 
 This skill provides guidance for creating effective skills.
@@ -282,7 +284,7 @@ At this point, it is time to actually create the skill.
 
 Skip this step only if the skill being developed already exists. In this case, continue to the next step.
 
-When creating a new skill from scratch, always run the `init_skill.py` script. The script conveniently generates a new template skill directory that automatically includes everything a skill requires, making the skill creation process much more efficient and reliable.
+When creating a new skill, consider the optional `init_skill.py` template generator if compatible with the target host. The bundled helper scripts require PyYAML. Choose a new authorized destination and inspect generated files.
 
 Usage:
 

@@ -73,11 +73,9 @@ report with zero of either across a substantial document is suspicious —
 it means the auditor graded everything as if it had perfect knowledge
 and no perspective of its own.
 
-## Workspace
+## Optional coaching workspace
 
-All coaching state lives in a persistent `thinking-gym/` directory,
-created in the directory where the user works (run
-`scripts/init-workspace.sh` on first use):
+For a one-off audit, answer directly. Skip the coaching questions, calibration records and workspace scaffolding. For a requested series with writing authorized inside the project, `scripts/init-workspace.sh` can initialize this structure in the approved location.
 
 ```
 thinking-gym/
@@ -87,9 +85,6 @@ thinking-gym/
     └── YYYY-MM-DD-<slug>.md   # one file per audit: commit, audit, comparison
 ```
 
-If no `thinking-gym/` exists and the user just wants a one-off audit,
-offer the workspace once, briefly — then respect the answer. The audit
-works without it; the coaching memory doesn't.
 
 ## The loop
 
@@ -113,7 +108,7 @@ Then pick a mode (or take the user's explicit choice):
 | **Draft review** | The document is the user's own writing | Fortify, don't demolish — see below |
 | **Progress review** | "How is my thinking developing?" | Read profile + calibration, report patterns |
 
-### 2 — Commit-first (before you analyze)
+### 2 — Commit-first for coaching sessions only
 
 Ask the user for their own read, **before doing or revealing any
 analysis**. Default questions — open-ended, and never telegraphing what
@@ -124,8 +119,7 @@ not thinking):
 2. *What is the weakest point in this document?*
 3. (deep audit only) *What is the author assuming that they never state?*
 
-Keep it to those 2–3 questions; this is a rep, not an exam. Record the
-answers verbatim in the session file before proceeding.
+In a coaching session, note the initial judgment before comparing it with the audit. Persist it only by agreement.
 
 Two rules make this protocol livable instead of bureaucratic:
 
@@ -172,7 +166,7 @@ miss-type shows up for the third time, name the pattern explicitly and,
 if a flashcard tool is available, offer once to turn it into a
 spaced-repetition card.
 
-### 5 — Update the books
+### 5 — Update the books only for authorized coaching
 
 Append the session file, the calibration row, and — only when a pattern
 has genuinely recurred, not after every session — update profile.md.

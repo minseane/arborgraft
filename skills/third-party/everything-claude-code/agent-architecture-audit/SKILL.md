@@ -12,7 +12,7 @@ A diagnostic workflow for agent systems that hide failures behind wrapper layers
 
 ## When to Activate
 
-**MANDATORY for:**
+**Useful for**
 - Releasing any agent or LLM-powered application to production
 - Shipping features with tool calling, memory, or multi-step workflows
 - Agent behavior degrades after adding wrapper layers
@@ -26,12 +26,7 @@ A diagnostic workflow for agent systems that hide failures behind wrapper layers
 - The model was fine yesterday but is hallucinating today
 - You suspect hidden repair/retry loops silently mutating responses
 
-**Do not use for:**
-- General code debugging — use `agent-introspection-debugging`
-- Code review — use language-specific reviewer agents
-- Security scanning — use `security-review` or `security-review/scan`
-- Agent performance benchmarking — use `agent-eval`
-- Writing new features — use the appropriate workflow skill
+For a reproducible code defect, start with `systematic-debugging`. Use `security-and-hardening` to inspect trust boundaries or `benchmark-optimization-loop` for a measured comparison.
 
 ## The 12-Layer Stack
 
@@ -161,15 +156,15 @@ For each finding, document:
 
 ### Phase 4: Fix Strategy
 
-Default fix order (code-first, not prompt-first):
+Select the smallest relevant intervention in response to an observed fault.
 
-1. **Code-gate tool requirements** — enforce in code, not just prompt text
+1. **Protect data at the point of action** — use deterministic checks for known mechanical hazards
 2. **Remove or narrow hidden repair agents** — make fallback explicit with contracts
 3. **Reduce context duplication** — same info through prompt + history + memory + distillation
 4. **Tighten memory admission** — user corrections > agent assertions
 5. **Tighten distillation triggers** — don't compress what shouldn't be compressed
 6. **Reduce rendering mutation** — pass-through, don't transform
-7. **Convert to typed JSON envelopes** — structured internal flow, not freeform prose
+7. **Use typed data where the consumer needs a stable machine contract**
 
 ## Severity Model
 
@@ -218,9 +213,7 @@ When auditing an agent system, answer these:
 Audits should produce structured reports following this shape:
 
 ```json
-{
-  "schema_version": "ecc.agent-architecture-audit.report.v1",
-  "executive_verdict": {
+## Optional structured report for integrations that require one
     "overall_health": "high_risk",
     "primary_failure_mode": "string",
     "most_urgent_fix": "string"
@@ -248,10 +241,6 @@ Audits should produce structured reports following this shape:
 }
 ```
 
-## Related Skills
+## Test one real trajectory
 
-- `agent-introspection-debugging` — Debug agent runtime failures (loops, timeouts, state errors)
-- `agent-eval` — Benchmark agent performance head-to-head
-- `security-review` — Security audit for code and configuration
-- `autonomous-agent-harness` — Set up autonomous agent operations
-- `agent-harness-construction` — Build agent harnesses from scratch
+Trace the exact request, rules, payload actually delivered, attempted tools, results, final reply and user-visible output. Locate the first divergence. Separate a missing permission or truncated input from a reasoning error. Compare one minimal change against the original case and a nearby success. Watch for hidden retries, stale summaries and extra authority. Stop when the responsible layer is isolated. Recommend a new mechanism only when simpler changes fail on a recurring problem.

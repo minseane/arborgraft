@@ -219,9 +219,7 @@ Turn the decision into a plan (details in `references/planning.md`):
 
 ## The workspace
 
-Problems outlast sessions — verification takes real-world time, pilots
-take weeks. Default workspace: `_problem/<slug>/` in the working
-directory:
+For a long-running problem, use existing project notes. The following optional layout is for authorized new work within the project.
 
 ```
 _problem/<slug>/

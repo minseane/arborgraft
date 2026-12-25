@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "arborgraft"
-version = "2.0.0"
-description = "ArborGraft — The Governed Self-Evolving Universal Agentic Project Workbench (zero-dependency Python 3.11–3.15 starter harness)."
+version = "3.0.0"
+description = "ArborGraft project workbench for Python 3.11+"
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
@@ -25,10 +25,3 @@ classifiers = [
 [project.urls]
 Homepage = "https://github.com/minseane/arborgraft"
 Repository = "https://github.com/minseane/arborgraft"
-
-[project.scripts]
-arborgraft = "workbench_core.cli:main"
-workbench-core = "workbench_core.cli:main"
-
-[tool.setuptools.packages.find]
-where = ["src"]

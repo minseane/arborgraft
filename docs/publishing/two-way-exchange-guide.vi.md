@@ -1,16 +1,16 @@
-# Hướng Dẫn Đăng GitHub, Cập Nhật 2 Chiều & Chuẩn Bị Nền Tảng Đích (`W1 -> W5`)
+# Hướng Dẫn Đăng GitHub, Cập Nhật 2 Chiều & Chuẩn Bị Nền Tảng Đích
 
 > Tài liệu tiếng Việt đi kèm [INDEX.md](INDEX.md) và [github-publishing-and-community.md](github-publishing-and-community.md) giúp tác giả xuất bản repo gọn đẹp trên GitHub và vận hành trao đổi 2 chiều an toàn với cộng đồng.
 
 ---
 
-## 1. Chuẩn Bị Nền Tảng Đích Ngay Từ `W1` (Trước Khi Đóng Gói `W5`)
+## 1. Chuẩn Bị Nền Tảng Đích Từ Đầu
 
-Đừng đợi code xong mới nghĩ tới chuyện phát hành. Ngay ở **`W1` Discovery / Recon** , AI phải tự rà yêu cầu thực tế của nền tảng mà sản phẩm sẽ chạy:
-- **GitHub OSS / CLI / Package:** Giấy phép (`MIT`/`Apache-2.0`/`BSD` + tuyên bố Output Ownership), README hướng người dùng (không dính ghi chú dev nội bộ), hướng dẫn cài đặt & nâng cấp, tag SemVer và tệp `.zip` + `.sha256`.
-- **Web App / SaaS:** Tên miền, HTTPS, CORS/CSP, phân tách staging/prod, quyền dữ liệu riêng tư (`Group D`), khả năng truy cập (`WCAG`) và tốc độ tải (`LCP`).
+Đừng đợi code xong mới nghĩ tới chuyện phát hành. Kiểm sớm những yêu cầu thực tế của nơi sử dụng thành phẩm.
+- **GitHub OSS / CLI / Package:** Giấy phép (`MIT`/`Apache-2.0`/`BSD` + tuyên bố Output Ownership), README hướng người dùng (không dính ghi chú dev nội bộ), hướng dẫn cài đặt & nâng cấp, tag SemVer và tệp `.zip` + `SHA256SUMS.txt`.
+- **Web App / SaaS:** Tên miền, HTTPS, CORS/CSP, phân tách staging/prod, quyền dữ liệu riêng tư, khả năng truy cập (`WCAG`) và tốc độ tải (`LCP`).
 - **Mobile (`Google Play` / `App Store`):** Định dạng gói (`AAB`/`IPA`), khóa ký ứng dụng ngoài Git, khai báo quyền riêng tư, kênh thử nghiệm nội bộ trước khi mở toàn bộ người dùng.
-- **Báo cáo khoa học / Nội bộ doanh nghiệp:** Chuẩn trích dẫn, kiểm chứng nguồn gốc (`claim_audit.csv`), khả năng chạy offline và quy trình vá lỗi hậu phát hành (`W5`).
+- **Báo cáo khoa học / Nội bộ doanh nghiệp:** Chuẩn trích dẫn, kiểm chứng nguồn gốc (`claim_audit.csv`), khả năng chạy offline và quy trình vá lỗi hậu phát hành.
 
 ---
 
@@ -21,27 +21,25 @@
    - Gắn **8–15 Topics (Tags)** chữ thường chính xác theo công nghệ & công cụ hỗ trợ (`ai-agents`, `agentic-workflow`, `python`, `zero-dependencies`, `code-review`, `qa-automation`, `claude-code`, `codex`, `cursor`, `mit`).
    - Đảm bảo đủ `LICENSE`, `THIRD_PARTY_LICENSES.md`, `SECURITY.md`, `CONTRIBUTING.md`, `UPGRADE.md`, và `.github/ISSUE_TEMPLATE/`.
 2. **Bảo vệ README cho người đọc GitHub:**
-   - `README.md` và `docs/readme.vi.md` viết mạch lạc về nỗi đau giải quyết, quy trình 5 chặng (`PDL-5W`), Quick Start dưới 60 giây, 5 preset sâu, bảng CLI và trao đổi 2 chiều. Tuyệt đối **không** nhồi mã theo dõi nội bộ hay đường dẫn QA/handoff cá nhân vào README.
-3. **Tạo Tag SemVer, ZIP Sạch & SHA-256 Khi Phát Hành:**
-   - Cập nhật `pyproject.toml`, thêm mục mới trên đầu `CHANGELOG.md`, chạy `python -B wb.py --json verify-core --portable` đạt 100% PASS.
-   - Đóng gói từ tag sạch để tự động loại bỏ `.git`, `workspaces/` và `*.local.json`:
-     ```bash
-     git tag -a vX.Y.Z -m "Release vX.Y.Z"
-     git archive --format=zip --prefix=arborgraft-vX.Y.Z/ -o arborgraft-vX.Y.Z.zip vX.Y.Z
-     ```
-   - Tính mã băm SHA-256 của tệp `.zip` và đính kèm cùng Release Notes dạng `BEFORE -> AFTER` trên GitHub Release.
+   - `README.md` và `docs/readme.vi.md` viết mạch lạc về nỗi đau giải quyết, quy trình 5 chặng, Quick Start dưới 60 giây, 5 preset sâu, bảng CLI và trao đổi 2 chiều. Tuyệt đối **không** nhồi mã theo dõi nội bộ hay đường dẫn QA/handoff cá nhân vào README.
+3. **Phát hành từ bản đã duyệt**
+   - Đối chiếu phiên bản ở `pyproject.toml`, `CHANGELOG.md` và `RELEASE_MANIFEST.json`. Kiểm tra cả hai bản hướng dẫn, chạy `python -B wb.py --json verify --portable` và xem kỹ những phần còn bỏ qua.
+   - Chỉ khi được phép phát hành đúng bản đã kiểm, mới đẩy bản đó và một thẻ `vX.Y.Z`. Tệp `release.yml` là nơi duy nhất tạo bản phát hành. Nếu chủ dự án duyệt phát hành ngay, các bài kiểm tra nền tảng có thể tiếp tục chạy nền.
+   - Đối chiếu `arborgraft-vX.Y.Z-source.zip` với `SHA256SUMS.txt`, xem kết quả quét gói và thử mở bản giải nén sạch. Nếu bản phát hành đã có, đối chiếu rồi dừng. Không ghi đè. Chỉ dùng phương án thủ công khi hệ thống tự động ngừng hoạt động và có ủy quyền riêng.
 
----
+## 3. Nhận bản mới và góp lại cải tiến
 
-## 3. Quy Trình Trao Đổi 2 Chiều (`main <-> Người Dùng`)
+### Nâng cấp mà vẫn giữ nguyên công việc
 
-### Chiều Xuôi: Chủ Repo (`main`) -> Người Dùng (Kiểm Tra Bản Mới & Nâng Cấp An Toàn)
-- **Kiểm tra phiên bản mới chủ động (`0` gọi mạng ngầm):** Người dùng hoặc trợ lý AI chạy `python -B wb.py --json doctor --check-update` (hoặc hỏi *"Kiểm tra bản cập nhật ArborGraft"*). Lệnh tự nhận diện máy đang dùng `git_clone` hay `zip_extract`, báo bản mới từ GitHub Releases và hướng dẫn từng bước — **không** tự ý ghi đè dữ liệu.
-- **Cách A — Đang dùng `git clone`:** Chạy `git checkout main && git pull --ff-only origin main` (tránh pull nhầm khi đang ở nhánh phụ; `workspaces/`, `config/*.local.json`, `config/private_leak_rules.json` và `skills/local_catalog/` vẫn nguyên vẹn), sau đó chạy `doctor` và `verify-core --portable`.
-- Với bản ZIP, kiểm mã SHA-256, giải nén vào thư mục mới và sao lưu dự án trước khi chuyển dữ liệu. Kiểm lại bản sao và chạy `doctor` cùng `verify-core --portable` tại đích.
-- So sánh hướng dẫn mới với quyết định riêng còn hiệu lực trước khi áp dụng.
+Sao lưu dự án, tùy chọn và kỹ năng tự thêm ở ngoài thư mục cài. Kiểm lại số tệp, mã SHA-256 và thử phục hồi. Đóng các phiên đang ghi.
+
+- **Từ 2.0.0 lên 3.0.0**. Tải gói ZIP chính thức, kiểm SHA-256 rồi giải nén cạnh thư mục cũ. Giữ nguyên bản cũ. Chạy `python -B wb.py --json diagnose` tại bản mới, thử một bản sao dự án rồi mới chép chọn lọc dự án và tùy chọn. Nếu có lỗi, quay lại bản cũ.
+- **Từ bản ZIP v3**. Đặt `SHA256SUMS.txt` cạnh gói chính thức, chạy `python -B wb.py --json upgrade --zip TEN_GOI --check-only` với tên tệp thật. Khi được phép tải từ GitHub, có thể thay `--zip TEN_GOI` bằng `--latest`. Xem phiên bản và từng tệp thay đổi. Sau khi duyệt mới thay `--check-only` bằng `--pin MA_BAM` với đúng giá trị `pin` vừa xem. Chỉ thêm `--allow-retire` khi đã đồng ý gỡ những tệp được liệt kê. Nếu cập nhật gián đoạn, giữ nguyên bản sao lưu và nhật ký, dùng `python -B wb.py --json upgrade --recover DUONG_DAN` từ một bản cài sạch riêng, thay `DUONG_DAN` bằng đường dẫn tới thư mục bị gián đoạn.
+- **Bản Git**. Xem nhánh, bản hiện tại, thay đổi riêng và đích muốn chuyển tới. Chỉ cập nhật qua Git khi đã được phép riêng. Không chép đè gói ZIP.
+
+Tính năng nhắc sau bảy ngày mặc định tắt. Cách bật và giới hạn có trong [hướng dẫn nâng cấp](../../UPGRADE.md). Khi mở lại, so sánh hướng dẫn mới với quyết định riêng còn hiệu lực.
 
 ### Chiều Ngược: Người Dùng -> Chủ Repo (Báo Lỗi & Đóng Góp `CSE -> PR`)
 - Khi gửi báo lỗi, mô tả cách tái hiện bằng dữ liệu mẫu đã loại bỏ thông tin cá nhân.
-- Khi gửi Pull Request: giữ lõi thuần Python chuẩn (`dependencies = []`), kèm ít nhất 1 test tái hiện, giấy phép skill permissive tương thích (`MIT`/`Apache-2.0`/`BSD`, `0` phụ thuộc `mcp:*` bắt buộc), và chạy xanh `python -B wb.py --json verify-core --portable`.
-- Ranh giới giữa repo riêng của tác giả và repo Public luôn đi một chiều qua exporter sạch (config runtime Public giữ trung tính `[]` / `{}`), còn bài học từ cộng đồng chỉ được chọn lọc đưa lên lõi khi dùng chung cho `>= 2` loại dự án và không làm phình hệ thống.
+- Khi gửi Pull Request: giữ lõi thuần Python chuẩn (`dependencies = []`), kèm ít nhất 1 test tái hiện, giấy phép skill permissive tương thích (`MIT`/`Apache-2.0`/`BSD`, `0` phụ thuộc `mcp:*` bắt buộc), và gửi kết quả thử trên phần đã sửa. Người bảo trì chạy `python -B wb.py --json verify --portable` trên bản xuất lại có manifest mới.
+- Ranh giới giữa repo riêng của tác giả và repo Public luôn đi một chiều qua exporter sạch, còn bài học từ cộng đồng chỉ được chọn lọc đưa lên lõi khi dùng chung cho `>= 2` loại dự án và không làm phình hệ thống.

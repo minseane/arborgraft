@@ -1,7 +1,13 @@
 # Changelog
 
-All notable changes to **ArborGraft** — *The Governed Self-Evolving Universal Agentic Project Workbench* *(formerly Agentic Project Workbench Unified / `APWU`; package `arborgraft`, legacy script alias `workbench-core`)* are documented here.
-Releases follow **Epoch-Locked Pragmatic SemVer** (`PATCH` default for backwards-compatible upgrades, `MINOR` for architectural era shifts, `MAJOR` for breaking schema changes).
+Changes to ArborGraft. Entries before 3.0.0 describe historical behavior. See [upgrade instructions](UPGRADE.md) before using older examples.
+
+## [3.0.0] - 2026-12-26
+
+- **Breaking CLI change.** From 2.0.0 install alongside the existing folder and try a copy of a project. Existing notes and valid legacy project records remain readable. Archived work stays closed.
+- Consult [44 specialist guides](skills/SKILLS_MAP.md) directly. Ranking, loading, registry generation and automatic capability or catalog synchronization commands have retired.
+- Create projects without templates, inspect state and save with an expected digest. Use `diagnose` for read-only checks and `verify --portable` for the distribution.
+- From a v3 ZIP installation, preview a pinned update, approve any removals explicitly and recover an interrupted upgrade from a clean launcher. Online reminders are off by default.
 
 ## [2.0.0] - 2026-12-19
 

@@ -32,3 +32,5 @@ For remote effects, require authorization for the destination, content and cost.
 - Before scheduling unattended work, verify the runtime account, working directory, time zone, overlap protection and stop procedure. Daylight-saving changes can trigger a job twice.
 
 For a reversible rollout, retain original files until the approved retention point. A backup is credible after a sample restore and an integrity comparison. For a destructive action, verify every affected item and stop on any mismatch.
+
+Reconcile each result by supplier, invoice and source path. Compare the final file list and all changed sidecars with the preview, including items outside the sample. If one destination differs unexpectedly, stop that operation and review the exception.

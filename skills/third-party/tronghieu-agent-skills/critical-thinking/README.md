@@ -86,10 +86,10 @@ Expect a verdict first, followed by an argument map and numbered findings ordere
 
 ## Useful companions
 
-- Use [Market Researcher](../market-researcher/README.md) when the audit labels a market size, competitor fact, or other external claim `[CANNOT-ASSESS]`; establish the facts, then re-audit the reasoning that depends on them.
-- Use [Strategy Board](../strategy-board/README.md) when a document audit reveals a company-level strategic bet that needs multiple executive perspectives and a full recommendation.
-- Use [Design Thinking](../design-thinking/README.md) when a proposal says “users want X”; this skill tests the argument offered, while Design Thinking investigates what users actually need.
-- Use [Socratic Questor](../socratic-questor/README.md) when the goal becomes learning a topic through guided dialogue rather than testing one specific argument.
+- Use Market Researcher (upstream) when the audit labels a market size, competitor fact, or other external claim `[CANNOT-ASSESS]`; establish the facts, then re-audit the reasoning that depends on them.
+- Use Strategy Board (upstream) when a document audit reveals a company-level strategic bet that needs multiple executive perspectives and a full recommendation.
+- Use Design Thinking (upstream) when a proposal says “users want X”; this skill tests the argument offered, while Design Thinking investigates what users actually need.
+- Use Socratic Questor (upstream) when the goal becomes learning a topic through guided dialogue rather than testing one specific argument.
 
 ## Limits
 

@@ -15,6 +15,8 @@ metadata:
   source: primary-docs-plus-orientation-article
 ---
 
+Check identity and origin together. Preserve 001 separately from 1 and keep two vendors with invoice 001 distinct. A blank amount, a zero and a negative amount can mean different things. Flag ambiguity for the owner before changing values. For read-only inspection, report observations directly.
+
 # Data cleaning
 
 Treat cleaning as a controlled transformation of an observed dataset, not cosmetic editing. Preserve raw input, state the target use and grain, make every lossy decision explicit, and prove that the cleaned output satisfies a contract.

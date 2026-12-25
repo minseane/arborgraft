@@ -100,8 +100,8 @@ Với tác phẩm rất dài, skill có thể chia các nhóm chương sang nh�
 Đây là các gợi ý dùng tiếp theo, không phải yêu cầu bắt buộc:
 
 - Dùng [Critical Thinking](../critical-thinking/README.vi.md) khi bạn muốn kiểm toán riêng lập luận trong nguồn hoặc quyết định được xây dựng từ bản tổng hợp.
-- Dùng [Socratic Questor](../socratic-questor/README.vi.md) khi bạn muốn biến ghi chú thành đối thoại học có hướng dẫn, luyện vấn đáp hoặc active recall.
-- Dùng [Data Scientist](../data-scientist/README.vi.md) khi tài liệu có dataset hoặc khẳng định định lượng cần phân tích lại, thay vì chỉ đánh giá bằng văn bản.
+- Dùng Socratic Questor (upstream) khi bạn muốn biến ghi chú thành đối thoại học có hướng dẫn, luyện vấn đáp hoặc active recall.
+- Dùng Data Scientist (upstream) khi tài liệu có dataset hoặc khẳng định định lượng cần phân tích lại, thay vì chỉ đánh giá bằng văn bản.
 
 ## Giới hạn
 

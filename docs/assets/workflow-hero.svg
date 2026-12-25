@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 572" width="960" height="572" role="img" aria-labelledby="ag-title ag-desc">
-  <title id="ag-title">ArborGraft v2 — NEW Onboarding and 5 Streamlined Steps</title>
+  <title id="ag-title">ArborGraft v3 — NEW Onboarding and 5 Streamlined Steps</title>
   <desc id="ag-desc">Shared core on the left, NEW onboarding strip on top right (Chat only, 1-turn small job, or 5 streamlined steps), and 3 compact output guarantees on the bottom.</desc>
   <defs>
     <marker id="arr-green" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
@@ -71,7 +71,7 @@
 
   <!-- Header -->
   <g transform="translate(28, 24)">
-    <text x="0" y="12" class="kicker">ARBORGRAFT v2 · NEW + 5 STREAMLINED STEPS</text>
+    <text x="0" y="12" class="kicker">ARBORGRAFT v3 · NEW + 5 STREAMLINED STEPS</text>
     <text x="0" y="38" class="h1">Start clearly with NEW · Finish small jobs fast · Review big changes</text>
   </g>
   <line x1="28" y1="76" x2="932" y2="76" stroke="var(--divider)" stroke-width="1.2"/>
@@ -103,9 +103,9 @@
       <text x="30" y="31" class="p-s">One clean workspace per project</text>
     </g>
     <g transform="translate(46, 322)">
-      <g class="ico-g" transform="scale(0.9)"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></g>
-      <text x="30" y="13" class="p-h">5 guides · 89 skills</text>
-      <text x="30" y="31" class="p-s">AI picks the right guide automatically</text>
+      <g class="ico-g" transform="scale(0.9)"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v30H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></g>
+      <text x="30" y="13" class="p-h">5 guides · 44 skills</text>
+      <text x="30" y="31" class="p-s">Choose by task and exclusions</text>
     </g>
     <g transform="translate(46, 384)">
       <g class="ico-g" transform="scale(0.9)"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.3 2.3 4.8-5"/></g>

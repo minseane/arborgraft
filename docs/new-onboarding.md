@@ -13,8 +13,8 @@ Share only what you know — the assistant picks safe defaults for reversible de
 - **Starting a new project:** state the goal and expected output, a small sample input (if any), your device or format limits, and any rule that must not be broken. Example: *“Create stock-check, read a CSV offline, keep item codes as text, flag blank counts and -3 returns, leave the original untouched.”*
 - **Taking over an existing project:** point to the folder, mention existing notes or rules to keep, and state what already works or is published and must stay intact. Example: *“Inspect invoice-check first; keep the existing supplier-code rule and report format, then add a blank-line check.”*
 
-## Automatic preset and skill choice
-The assistant picks the closest guide (`software-tool`, `automation`, `desktop-web-app`, `research`, or `domain-workflow`) from the output you want. You do not need to memorize `--type` names. When creating a new project, use `python -B wb.py project create stock-check --type software-tool` from the workbench root. Use `python -B wb.py project list` to find existing projects, and check `route` or `search` only when a bundled skill helps.
+## Choosing a preset or specialist guide
+The assistant picks the closest guide (`software-tool`, `automation`, `desktop-web-app`, `research`, or `domain-workflow`) from the output you want. You do not need to memorize `--type` names. When creating a new project, use `python -B wb.py project create stock-check --type software-tool` from the workbench root. Use `python -B wb.py project list` to find existing projects, when permitted to list projects. If specialist advice helps, locate it via [the skill map](../skills/SKILLS_MAP.md) and open only what the request permits.
 Check for collisions before creating anything. A name collision calls for a different approved target or explicit takeover.
 No need for a cloud service or extra installation to set up the workbench. Optional utilities require an actual task need.
 If tools are unavailable, describe the exact unsupported step. A missing optional tool need not block local work.
@@ -26,7 +26,7 @@ When choices affect the result, combine them into one question with examples. Fo
 Suggest preserving both unless the user wants consolidation, and explain how that changes totals. Never infer permission from silence.
 
 ## Short summary before editing (existing or high-impact work)
-After read-only inspection — and without adding a second gate to small authorized offline jobs — share one brief plain-language summary before editing: goal, files to change, working behavior to keep intact, proposed approach, and any grouped open questions with a recommended default. Wait for one clear approval.
+After read-only inspection — and without adding a second gate to small authorized offline jobs — share one brief plain-language summary before editing: goal, files to change, working behavior to keep intact, proposed approach, and any grouped open questions with a recommended default. Confirm that this scope is approved. Do not ask again if the owner already approved it.
 
 ## Existing projects
 Confirm the active project from real outputs. Read STATE.md, a relevant SCARS.md entry and prior notes if present.

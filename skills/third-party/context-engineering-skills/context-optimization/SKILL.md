@@ -17,13 +17,7 @@ Activate this skill when:
 - Context partitioning can extend effective capacity across agents
 - Budget triggers are needed for masking, compaction, or partitioning
 
-Do not activate this skill for adjacent work owned by other skills:
-- Explaining why attention or context windows behave this way: `context-fundamentals`.
-- Diagnosing active lost-in-middle, poisoning, distraction, confusion, or clash: `context-degradation`.
-- Designing a structured handoff summary for a long conversation: `context-compression`.
-- Storing large outputs, plans, or logs as files: `filesystem-context`.
-- Model-initiated rewrites of its own context and their re-prefill cost: `self-managed-context`.
-- Qualifying a specific model to trigger its own compaction instead of a harness threshold: `compaction-control-profiling`.
+Measure a complete request, including repeated prompts, tool results and retries. Reserve space for the answer and recovery. If a fact was missed, distinguish a missing source from a buried fact, a stale observation or conflicting instructions. Check the smallest relevant passage, then expand to its neighbors and owning source only if needed. Store long authorized outputs once within the project and share a path plus the decisive excerpt. Compare equal outcomes and total cost before adopting compression or routing changes.
 
 ## Core Concepts
 
@@ -183,30 +177,10 @@ triggers:
 
 7. **Compaction creates false confidence in stale summaries**: Once context is compacted, the summary looks authoritative but may reflect outdated state. If the task has evolved since compaction (new user requirements, corrected assumptions), the summary silently carries forward stale information. After compaction, re-validate the summary against the current task goal before proceeding.
 
-## Integration
-
-This skill owns token-efficiency tactics and budget policy. Adjacent skills own diagnosis, storage, and architecture:
-
-- `context-fundamentals`: mental models for why context quality and attention placement matter.
-- `context-degradation`: diagnosis when output quality has already dropped.
-- `context-compression`: lossy summarization and handoff strategy.
-- `filesystem-context`: file-backed offloading for full outputs and logs.
-- `multi-agent-patterns`: partitioning work across isolated agent contexts.
-- `latent-briefing`: selective KV retention across orchestrator-worker boundaries in compatible runtimes.
-- `self-managed-context`: the model, not the harness, decides when and what to edit in its live context.
-- `compaction-control-profiling`: per-model measurement of whether the harness threshold or the model should trigger compaction.
-- `evaluation`: measuring whether the optimization improved quality, cost, or latency.
-- `memory-systems`: persistent retrieval layers that feed context just in time.
-
 ## References
 
 Internal reference:
 - [Optimization Techniques Reference](./references/optimization_techniques.md) - Read when: implementing a specific optimization technique and needing detailed code patterns, threshold tables, or integration examples beyond what the skill body provides
-
-Related skills in this collection:
-- context-fundamentals - Read when: unfamiliar with context window mechanics, token counting, or attention distribution basics
-- context-degradation - Read when: diagnosing why agent performance has dropped and needing to identify which degradation pattern is occurring before selecting an optimization
-- evaluation - Read when: setting up metrics and benchmarks to measure whether an optimization technique actually improved outcomes
 
 External resources:
 - Research on context window limitations - Read when: evaluating model-specific context behavior (e.g., lost-in-the-middle effects, attention decay curves)

@@ -22,7 +22,7 @@ Comprehensive testing strategies for Python applications using pytest, TDD metho
 
 ### Test-Driven Development (TDD)
 
-Always follow the TDD cycle:
+Reproduce on a safe fixture first. Confirm the failing test reaches the defective code and fails for the expected reason. Keep existing work intact.
 
 1. **RED**: Write a failing test for the desired behavior
 2. **GREEN**: Write minimal code to make the test pass
@@ -41,11 +41,9 @@ def add(a, b):
 # Step 3: Refactor if needed (REFACTOR)
 ```
 
-### Coverage Requirements
+### Coverage and recovery
 
-- **Target**: 80%+ code coverage
-- **Critical paths**: 100% coverage required
-- Use `pytest --cov` to measure coverage
+Use coverage to locate untested branches. Inject an error after opening a resource, during a write or before commit. Check that context managers or `finally` close handles, release locks and preserve prior data. A second call should succeed without leaked state. Test the actual user outcome independently of the helper that produced it.
 
 ```bash
 pytest --cov=mypackage --cov-report=term-missing --cov-report=html
@@ -655,7 +653,7 @@ class TestUserService:
 - **Use fixtures**: Eliminate duplication with fixtures
 - **Mock external dependencies**: Don't depend on external services
 - **Test edge cases**: Empty inputs, None values, boundary conditions
-- **Aim for 80%+ coverage**: Focus on critical paths
+- Use coverage gaps to select critical paths
 - **Keep tests fast**: Use marks to separate slow tests
 
 ### DON'T

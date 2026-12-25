@@ -1,4 +1,3 @@
-<!-- GENERATED FROM docs/adapters/antigravity.md body_sha256=c401ed5310e627d9105e785f0b5f30781a4693f14bbe673ed4c539b5a9edbfd6 -->
 # Using ArborGraft with Antigravity
 
 Open the workbench root containing `AGENTS.md` and `wb.py`. If the host does not load local instructions automatically, point it at the file. Check which working directory, permissions and tools the active session actually has.
@@ -18,4 +17,4 @@ For a small offline tool, name a fresh workspace and the desired behavior. The a
 
 ## Diagnose independently
 
-Run `python -B wb.py doctor` from the same working directory. If the terminal works but the host fails, compare Python versions, project roots and file permissions. Verify guide and skill paths before changing settings. Do not install an adapter, change global configuration or request broad access merely to open the project.
+Run `python -B wb.py --json diagnose` from the same working directory. If the terminal works but the host fails, compare Python versions, project roots and file permissions. Verify guide and skill paths before changing settings. Do not install an adapter, change global configuration or request broad access merely to open the project.

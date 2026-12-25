@@ -1,1 +1,1 @@
-"""Offline Skill Workbench Core."""
+"""Local tools for ArborGraft projects."""

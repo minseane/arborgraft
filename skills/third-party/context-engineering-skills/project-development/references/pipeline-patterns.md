@@ -339,7 +339,7 @@ def process_batch_with_partial_success(items: list) -> tuple[list, list]:
 ```python
 import tiktoken
 
-def count_tokens(text: str, model: str = "gpt-4") -> int:
+def count_tokens(text: str, model: str = "MODEL_ID") -> int:
     """Count tokens for cost estimation."""
     try:
         encoding = tiktoken.encoding_for_model(model)
@@ -371,8 +371,8 @@ def estimate_batch_cost(
 ) -> dict:
     """Estimate total cost for a batch."""
     model_pricing = model_pricing or {
-        "input_price_per_mtok": 3.00,   # Example: GPT-4 Turbo input
-        "output_price_per_mtok": 15.00,  # Example: GPT-4 Turbo output
+        "input_price_per_mtok": 3.00,   # Example: hypothetical input
+        "output_price_per_mtok": 15.00,  # Example: hypothetical output
     }
     
     total_input_tokens = 0
@@ -433,7 +433,7 @@ def main():
     )
     parser.add_argument(
         "--model",
-        default="gpt-4-turbo",
+        required=True,
         help="Model to use for processing",
     )
     parser.add_argument(

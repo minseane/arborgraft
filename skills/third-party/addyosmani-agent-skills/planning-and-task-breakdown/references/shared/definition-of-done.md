@@ -41,7 +41,7 @@ The depth behind these items lives in `code-review-and-quality` (the five-axis r
 
 ### Documentation
 - [ ] Public interfaces, APIs, and user-facing behavior are documented
-- [ ] Architectural decisions worth preserving are recorded (see `documentation-and-adrs`)
+- [ ] Architectural decisions worth preserving are recorded (see `adr-capture`)
 - [ ] Documentation describes the current state in timeless language, not the change history
 
 ### Ship-readiness

@@ -17,13 +17,7 @@ Activate this skill when:
 - Building evaluation frameworks for compression quality
 - Creating durable handoff summaries that preserve decisions, files, risks, and next actions
 
-Do not activate this skill for adjacent work owned by other skills:
-- General token-efficiency tactics such as masking, prefix caching, or partitioning: `context-optimization`.
-- Diagnosing why a long context is failing before choosing a mitigation: `context-degradation`.
-- Writing raw outputs, logs, or plans to files without summarizing them: `filesystem-context`.
-- Designing long-term semantic memory across sessions: `memory-systems`.
-- The model deciding when and where to rewrite its own context: `self-managed-context`. This skill still owns what the replacement text must preserve.
-- Deciding whether a given model or the harness should trigger compaction, and measuring that behavior across context budgets: `compaction-control-profiling`.
+Capture the goal, authoritative revision, approved decisions, constraints, unresolved risks and next action. Keep a pointer to the original output. After interruption, re-read the affected source and changed state. Check whether a tool finished before retrying. Compare the replacement summary against held-out questions about details, pending work and permissions. Measure the cost of reloading lost details. A fixed trigger or model-initiated rewrite needs evidence on the actual host.
 
 ## Core Concepts
 
@@ -247,26 +241,10 @@ The structured response preserves endpoint, error code, and root cause. The aggr
 
 7. **Probe-based evaluation gives false confidence**: Probes can pass despite critical information being lost, because the probes test only what they ask about. A probe set that checks file names but not function signatures will miss signature loss. Design probes to cover all six evaluation dimensions, and rotate probe sets across evaluation runs to avoid blind spots.
 
-## Integration
-
-This skill connects to several others in the collection:
-
-- context-degradation - Compression is a mitigation strategy for degradation
-- context-optimization - Compression is one optimization technique among many
-- evaluation - Probe-based evaluation applies to compression testing
-- memory-systems - Compression relates to scratchpad and summary memory patterns
-- self-managed-context - When the model triggers and places its own compaction edits, this skill supplies what the replacement note preserves
-- compaction-control-profiling - Decides per model who triggers compaction; this skill supplies what the collapse summary preserves
-
 ## References
 
 Internal reference:
 - [Evaluation Framework Reference](./references/evaluation-framework.md) - Read when: building or calibrating a probe-based evaluation pipeline, or when needing scoring rubrics and LLM judge configuration for compression quality assessment
-
-Related skills in this collection:
-- context-degradation - Read when: diagnosing why agent performance drops over long sessions, before applying compression as a mitigation
-- context-optimization - Read when: compression alone is insufficient and broader optimization strategies (pruning, caching, routing) are needed
-- evaluation - Read when: designing evaluation frameworks beyond compression-specific probes, including general LLM-as-judge methodology
 
 External resources:
 - Factory Research: Evaluating Context Compression for AI Agents (December 2025) - Read when: needing benchmark data on compression method comparisons or the 36,000-message evaluation dataset

@@ -1,0 +1,1054 @@
+{
+  "files": {
+    ".agents/skills/arborgraft-new/SKILL.md": {
+      "sha256": "be54f86edeeca149a9e7b67a656443cef676d22700547fa6551475736bb144f3",
+      "size": 611
+    },
+    ".gitattributes": {
+      "sha256": "c7077e5e278c7f42c143ee58faae301e6569d523b2ce5a029348bb6875c6a6be",
+      "size": 186
+    },
+    ".github/ISSUE_TEMPLATE/bug_report.md": {
+      "sha256": "871dc7c37401d42f13c3ff86a734a7d4c4d4f57520368548f18ed9e411c9dfc2",
+      "size": 638
+    },
+    ".github/ISSUE_TEMPLATE/feature_or_preset.md": {
+      "sha256": "447b12307200948bfe228c3f91d1c8039c9e87eed6a14b0247cc40fdf05a4602",
+      "size": 974
+    },
+    ".github/pull_request_template.md": {
+      "sha256": "f85277f7b559bcbef748cca8cc61ecada9954aeeab4e72b9951b8cc782860bec",
+      "size": 526
+    },
+    ".github/workflows/ci.yml": {
+      "sha256": "567efa9d7b047505f0bf98773dddf422f7f46ef92d75717f75e872f5193a7d4a",
+      "size": 770
+    },
+    ".github/workflows/release.yml": {
+      "sha256": "eac1bd1bf933071c3e2aa5cf32474b879a327eef53c68cacb5828b1f35e109eb",
+      "size": 1660
+    },
+    ".gitignore": {
+      "sha256": "2d061e63c9e01ba622cab9b81ac3c3d09d318547f7d9807fe5909130ffb3bcd6",
+      "size": 435
+    },
+    ".opencode/commands/arborgraft-new.md": {
+      "sha256": "4bc4a7a2a0c355074a4769d9b747c97663100cb2a7b4cd71bcdd2e7eaaf35dbf",
+      "size": 577
+    },
+    "AGENTS.md": {
+      "sha256": "3c3a26a076e4e2074f4472123affda8d80053548161cc3bb787a8ce7e0bc02f4",
+      "size": 6662
+    },
+    "CHANGELOG.md": {
+      "sha256": "ad014cd541d1508e680abf1b0e2f50d90d9114e1b8233027c2770cd907bb898e",
+      "size": 37587
+    },
+    "CLAUDE.md": {
+      "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "size": 11
+    },
+    "CONTRIBUTING.md": {
+      "sha256": "a2d65f4c9bf676e8c3179c40a25a7c39f0f7907539b32ab24ff2273f46ff9420",
+      "size": 2034
+    },
+    "LICENSE": {
+      "sha256": "fd2a3c8428a16bfa7f62d7ca074b06c71a971eceb0cba28c764b669f4f871464",
+      "size": 1063
+    },
+    "README.md": {
+      "sha256": "a3016ae4f3bd6b978fb8a0246b836132a74f732b7ff15db2026320fb75797924",
+      "size": 14902
+    },
+    "SECURITY.md": {
+      "sha256": "dc76bbc54521c7412f1877d9140c67589740a10c4cdf6aff7b244b814bb9d509",
+      "size": 1267
+    },
+    "THIRD_PARTY_LICENSES.md": {
+      "sha256": "5c6eb95a96fbdc411b6c4bc7ba359dc7e45bde5c562c93dad48beb43e03b0ee3",
+      "size": 5612
+    },
+    "UPGRADE.md": {
+      "sha256": "9ac4f3c9cc41be128e8becaacdc0fe30330a1eaad33c356b6fc50c5ca80d57ae",
+      "size": 9333
+    },
+    "config/.gitkeep": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "docs/QUICK_START_EN.pdf": {
+      "sha256": "9c6879224c61d2e424a4a05905e16aa285b4554ada3152a6a9fdda7d1b874a3f",
+      "size": 216360
+    },
+    "docs/QUICK_START_VI.pdf": {
+      "sha256": "1f9ec240990db1e8c73bb060d8d1d4687010e0549f62f296f75cdc7e92f255e6",
+      "size": 228843
+    },
+    "docs/adapters/antigravity.md": {
+      "sha256": "053fac7cf679e8c8f41a6bb9ce76aa713c2ebab1187c4c97fbdb8f24da126348",
+      "size": 1968
+    },
+    "docs/architecture.md": {
+      "sha256": "65951db36099a8763a8f26ef20c6369a39c1a928dfe3122fe31d98b8946d5bcb",
+      "size": 4242
+    },
+    "docs/assets/arborgraft-cover-banner-vi.png": {
+      "sha256": "e33569f994754065ea552f4734e482118a8ed4443563fd9940805307d2b23b46",
+      "size": 345675
+    },
+    "docs/assets/arborgraft-cover-banner.png": {
+      "sha256": "19c6acc22861744c765d8eb13ddb0eda4d3f46a91655954deb06f4c65e192434",
+      "size": 344268
+    },
+    "docs/assets/workflow-hero-dark.svg": {
+      "sha256": "5d14b3e540b242b33116f19a2c5127624e99857369d8e093ac28400312a1e373",
+      "size": 11010
+    },
+    "docs/assets/workflow-hero-vi-dark.svg": {
+      "sha256": "9b383c9c24c3c2885c53d27b7b4e837cf16352ae0fc7f2954234e80bd463ddf5",
+      "size": 11444
+    },
+    "docs/assets/workflow-hero-vi.svg": {
+      "sha256": "b6127407b20c9a7389308f311cb4c615d243f51d7cc733a8a723ecd89353bbaa",
+      "size": 11996
+    },
+    "docs/assets/workflow-hero.svg": {
+      "sha256": "d3ef38d275918563967cac2bbd8e84a10297118f2a1d206d8f6e67bdd128b249",
+      "size": 11562
+    },
+    "docs/communication-protocol.md": {
+      "sha256": "ca8b93d8a0ef7921eec2fc51e9f3057bdc507f37d1205d18d02a984fb46ac474",
+      "size": 1933
+    },
+    "docs/execution-rhythm.md": {
+      "sha256": "c8203f4c99138684c969ebcb50ef9d965608edcdbf69b602f991de5db00e1cd9",
+      "size": 3782
+    },
+    "docs/extension-guide.md": {
+      "sha256": "57bf3fb6c04d591c72c7f244c6183e6fd02894a194b334d57620c506819363b9",
+      "size": 1611
+    },
+    "docs/new-onboarding.md": {
+      "sha256": "d9b2ad9476c6de6e93e6f5088f388fdfb72a46f6a08804b555fae4ba038663b8",
+      "size": 4314
+    },
+    "docs/project-profile.md": {
+      "sha256": "8490574c92af310b1e8633d6614a1d1c68ddcab11863a97a256d572cf06aa037",
+      "size": 2843
+    },
+    "docs/publishing/INDEX.md": {
+      "sha256": "87a1fcfbadf69e061c5a21ffffe2b21a168cae1a1241b794746517e00cfef822",
+      "size": 3786
+    },
+    "docs/publishing/github-publishing-and-community.md": {
+      "sha256": "e2e7c25963f53807092ff5b73cd6aecee3dbdbfda2d4edb5d850cf057dbb62ea",
+      "size": 6875
+    },
+    "docs/publishing/two-way-exchange-guide.vi.md": {
+      "sha256": "e24f5b7b33bb3c003878c174707b214dd8b4f7ebff27e30c9e08191876c87a7e",
+      "size": 5964
+    },
+    "docs/qa-funnel.md": {
+      "sha256": "a7b9cd1f85172edd732e9e4551ad5c741c14f5144c2c3d3591f0c9edb261dc76",
+      "size": 3005
+    },
+    "docs/readme.vi.md": {
+      "sha256": "ed9a82489ae0387a4a3aa428f505f5c2d6d8c43364625b017a045d1af37020fa",
+      "size": 17495
+    },
+    "docs/user-guide.md": {
+      "sha256": "00784acf27ef80fca0224b94b70e34c9cbf3e8ed8cbf3b87a925c9a29aafdb78",
+      "size": 7243
+    },
+    "docs/user-guide.vi.md": {
+      "sha256": "5d18b1c6843104d8c9f450636ae4ad34bdb1a0df6b5edce9ace5d933eb0e455f",
+      "size": 8825
+    },
+    "presets/INDEX.md": {
+      "sha256": "17705457f7619751c699a9ab6f999d38a8bb542922d05901e9bd49dfdad9ee8d",
+      "size": 693
+    },
+    "presets/automation.md": {
+      "sha256": "64ef07fbbff0a4bc8a1d81c576709a8bbf4ce384c1ef619a73d44f78373c12f3",
+      "size": 3383
+    },
+    "presets/desktop-web-app.md": {
+      "sha256": "066788de09aa72f294a2695312e76071da75eb4e0139608d3f82d60c59af4fc8",
+      "size": 3531
+    },
+    "presets/domain-workflow.md": {
+      "sha256": "9e1b4391c6850635e1e2e7226972bb2161c417dc8fd6fb7cc5185c7f1ab74a18",
+      "size": 3400
+    },
+    "presets/research.md": {
+      "sha256": "d2407616e5bf51bcd7f3125365d7d80c76b92856dc09da46b4f703c78f863341",
+      "size": 3563
+    },
+    "presets/software-tool.md": {
+      "sha256": "7ab2149ea99cdc25bbfb0967decd12eb4a0037d7a5faac95492ac334dfe31e76",
+      "size": 3509
+    },
+    "pyproject.toml": {
+      "sha256": "d5a4d6ad8c9ebeb306a8edd7ea5cc9cd3fdc2afa48b19bc6c2c4d7503e8dca33",
+      "size": 824
+    },
+    "skills/SKILLS_MAP.md": {
+      "sha256": "95c7694299a48a4c4e9eef80aeeb21bdb6b085294e6e6a5db871c1a6be335659",
+      "size": 3924
+    },
+    "skills/core/qa-funnel/SKILL.md": {
+      "sha256": "60b959bc837e5cc1a00798f03d95df72318d86dc9081ebb6bf8df2a46a897755",
+      "size": 1663
+    },
+    "skills/core/release-hygiene/SKILL.md": {
+      "sha256": "c3dda127d9291f7de8343d464d17005ef9dd1d7d624e47f5b02f47eae70bc848",
+      "size": 1323
+    },
+    "skills/third-party/addyosmani-agent-skills/LICENSE": {
+      "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+      "size": 1068
+    },
+    "skills/third-party/addyosmani-agent-skills/planning-and-task-breakdown/SKILL.md": {
+      "sha256": "a6662a083261fc186beb5bbdf48a8d14f57cd7e66c45062ee125db61ac360b4a",
+      "size": 8564
+    },
+    "skills/third-party/addyosmani-agent-skills/planning-and-task-breakdown/references/shared/definition-of-done.md": {
+      "sha256": "a8d3ebee4dbdbadde2a848f456a80862e5e7bbb1a0acf1aa7681b74e745d8ad4",
+      "size": 3787
+    },
+    "skills/third-party/addyosmani-agent-skills/security-and-hardening/SKILL.md": {
+      "sha256": "5c5e1e516dad6b2af60f2953213f519f0c22bdf3494a6470c0edbf7067a64e9a",
+      "size": 17543
+    },
+    "skills/third-party/addyosmani-agent-skills/security-and-hardening/references/hardening-patterns.md": {
+      "sha256": "873ee9a5a7471c09e828923975acb5f2acde3ccabbe53f6d68380e3f8c7508a5",
+      "size": 14097
+    },
+    "skills/third-party/addyosmani-agent-skills/security-and-hardening/references/shared/security-checklist.md": {
+      "sha256": "594615c28ae13b90c53bf723aa5d43fd96dc2f0e707b3f56727dc91243a2815a",
+      "size": 14993
+    },
+    "skills/third-party/anthropic-skills/LICENSE.txt": {
+      "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+      "size": 11345
+    },
+    "skills/third-party/anthropic-skills/anthropic-pdf/FORMS.md": {
+      "sha256": "d5df5757e23634cd8a1a37e092af6c3b3b63afb3fd3ce86337fce9017cc3ee9f",
+      "size": 11857
+    },
+    "skills/third-party/anthropic-skills/anthropic-pdf/REFERENCE.md": {
+      "sha256": "07af9a8f59e77e88fe9b238a403348244f38a4771c54911c412716d8f88f0ea9",
+      "size": 16724
+    },
+    "skills/third-party/anthropic-skills/anthropic-pdf/SKILL.md": {
+      "sha256": "1a1f1e37c3708e3349f31d097f6973071480fe4c39dce9d5f8bbd3ebbf4c1007",
+      "size": 8354
+    },
+    "skills/third-party/anthropic-skills/anthropic-pdf/scripts/check_bounding_boxes.py": {
+      "sha256": "0ced522402dd7b3c82a0be9518cf4e485fa9cc0467d7beab6ddb04cb36fcc3e1",
+      "size": 2774
+    },
+    "skills/third-party/anthropic-skills/anthropic-pdf/scripts/check_fillable_fields.py": {
+      "sha256": "1fe10b9980a5493c9bbec8c20630c603eaa475b45403751c08f26738736647b8",
+      "size": 268
+    },
+    "skills/third-party/anthropic-skills/anthropic-pdf/scripts/convert_pdf_to_images.py": {
+      "sha256": "7f58e292a67e18a8ff000d30bad2469389546731f7e8a698cc1d0aed001ea15d",
+      "size": 1008
+    },
+    "skills/third-party/anthropic-skills/anthropic-pdf/scripts/create_validation_image.py": {
+      "sha256": "8fa9fd7962c9f940045b81cf6b991e7c1057c1838e3f9cc6d305007a222ffebf",
+      "size": 1258
+    },
+    "skills/third-party/anthropic-skills/anthropic-pdf/scripts/extract_form_field_info.py": {
+      "sha256": "bb235b36f497bbb1c7c6821cecf527bbba7213520de11219da99f7b13a38c109",
+      "size": 4300
+    },
+    "skills/third-party/anthropic-skills/anthropic-pdf/scripts/extract_form_structure.py": {
+      "sha256": "6814e3fe8f78c2b16d766c132b5a727ff7a31b71d76a7d46bd6e40fe50bc97c5",
+      "size": 3945
+    },
+    "skills/third-party/anthropic-skills/anthropic-pdf/scripts/fill_fillable_fields.py": {
+      "sha256": "d140872c2e92e41b1e05370ae8d270c5b7f5ebdf55d9905f03bc974a9c708ff5",
+      "size": 3819
+    },
+    "skills/third-party/anthropic-skills/anthropic-pdf/scripts/fill_pdf_form_with_annotations.py": {
+      "sha256": "8a56e063a49ed53c0b0e1d312ecf8023af76816ed139486ec3b539873de202fd",
+      "size": 3235
+    },
+    "skills/third-party/anthropic-skills/mcp-builder/SKILL.md": {
+      "sha256": "c7e53d973675a46b9562a044bc00203c551a168ee701b22adbfc6ce8b86f16a7",
+      "size": 11656
+    },
+    "skills/third-party/anthropic-skills/mcp-builder/reference/evaluation.md": {
+      "sha256": "cb58eba685e18e70b9073e2ff1bb0056b2b9de5f4067f3a890dc038d5eca977b",
+      "size": 21873
+    },
+    "skills/third-party/anthropic-skills/mcp-builder/reference/mcp_best_practices.md": {
+      "sha256": "80fb4369a349447cf18ecdd7494fe7938b6065377e9f08c077cec411093a3007",
+      "size": 7330
+    },
+    "skills/third-party/anthropic-skills/mcp-builder/reference/node_mcp_server.md": {
+      "sha256": "ee3c95d812e450f6168b734390d0c9ef6f8ebeef041d73a122c972dfbd4d476a",
+      "size": 28745
+    },
+    "skills/third-party/anthropic-skills/mcp-builder/reference/node_mcp_server_v2.md": {
+      "sha256": "49b2fe48f33910b743ae3a56353fffa5d5f252f531053f24f2da4e5914c0d3aa",
+      "size": 35171
+    },
+    "skills/third-party/anthropic-skills/mcp-builder/reference/python_mcp_server.md": {
+      "sha256": "2da52f77e675191014ca2e146a4b95aa04d0ca7dd7e2b100322df15ade685e80",
+      "size": 25099
+    },
+    "skills/third-party/anthropic-skills/mcp-builder/scripts/connections.py": {
+      "sha256": "9403668a2041568772082a8b334122c1f88daf0541fb393af4522d0094a47a6e",
+      "size": 4875
+    },
+    "skills/third-party/anthropic-skills/mcp-builder/scripts/evaluation.py": {
+      "sha256": "9854f7716ab9684de3717453059ada870397bb6778327ed17da78ff777008e60",
+      "size": 12614
+    },
+    "skills/third-party/anthropic-skills/mcp-builder/scripts/example_evaluation.xml": {
+      "sha256": "9272b348ddcc4b06ba562367ccd0770e018158c0068ac5116d5e34aaeff8777a",
+      "size": 1194
+    },
+    "skills/third-party/anthropic-skills/mcp-builder/scripts/requirements.txt": {
+      "sha256": "d5d7558b2368ecea9dfeed7d1fbc71ee9e0750bebd1282faa527d528a344c3c7",
+      "size": 29
+    },
+    "skills/third-party/anthropic-skills/skill-creator/SKILL.md": {
+      "sha256": "16b8698355008f380ce74090db28f419b55c47321c45dd58bdb05c50d83bdd76",
+      "size": 19412
+    },
+    "skills/third-party/anthropic-skills/skill-creator/agents/openai.yaml": {
+      "sha256": "fcc3ba02bdf8d6df1f891637cf5336d2d7ef87bb8910fa622bd150c8e0d4c55b",
+      "size": 192
+    },
+    "skills/third-party/anthropic-skills/skill-creator/references/openai_yaml.md": {
+      "sha256": "9fb5928b7f4a746fdb39df503ebbd7a659d5e64b47f85a60626aa1a03fd76b17",
+      "size": 2130
+    },
+    "skills/third-party/anthropic-skills/skill-creator/scripts/generate_openai_yaml.py": {
+      "sha256": "b8f6be33a9d72dd7a8da02e7a9fffea23dc79e94862e6dd6358b57a8899d8f73",
+      "size": 6614
+    },
+    "skills/third-party/anthropic-skills/skill-creator/scripts/init_skill.py": {
+      "sha256": "bcb8982d3f033a094f2f1be43123ac8537e2562d25d8ba4d8ef2196ae514d96d",
+      "size": 14483
+    },
+    "skills/third-party/anthropic-skills/skill-creator/scripts/quick_validate.py": {
+      "sha256": "6cc9dc3199c935916cf6f73fcbbbb0e3bb1b58c8f5109fefa499978908164f51",
+      "size": 3293
+    },
+    "skills/third-party/awesome-copilot/LICENSE": {
+      "sha256": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
+      "size": 1059
+    },
+    "skills/third-party/awesome-copilot/docs-sync-audit/SKILL.md": {
+      "sha256": "d25039717741d1a32641236ae2c2b659681f05aeea56d3c3a520746f5847e2f3",
+      "size": 13224
+    },
+    "skills/third-party/awesome-copilot/docs-sync-audit/scripts/docs_drift.py": {
+      "sha256": "1af66a256a5ef8c86f30e3789c93eb609020d5cf2360871819df51fa99f27bfc",
+      "size": 21243
+    },
+    "skills/third-party/context-engineering-skills/LICENSE": {
+      "sha256": "65bc33b0759a48b980962833b12bcb820404da9f5256bff39c00e89471bcf209",
+      "size": 1103
+    },
+    "skills/third-party/context-engineering-skills/context-compression/SKILL.md": {
+      "sha256": "90452b710c4d6e696aba5098f3ec658db90c1b7a31701fac31a6a51f4148333c",
+      "size": 17425
+    },
+    "skills/third-party/context-engineering-skills/context-compression/references/evaluation-framework.md": {
+      "sha256": "2584d5ab6c1322c0df7a581a6f5354be052bae077e16f76ef7c772f750ef81d2",
+      "size": 8449
+    },
+    "skills/third-party/context-engineering-skills/context-compression/scripts/compression_evaluator.py": {
+      "sha256": "97c658fcdfc433e029558581554a4efa688c9e1b74dec70bb7cf772007ab1e83",
+      "size": 30312
+    },
+    "skills/third-party/context-engineering-skills/context-compression/tests/test_compression_evaluator.py": {
+      "sha256": "8d0d4a83ac0b0eae25b2c270b54f0982e16be56a6dc935b73cd1411aa21ef829",
+      "size": 2095
+    },
+    "skills/third-party/context-engineering-skills/context-optimization/SKILL.md": {
+      "sha256": "78a9af59122efb6b87e6b87b1b10138f8d905f581535f019248448b65b85cb1d",
+      "size": 14690
+    },
+    "skills/third-party/context-engineering-skills/context-optimization/references/optimization_techniques.md": {
+      "sha256": "8fa1c2eaca5965d5e9bdf1823236514f83ed8cf0f6b5a21511c139ffce061bec",
+      "size": 9347
+    },
+    "skills/third-party/context-engineering-skills/context-optimization/scripts/compaction.py": {
+      "sha256": "b6f56100e61a79a4f0320e364659d437a302dd29e12dee01cb3fa317ced92f87",
+      "size": 19709
+    },
+    "skills/third-party/context-engineering-skills/multi-agent-patterns/SKILL.md": {
+      "sha256": "31e803f3053c243a4819f9a183530dda28a9ebf2a0b196a486ec26a7ffa73d43",
+      "size": 17546
+    },
+    "skills/third-party/context-engineering-skills/multi-agent-patterns/references/frameworks.md": {
+      "sha256": "9bdfc21927dba6390c8ca38b13b32601c2936a30e6821beff8466ad95e3beb76",
+      "size": 12482
+    },
+    "skills/third-party/context-engineering-skills/multi-agent-patterns/scripts/coordination.py": {
+      "sha256": "703848c18c1be4e1c2bb1d9eb30a267593c2523957b0e3e852912a0f61f2edf2",
+      "size": 20972
+    },
+    "skills/third-party/context-engineering-skills/project-development/SKILL.md": {
+      "sha256": "f80952e1fcb2e51777de541e18661af8c20e8cb4ca7371dfd941f2c0f823f7dc",
+      "size": 17329
+    },
+    "skills/third-party/context-engineering-skills/project-development/references/case-studies.md": {
+      "sha256": "991b4601bc759e1ae025ea139937575c557a71a12a66819511ba889c3a268093",
+      "size": 14841
+    },
+    "skills/third-party/context-engineering-skills/project-development/references/pipeline-patterns.md": {
+      "sha256": "92e40e0f66a54ca7c6b7422c207145a59e336f0f9746a64ebea58854a6d9e6b5",
+      "size": 16918
+    },
+    "skills/third-party/context-engineering-skills/project-development/scripts/pipeline_template.py": {
+      "sha256": "52e23d73209fe72f7e0fe4e84c0893e047969e8630de3b08b096b632032ac68f",
+      "size": 24132
+    },
+    "skills/third-party/everything-claude-code/LICENSE": {
+      "sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+      "size": 1071
+    },
+    "skills/third-party/everything-claude-code/agent-architecture-audit/SKILL.md": {
+      "sha256": "15216c3b4797b94906a21957dd94b75bd75ad66532081fc2ad4f5d5d4761ab12",
+      "size": 10275
+    },
+    "skills/third-party/everything-claude-code/ai-regression-testing/SKILL.md": {
+      "sha256": "4b3821713abe41a484bf514b9f848527ca11a1a06eb37658950b4448cdcc9de3",
+      "size": 12057
+    },
+    "skills/third-party/everything-claude-code/benchmark-optimization-loop/SKILL.md": {
+      "sha256": "d6197b4ca1f8fcbcdc812086ab51c3e1aeaaa15042f7b445ff4a80b7cb274675",
+      "size": 7586
+    },
+    "skills/third-party/everything-claude-code/benchmark-optimization-loop/references/sources.md": {
+      "sha256": "64889bf5b96207ed5ea40245540025572245ce561b863e92a884256d5862879a",
+      "size": 2017
+    },
+    "skills/third-party/everything-claude-code/change-impact/SKILL.md": {
+      "sha256": "4d76230a599427dcae0f79c6f96b45848e10f68883b079fbe4b57056f410d03f",
+      "size": 5830
+    },
+    "skills/third-party/everything-claude-code/git-workflow/SKILL.md": {
+      "sha256": "6e4df8a7e8bc6907da39700cb51a5f8be77f9814c9f793fa5fa660c714b0bc34",
+      "size": 16621
+    },
+    "skills/third-party/everything-claude-code/github-ops/SKILL.md": {
+      "sha256": "3758bb02230f5bf003f2a7141490f36f18a5d958d3b32e6ccbea7aa295ac0b6c",
+      "size": 6258
+    },
+    "skills/third-party/everything-claude-code/github-ops/references/ecc-release-checklist.md": {
+      "sha256": "abeda37b5364854c0b3610227d3029706d6f42ec287573397abe795f4af8a463",
+      "size": 6940
+    },
+    "skills/third-party/everything-claude-code/python-testing/SKILL.md": {
+      "sha256": "052b2661bece82bd52fb57d166c2a1f0e807800dd9423d2b69b9b162e958ae4b",
+      "size": 20712
+    },
+    "skills/third-party/everything-claude-code/research-ops/SKILL.md": {
+      "sha256": "e0cffd2365c57d030e24250a96ab3f29e65022e45b693ddbcffcd71b71384f36",
+      "size": 2158
+    },
+    "skills/third-party/inanna-malick-agent-skills/LICENSE": {
+      "sha256": "47dd520c38b3660a3b661385ff4397b9c32dfbf53af313b3b5f85de8667e6fbc",
+      "size": 1070
+    },
+    "skills/third-party/inanna-malick-agent-skills/mutation-challenger/SKILL.md": {
+      "sha256": "523d13cb93428bc48b413622ef22d69def3702219e26f9458070568a9f8922d4",
+      "size": 7298
+    },
+    "skills/third-party/inanna-malick-agent-skills/mutation-challenger/references/methods.md": {
+      "sha256": "5c167ab3b40a06251239b735c42c9b4b743d872ded3ec9a22277c79fe582638d",
+      "size": 2109
+    },
+    "skills/third-party/inanna-malick-agent-skills/proptest-praxis/SKILL.md": {
+      "sha256": "17ba50a74816c668318cc387e182e3e7b754670bccf9da606691cdddcabe9971",
+      "size": 13677
+    },
+    "skills/third-party/inanna-malick-agent-skills/proptest-praxis/references/domain-lenses.md": {
+      "sha256": "ae0cf798f27a7f6efd1db5d2bf8d3ab4b1209f0d152a5b9a740c174995002276",
+      "size": 8755
+    },
+    "skills/third-party/inanna-malick-agent-skills/proptest-praxis/references/go.md": {
+      "sha256": "d4b869bb217936ed0648aa6d12e23eaf373eb26879469660a1fe9cc9d28e7beb",
+      "size": 3180
+    },
+    "skills/third-party/inanna-malick-agent-skills/proptest-praxis/references/methods.md": {
+      "sha256": "08cf1900325d66e48e4ae96da324e152cd41fb5eaeb62e44fdd1c9c1c2596c6d",
+      "size": 8114
+    },
+    "skills/third-party/inanna-malick-agent-skills/proptest-praxis/references/python.md": {
+      "sha256": "f445e10ea074c16dd874a8f9b1935d0ac431c0b085ae65f85a25765db4a74a19",
+      "size": 3618
+    },
+    "skills/third-party/inanna-malick-agent-skills/proptest-praxis/references/rust-driver.md": {
+      "sha256": "a290b3a88123dd345bd10fe0b33d66d508649c606d999c2e1c18f13198699559",
+      "size": 7843
+    },
+    "skills/third-party/inanna-malick-agent-skills/proptest-praxis/references/rust.md": {
+      "sha256": "c3dbd609e077e79d59ad110e2c8ac8c7f3627f22c0baaa6df099b8e0ebea7b2a",
+      "size": 4356
+    },
+    "skills/third-party/inanna-malick-agent-skills/root-and-branch/SKILL.md": {
+      "sha256": "598b89d8c35731a5a776d983614474fb3c9e0c6c26a5d1e2a04234fb100c9424",
+      "size": 7923
+    },
+    "skills/third-party/inanna-malick-agent-skills/root-and-branch/references/methods.md": {
+      "sha256": "b9ad28841c25c836881639e02d8acabe6f2b587e393b7be8e81008353fba2708",
+      "size": 2544
+    },
+    "skills/third-party/jurgendn-agent-skills/LICENSE": {
+      "sha256": "25c074858343e8eecc2e9cd44b822e325035db19d8114af29cc5d2ba5474e607",
+      "size": 1065
+    },
+    "skills/third-party/jurgendn-agent-skills/cross-domain-analogy-finder/SKILL.md": {
+      "sha256": "50faba019f781626d5fb0620089d9b83de95b50cf2accad289a067b6677dcb9d",
+      "size": 9732
+    },
+    "skills/third-party/jurgendn-agent-skills/cross-domain-analogy-finder/calibration-set.md": {
+      "sha256": "57cbae49a3dde822fffe1d3513c6952128eafa2b97e8d9b695bb9aaecd246849",
+      "size": 3143
+    },
+    "skills/third-party/jurgendn-agent-skills/cross-domain-analogy-finder/skeleton-store.yaml": {
+      "sha256": "083047953b7fb5ecf09fff6ea91c3f9224accc89dfd7c398aa39b641b9c39f34",
+      "size": 2953
+    },
+    "skills/third-party/magnus919-agent-skills/LICENSE.md": {
+      "sha256": "22fa3b1ec405fe440e86d0d293ce21de0c637ebc37f263dbe3032ee47215cfe2",
+      "size": 1072
+    },
+    "skills/third-party/magnus919-agent-skills/data-cleaning/SKILL.md": {
+      "sha256": "0911f011565bb5eba6ee43bd08021674f22544b653f63aae729680450e0bfcdf",
+      "size": 8229
+    },
+    "skills/third-party/magnus919-agent-skills/data-cleaning/references/ai-repair-review.md": {
+      "sha256": "d0e43d55d7586a10efca765b9548174b971113e6a84f45f350f0b21fb900c5a2",
+      "size": 3110
+    },
+    "skills/third-party/magnus919-agent-skills/data-cleaning/references/cli-and-interactive-tools.md": {
+      "sha256": "f084cf0fb76635a692d30c3d42a4742a0a828f6b498ead4f651f6c7ac390415b",
+      "size": 1461
+    },
+    "skills/third-party/magnus919-agent-skills/data-cleaning/references/methodology.md": {
+      "sha256": "4abf1c7792c7fb14d689595c5ab74df060ebf0f9807f34a3f3628550d1002399",
+      "size": 2030
+    },
+    "skills/third-party/magnus919-agent-skills/data-cleaning/references/operations.md": {
+      "sha256": "caa24db672d380442c5843acafff8c5d59b2e0c41bd18903d5d3d3c36da61b4b",
+      "size": 2021
+    },
+    "skills/third-party/magnus919-agent-skills/data-cleaning/references/sources.md": {
+      "sha256": "9cde0990906ea60f9a921019766a77dd659c3225bb28d6bab29159489963e2c2",
+      "size": 2686
+    },
+    "skills/third-party/magnus919-agent-skills/data-cleaning/references/text-and-entity.md": {
+      "sha256": "5215e130540a036b6652235d6ac110cfae0959115afc9726a3c3ff88df0eb40b",
+      "size": 1850
+    },
+    "skills/third-party/magnus919-agent-skills/data-cleaning/references/tool-selection.md": {
+      "sha256": "445273a01f7c800984a9f4eea8d5bbb635fbf6039f280687571672fe1b3fdb54",
+      "size": 1492
+    },
+    "skills/third-party/magnus919-agent-skills/data-cleaning/references/validation-and-scale.md": {
+      "sha256": "bd1c5a9ed0788998ed08dfeff9409be7d36e460e2661576c33f8c82fc4723334",
+      "size": 1270
+    },
+    "skills/third-party/magnus919-agent-skills/data-cleaning/scripts/profile_dataset.py": {
+      "sha256": "f0fce171f62ce10d1f99a676c5b31763ab5717eb0dece5b1d95d6174c6d417c4",
+      "size": 6506
+    },
+    "skills/third-party/magnus919-agent-skills/data-cleaning/scripts/reconcile_dataset.py": {
+      "sha256": "93a1b1340ab4a963e380e900f8635346e267b083581fbed9abb2994c1d69f87d",
+      "size": 5116
+    },
+    "skills/third-party/magnus919-agent-skills/data-cleaning/templates/ai-repair-ledger.csv": {
+      "sha256": "c35f5639bce7df8c641d1f2bf1151fb76b8e633b9034df8106b532c164858568",
+      "size": 222
+    },
+    "skills/third-party/magnus919-agent-skills/data-cleaning/templates/cleaning-plan.md": {
+      "sha256": "c372e01e41cf3f383095de5bf63dd083e6f897543072a68e23b741f1635c6c8b",
+      "size": 1050
+    },
+    "skills/third-party/magnus919-agent-skills/data-cleaning/templates/decision-log.csv": {
+      "sha256": "cf0af07bd979a7155521f3965fec2be457ef480655b8253085d329850e158c75",
+      "size": 183
+    },
+    "skills/third-party/magnus919-agent-skills/data-cleaning/templates/exception-register.csv": {
+      "sha256": "0f51c8d283a32a7ee7565f9bdb897438ae37d7bd139d4001be9c8df79986e27d",
+      "size": 148
+    },
+    "skills/third-party/magnus919-agent-skills/data-cleaning/templates/quality-report.md": {
+      "sha256": "e963cebb36b94ecb3988cd6bf558c9783013cb5449f3f1140de216a78a2dcfdd",
+      "size": 783
+    },
+    "skills/third-party/magnus919-agent-skills/data-cleaning/templates/schema-contract.yml": {
+      "sha256": "88f2688fa2cd0502b42626286189b5a001569d05b58d99bbd5b72c82b7e9dbbc",
+      "size": 943
+    },
+    "skills/third-party/magnus919-agent-skills/data-cleaning/templates/transformation-log.jsonl": {
+      "sha256": "047dc12e33d0d17583a5e72737def36005619987cfd383228e2d286515fbafc2",
+      "size": 237
+    },
+    "skills/third-party/mattpocock-skills/LICENSE": {
+      "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+      "size": 1068
+    },
+    "skills/third-party/mattpocock-skills/code-review/SKILL.md": {
+      "sha256": "9b7441a2c149e4058e18e79f71447a32f24c8bd76f590de9d317396c8bbf3392",
+      "size": 6730
+    },
+    "skills/third-party/mattpocock-skills/code-review/agents/openai.yaml": {
+      "sha256": "8229ca854e11dc8e6aef2131ee03f31fb1561cf905fab9ccc325180cf3331352",
+      "size": 100
+    },
+    "skills/third-party/mattpocock-skills/codebase-design/DEEPENING.md": {
+      "sha256": "f3dd099ce99289bd213914d8ee3e2429b78309c3957ca4583f7659551b1d53c1",
+      "size": 2553
+    },
+    "skills/third-party/mattpocock-skills/codebase-design/DESIGN-IT-TWICE.md": {
+      "sha256": "c222ab5a82e0405672eb9062d62496139a08828e45d07fc5f18e4952c10fac1a",
+      "size": 2699
+    },
+    "skills/third-party/mattpocock-skills/codebase-design/SKILL.md": {
+      "sha256": "2c20617f87ec8af6a434859f381b2f061a69b530444e74eb39e78bb016a6d1e2",
+      "size": 6446
+    },
+    "skills/third-party/mattpocock-skills/codebase-design/agents/openai.yaml": {
+      "sha256": "edebc9e4fcfe102114012575eaa9600b9b5fd08c311664f389c36e7bc717740f",
+      "size": 102
+    },
+    "skills/third-party/mattpocock-skills/diagnosing-bugs/SKILL.md": {
+      "sha256": "849198df88cdb65fd0d97236604c1fca7ff2f22d2f705f9724a800d0266b118d",
+      "size": 8664
+    },
+    "skills/third-party/mattpocock-skills/diagnosing-bugs/agents/openai.yaml": {
+      "sha256": "3e430dbe4334a87597488c060cb3dc3786bb00c9182877d6f5ec41f62490e90b",
+      "size": 103
+    },
+    "skills/third-party/mattpocock-skills/diagnosing-bugs/scripts/hitl-loop.template.sh": {
+      "sha256": "35103539fc36873eea36074769ad454f9379d6fc8b2dc0e26ce987fd3bfe5503",
+      "size": 1316
+    },
+    "skills/third-party/mattpocock-skills/domain-modeling/ADR-FORMAT.md": {
+      "sha256": "944c92aa790e8fbdc9199640b170979abb8a34ba8d0fe18c2a01a63bce140ca0",
+      "size": 2733
+    },
+    "skills/third-party/mattpocock-skills/domain-modeling/GLOSSARY-FORMAT.md": {
+      "sha256": "479bb4d9cae0ef5cca8fa23ffb5ed5b1b93b41490878315551ceb0c727146cb6",
+      "size": 2504
+    },
+    "skills/third-party/mattpocock-skills/domain-modeling/SKILL.md": {
+      "sha256": "f29da4d4b306781ff0d93ea5281274e4b0f7b77c66a586e31650694765362d8a",
+      "size": 3282
+    },
+    "skills/third-party/mattpocock-skills/domain-modeling/agents/openai.yaml": {
+      "sha256": "f6bf2aa996c6e6f53fdd0708e18a0d16a56aed8322cca59fedbe3c0d2c75f06b",
+      "size": 101
+    },
+    "skills/third-party/mattpocock-skills/grilling/SKILL.md": {
+      "sha256": "ff089b8acad3a3eef28c612cf0b92c1bb63dcb01346d436fbbcb3ccb524312e1",
+      "size": 1468
+    },
+    "skills/third-party/mattpocock-skills/grilling/agents/openai.yaml": {
+      "sha256": "1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b",
+      "size": 113
+    },
+    "skills/third-party/mattpocock-skills/to-questionnaire/SKILL.md": {
+      "sha256": "5ec6a5a461680742a228d4109ce596e14ae5a29c8630eef0a9a4859945022259",
+      "size": 2634
+    },
+    "skills/third-party/mattpocock-skills/to-questionnaire/agents/openai.yaml": {
+      "sha256": "9e8a06c38c8842eea8d4922cb9d1ead8e3ace647bab259b943c994a1b4742bc2",
+      "size": 166
+    },
+    "skills/third-party/mattpocock-skills/writing-for-agents/SKILL-MECHANICS.md": {
+      "sha256": "c768e6307c7c10728c401c213f2c4ba71c542127eeb7ad2956aabd15a0fa0059",
+      "size": 2629
+    },
+    "skills/third-party/mattpocock-skills/writing-for-agents/SKILL.md": {
+      "sha256": "551adca942227b44192edba88acd4e8db911f0121ce58ad16944ccf6a896a74a",
+      "size": 10886
+    },
+    "skills/third-party/mattpocock-skills/writing-for-agents/agents/openai.yaml": {
+      "sha256": "eacb24b2a618cfb81dacb0416f4fdd75ddf3a8060f8ddb99aae1b1e301907e4b",
+      "size": 102
+    },
+    "skills/third-party/obra-superpowers/LICENSE": {
+      "sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
+      "size": 1070
+    },
+    "skills/third-party/obra-superpowers/receiving-code-review/SKILL.md": {
+      "sha256": "922248abeebb8374b232fae47a2556094c6773ca88c5c1283ef34b847b26ed18",
+      "size": 6414
+    },
+    "skills/third-party/obra-superpowers/systematic-debugging/SKILL.md": {
+      "sha256": "2d00168e560ffb05ffabda7328e43bd4a05f6a55ca9f71cc87fc72bd6e1fc7bc",
+      "size": 9843
+    },
+    "skills/third-party/obra-superpowers/systematic-debugging/condition-based-waiting-example.ts": {
+      "sha256": "40ae5ebe497fdf310200e43fe986552546d0a22837c0d39e855db1cfd33eb88e",
+      "size": 5054
+    },
+    "skills/third-party/obra-superpowers/systematic-debugging/condition-based-waiting.md": {
+      "sha256": "e89fec8400d6cd50f43407cec9fab50976ba4d55d0ec2eb51c0bd68036b54c26",
+      "size": 3516
+    },
+    "skills/third-party/obra-superpowers/systematic-debugging/defense-in-depth.md": {
+      "sha256": "1e175fb86fc357e58c6aebf5441e481e1b7868b4380c0456b63a17eefbd18ba7",
+      "size": 3650
+    },
+    "skills/third-party/obra-superpowers/systematic-debugging/find-polluter.sh": {
+      "sha256": "dd7b8f13c4cc2a24b33ff87b18da9248f3e1c80a085c3316224f69ff0fa5c43c",
+      "size": 1986
+    },
+    "skills/third-party/obra-superpowers/systematic-debugging/root-cause-tracing.md": {
+      "sha256": "75b933b6a8c40bdb2031b10f21654395b56ec6ab6bc7b018c18d3fe57aeb7fb8",
+      "size": 5321
+    },
+    "skills/third-party/obra-superpowers/using-git-worktrees/SKILL.md": {
+      "sha256": "406b72937bc4021529e4c494cc7900d58cfab44b9d17de050578747fbc30bf06",
+      "size": 7112
+    },
+    "skills/third-party/osipchuk-agent-skills/LICENSE": {
+      "sha256": "aff477ad6fa58876ed0255996786d1d8cd7841ab5f3c74022589bf1f598fa418",
+      "size": 1094
+    },
+    "skills/third-party/osipchuk-agent-skills/adr-capture/SKILL.md": {
+      "sha256": "5ea1aab1055d287a61e13b310580da4b31d3aba3d8a1faab7631d9eb71a4f3e4",
+      "size": 3618
+    },
+    "skills/third-party/osipchuk-agent-skills/adr-capture/references/adr-template.md": {
+      "sha256": "5358a320854825bf3bdd05da663c817dd2568cc4ee5541c2278a8e91ed01f41c",
+      "size": 2465
+    },
+    "skills/third-party/osipchuk-agent-skills/adr-capture/references/config.example.yaml": {
+      "sha256": "d873bf9a7469f56baa565c80b7ad2ebc35e8149778e9dcb749fd0c1312e57938",
+      "size": 1096
+    },
+    "skills/third-party/osipchuk-agent-skills/steelman-then-break/SKILL.md": {
+      "sha256": "d85b2b0c472748efa2fe8f99b80f9f53f4e477e6776ce5f6ac00ecd55c03ae69",
+      "size": 3400
+    },
+    "skills/third-party/osipchuk-agent-skills/steelman-then-break/references/scars.md": {
+      "sha256": "a0143534676dfec8dde67265905fe25bb42392743f07177d8527adae4741dc44",
+      "size": 1272
+    },
+    "skills/third-party/poka-yoke/LICENSE": {
+      "sha256": "b8170477017eeaacc7df1a99df60de466652b26cc7d472fd5751ca2ba4805388",
+      "size": 1067
+    },
+    "skills/third-party/poka-yoke/poka-yoke/SKILL.md": {
+      "sha256": "fac4308b0fc01423005a97b097c8ac6203fb19e7c0711db565adf7ae86e32dd0",
+      "size": 11420
+    },
+    "skills/third-party/poka-yoke/poka-yoke/references/hazard-catalog.md": {
+      "sha256": "05697f845b7c248356b5322f674844123155f88f6f595358203138e3a373ea52",
+      "size": 20874
+    },
+    "skills/third-party/poka-yoke/poka-yoke/references/lang-python.md": {
+      "sha256": "329378e1263373ec2fc329f89c73714f31a8719758835f77429995f6858c9e98",
+      "size": 6872
+    },
+    "skills/third-party/poka-yoke/poka-yoke/references/lang-rust-go.md": {
+      "sha256": "86eacc8ca0c56cc2630e20b0cf832f0a741719b918d4e9830ffe372f4b5cda9b",
+      "size": 7773
+    },
+    "skills/third-party/poka-yoke/poka-yoke/references/lang-typescript.md": {
+      "sha256": "eadede5e2cd56820a792be23c1e17efb804cd9e5014381e9654035fefb56ac15",
+      "size": 6045
+    },
+    "skills/third-party/poka-yoke/poka-yoke/scripts/detect_hazards.py": {
+      "sha256": "94bb97bafe72b9e37f93099ed114c8b28182baa85c1b49b561700ca48156d508",
+      "size": 26794
+    },
+    "skills/third-party/radarist-analytic-skills/LICENSE": {
+      "sha256": "ef33e5d08b549249bba514efe39482f345b1026e0a0a400734f8f6709f112ebe",
+      "size": 1121
+    },
+    "skills/third-party/radarist-analytic-skills/THIRD-PARTY-NOTICES.md": {
+      "sha256": "36e5bc5a91aea534ba54cd8c8c7a9b1850e9c4cd043e5c43f1bf33f0493c1755",
+      "size": 1522
+    },
+    "skills/third-party/radarist-analytic-skills/analysis-of-competing-hypotheses/SKILL.md": {
+      "sha256": "cb566d5e7754c915df740a42d3759f11f2c6da2146c6aecb46ec1ca91f8f5ed9",
+      "size": 11718
+    },
+    "skills/third-party/radarist-analytic-skills/analysis-of-competing-hypotheses/examples/adoption-stall.json": {
+      "sha256": "8b3845aa2f7e6051120670622c96153e7f3c04e54fef3444371aad396ee6364f",
+      "size": 1307
+    },
+    "skills/third-party/radarist-analytic-skills/analysis-of-competing-hypotheses/scripts/ach.py": {
+      "sha256": "34684abb07e464d7c8e0b213499eccecf3cefdaf9a59b60ea5373692d80dd73c",
+      "size": 17913
+    },
+    "skills/third-party/radarist-analytic-skills/quantitative-sanity-check/SKILL.md": {
+      "sha256": "be62b2317aea5a7828a6fd7887566e182345f7570e5c9f0af2e88e23c6595ccf",
+      "size": 11587
+    },
+    "skills/third-party/radarist-analytic-skills/quantitative-sanity-check/references/checks.md": {
+      "sha256": "dd0fe4fa1c22debaf0ecc00a24818af4b20bc96fc44a2c5ec0fd99219b8423eb",
+      "size": 2954
+    },
+    "skills/third-party/radarist-analytic-skills/quantitative-sanity-check/scripts/sanity.py": {
+      "sha256": "2881003eb4ae689e9ce7f2293a2a970cfd688be660148c619da6e1a1df7300e1",
+      "size": 14670
+    },
+    "skills/third-party/tronghieu-agent-skills/LICENSE": {
+      "sha256": "b20d2a70d88ab17d1b2d168bb70cf29819419def44d819d65a0a715211448c23",
+      "size": 1068
+    },
+    "skills/third-party/tronghieu-agent-skills/critical-thinking/README.md": {
+      "sha256": "c0ad5613f1b5390fe264cff667fa01972e1b7c13d2d70030e4f5339174131b8a",
+      "size": 7398
+    },
+    "skills/third-party/tronghieu-agent-skills/critical-thinking/README.vi.md": {
+      "sha256": "b28e0d7a6b82f2c65dd637878eb902cc5cbb2d7e24dfb4d1359d476304f80a36",
+      "size": 9503
+    },
+    "skills/third-party/tronghieu-agent-skills/critical-thinking/README.zh.md": {
+      "sha256": "14fbe33758095e563b328008d66fa9c869fe40de645d97c8e3ec6eb40918952d",
+      "size": 6926
+    },
+    "skills/third-party/tronghieu-agent-skills/critical-thinking/SKILL.md": {
+      "sha256": "1f594df0cbe9ee0fbf9b9f0f2bf4205942df3399dca43ef5596ba8ff24846c48",
+      "size": 12184
+    },
+    "skills/third-party/tronghieu-agent-skills/critical-thinking/references/argument-anatomy.md": {
+      "sha256": "3e3a56ba46b5bee355a59c431c2bbfe29e7d63e22ada1e829025e64cc05c9558",
+      "size": 6754
+    },
+    "skills/third-party/tronghieu-agent-skills/critical-thinking/references/audit-report.md": {
+      "sha256": "46347c5a3a58ff03763200633ad50217649e70d93125edfa590d3943677147f4",
+      "size": 9739
+    },
+    "skills/third-party/tronghieu-agent-skills/critical-thinking/references/coaching.md": {
+      "sha256": "70555ee9c771d1ec76036638a7ede18798be85f24ff45e6682dac52bf1d32034",
+      "size": 6618
+    },
+    "skills/third-party/tronghieu-agent-skills/critical-thinking/references/fallacies-biases.md": {
+      "sha256": "8a9fb37f66fef3fd230b87938f2b7dfc4879514bb0324299aecedee0f09f7d05",
+      "size": 23724
+    },
+    "skills/third-party/tronghieu-agent-skills/critical-thinking/references/rubric.md": {
+      "sha256": "01bcd592b92c34799d8c33804d6b7ee91e5cb0d2b042fa731d991b095668d18e",
+      "size": 13369
+    },
+    "skills/third-party/tronghieu-agent-skills/critical-thinking/scripts/init-workspace.sh": {
+      "sha256": "a090bf6923a8ec01512e432c7fa5780f3669373303756cf44935ab581089d395",
+      "size": 2466
+    },
+    "skills/third-party/tronghieu-agent-skills/deep-reader/README.md": {
+      "sha256": "558b06732d03300798899881dd4147f1f3680913e75a83ae517638bedcd064fb",
+      "size": 7435
+    },
+    "skills/third-party/tronghieu-agent-skills/deep-reader/README.vi.md": {
+      "sha256": "3573b431c4d284021a4e1f91dd10071cf1a4a8232d513c61be109f835fcab5e0",
+      "size": 9537
+    },
+    "skills/third-party/tronghieu-agent-skills/deep-reader/README.zh.md": {
+      "sha256": "87da63402ecdef7cc4edfcac6e0959f60ea87a0ba05c83f553366e5f782ff771",
+      "size": 6655
+    },
+    "skills/third-party/tronghieu-agent-skills/deep-reader/SKILL.md": {
+      "sha256": "c9d45b976becc213e1a87b3ae91bda32e75fabcf2fd5228fa8c44060c042b077",
+      "size": 14553
+    },
+    "skills/third-party/tronghieu-agent-skills/deep-reader/references/genre-strategies.md": {
+      "sha256": "1c30505a3016e666c13647bec36ed84c1201045658c454942767d3bd9c5a49bd",
+      "size": 6282
+    },
+    "skills/third-party/tronghieu-agent-skills/deep-reader/references/note-templates.md": {
+      "sha256": "5d97021e1a5fe548e4a53537af82e55deb5c016dad10afab6b55e82c9bb5150f",
+      "size": 5676
+    },
+    "skills/third-party/tronghieu-agent-skills/deep-reader/references/paper-mode.md": {
+      "sha256": "99d8c5703aeb887b1e86396a393e5c57de14607900615e475d5cbd46cc6bf4bf",
+      "size": 3691
+    },
+    "skills/third-party/tronghieu-agent-skills/deep-reader/scripts/build-diagram.sh": {
+      "sha256": "89bb0e15ca4ab5e53bb2041edc8dc41a9a00f9abc1b46aea45d2c7e314d05874",
+      "size": 3315
+    },
+    "skills/third-party/tronghieu-agent-skills/deep-reader/scripts/extract-structure.sh": {
+      "sha256": "b4695437be0f7bcfd0ccade41764c6e9ff26fb00f62a57ece9beb3838dc24ffa",
+      "size": 2264
+    },
+    "skills/third-party/tronghieu-agent-skills/deep-reader/scripts/prepare-text.sh": {
+      "sha256": "a6024448541e7c24b171ef3ba3659ee4a31d82a560a59560bd6732526c260000",
+      "size": 5871
+    },
+    "skills/third-party/tronghieu-agent-skills/deep-reader/scripts/read-pages.sh": {
+      "sha256": "e972c829045c71515beb871bc387bff0ef85393f60d309cd66a20f22c609057d",
+      "size": 1220
+    },
+    "skills/third-party/tronghieu-agent-skills/deep-reader/scripts/search-book.sh": {
+      "sha256": "0603735e3f72abc742b48a1916b406b6ec30acac5199ea547794fe65416c2e42",
+      "size": 1853
+    },
+    "skills/third-party/tronghieu-agent-skills/deep-reader/scripts/self-test.sh": {
+      "sha256": "871a9e965ad177169f52af968de1e1a0904dbe04471a0e51b601213c59c64346",
+      "size": 23696
+    },
+    "skills/third-party/tronghieu-agent-skills/deep-reader/scripts/split-chapters.sh": {
+      "sha256": "18021a6c2d68a49ab9973b8a4ecb557e464f7b67a69ee408d79201b19c590ec2",
+      "size": 2935
+    },
+    "skills/third-party/tronghieu-agent-skills/deep-reader/scripts/verify-quotes.sh": {
+      "sha256": "8d7afbe8934aba0b6c5d969149a0de00a044beede6ca8a214efa0dcb3e1ca57f",
+      "size": 5382
+    },
+    "skills/third-party/tronghieu-agent-skills/diataxis-writer/README.md": {
+      "sha256": "ee02bc853fc378e97fddac1995c03385eed913f255ba17b5560d945b07cd17cd",
+      "size": 5983
+    },
+    "skills/third-party/tronghieu-agent-skills/diataxis-writer/README.vi.md": {
+      "sha256": "e32c58696cae99d283fbf2be43a3d027297c57056e0730d7049a367da6d191fd",
+      "size": 7397
+    },
+    "skills/third-party/tronghieu-agent-skills/diataxis-writer/README.zh.md": {
+      "sha256": "42b3405bda491548dd57e285b5d78e7c4e1bc54a5487b5ea2810dc9870e39c05",
+      "size": 5405
+    },
+    "skills/third-party/tronghieu-agent-skills/diataxis-writer/SKILL.md": {
+      "sha256": "d04434b870347aed33f91fea731ea948a04a3e799f7f78a9f28abc4aaac680f2",
+      "size": 13241
+    },
+    "skills/third-party/tronghieu-agent-skills/diataxis-writer/evals/evals.json": {
+      "sha256": "a97ed1545a25e0b5c67c6c91b305dc4dc76d16bc955753eebaf4f12190634ff3",
+      "size": 7801
+    },
+    "skills/third-party/tronghieu-agent-skills/diataxis-writer/references/ai-prose-tells.md": {
+      "sha256": "148dac51bce45195728911885d4c7713dcf297645bbb25936da568a98d80f1c0",
+      "size": 3231
+    },
+    "skills/third-party/tronghieu-agent-skills/diataxis-writer/references/diataxis-patterns.md": {
+      "sha256": "b2446e67c0c851d14f3deda750a7e311d37d23336a78097d4b4f4a9dc8b81845",
+      "size": 6338
+    },
+    "skills/third-party/tronghieu-agent-skills/diataxis-writer/references/ste-rules.md": {
+      "sha256": "34f6e8a2712c957ff0a25bc488edc48da2db7d8a23169e8eb7685c7e23fe8f31",
+      "size": 3893
+    },
+    "skills/third-party/tronghieu-agent-skills/diataxis-writer/scripts/classify-doc.sh": {
+      "sha256": "7b3fd83f7509c80e9c31e8505b1045ee02c73e76002da4667213ce0119b78b57",
+      "size": 3163
+    },
+    "skills/third-party/tronghieu-agent-skills/problem-solver/README.md": {
+      "sha256": "e247efb113c0d8b38cd5ad5e0152a08eb8765e48ebafa4f5f5f4586a38e3c271",
+      "size": 6949
+    },
+    "skills/third-party/tronghieu-agent-skills/problem-solver/README.vi.md": {
+      "sha256": "c4f1adc86232bc1a7c2783b2c8d1df72cd3a0a2864738c2093357a68006014fa",
+      "size": 8887
+    },
+    "skills/third-party/tronghieu-agent-skills/problem-solver/README.zh.md": {
+      "sha256": "794f24775830cb343483e6dbc68a9dc29c87cf4c433ad3ac851f206b859fdc8a",
+      "size": 6460
+    },
+    "skills/third-party/tronghieu-agent-skills/problem-solver/SKILL.md": {
+      "sha256": "66d56ac5c7d4a6a344cc10e95ef364f1813046d4f3f88cab398898dc3c501fd8",
+      "size": 15822
+    },
+    "skills/third-party/tronghieu-agent-skills/problem-solver/references/assumption-log.md": {
+      "sha256": "c27e85445338f7f2424d4959b71a78e546a336a037d043b7158da7e86296f02a",
+      "size": 3924
+    },
+    "skills/third-party/tronghieu-agent-skills/problem-solver/references/diagnosis.md": {
+      "sha256": "d2f705e3d7cc02ca0c84570b955915cb879c70967e25d75e6a69556285fd51cb",
+      "size": 9981
+    },
+    "skills/third-party/tronghieu-agent-skills/problem-solver/references/framing.md": {
+      "sha256": "e0aeb7f55bdb621bab829b13d2ae0e63624832ef466b15a18cbbabae64db7d29",
+      "size": 7182
+    },
+    "skills/third-party/tronghieu-agent-skills/problem-solver/references/planning.md": {
+      "sha256": "d39c641a7b2b79a10c9d5a4931fbfd119a26a3c5d1a382c51c27f1219cacbade",
+      "size": 4859
+    },
+    "skills/third-party/tronghieu-agent-skills/problem-solver/references/solve-decide.md": {
+      "sha256": "ba543b8d8db6e47b57362b60197b051ae526f36f61de18d360a9eb99f6b27c3e",
+      "size": 5402
+    },
+    "src/workbench_core/__init__.py": {
+      "sha256": "141fd51013e75f2566a8fc7b3d1637f5d39ca4701eb200f7547313184702d0d4",
+      "size": 43
+    },
+    "src/workbench_core/bridges.py": {
+      "sha256": "30e765566189e166175a6f387a7049694cecf38827378465ae931fc4c41207c6",
+      "size": 1856
+    },
+    "src/workbench_core/cli.py": {
+      "sha256": "bdf7bed0d5249c02cf8420e8a34ed9ad5f3555a1213f32f9f04846203b122e8f",
+      "size": 2673
+    },
+    "src/workbench_core/doctor.py": {
+      "sha256": "d4152e860d0cbcbb08e6193ca04419cf24eb1d726fce18f6e9495cc5205cde03",
+      "size": 1861
+    },
+    "src/workbench_core/frontmatter.py": {
+      "sha256": "c3eabafb26b63194e36b0a96b8525a676edeba938c8dd0a0e734e55d519757e2",
+      "size": 4355
+    },
+    "src/workbench_core/layout.py": {
+      "sha256": "c64ef568f24f7140fb7655845577ead1685282bcaa9470b308433d5c58da099c",
+      "size": 681
+    },
+    "src/workbench_core/linter.py": {
+      "sha256": "b1af496f1edb9d62919cfade737ed44933e76bc0a1bc8fa5f942a6d535a11826",
+      "size": 10125
+    },
+    "src/workbench_core/paths.py": {
+      "sha256": "df97a5996de3bfef8e64cb19c1476df0a13bc64e9c44bdb7182c4bbbd47a9dc6",
+      "size": 17763
+    },
+    "src/workbench_core/projects.py": {
+      "sha256": "8a0057febda610afb4e212f03d720f3ff07cb14ff25c48fcfdb4b9e486c84956",
+      "size": 7192
+    },
+    "src/workbench_core/skills.py": {
+      "sha256": "ff9f0553341b028d3b9bf65e8e45b72249ffe509d11fba2b66a635fbf4141575",
+      "size": 6677
+    },
+    "src/workbench_core/upgrade.py": {
+      "sha256": "41e941201047bd5515144616d7aeeb0b7b89ca13521c636535ea5f947dfb16cf",
+      "size": 21822
+    },
+    "tests/test_bundled_skills.py": {
+      "sha256": "8a17d3f20b35069e419f0d8e5ee2a2256050927c3ce098e2699779fa8c13f9d8",
+      "size": 14983
+    },
+    "tests/test_direct_path.py": {
+      "sha256": "5c827637d043797ee40ea09effebf68e3922e897531ceba6cb0ff0c5f089cce0",
+      "size": 9318
+    },
+    "tests/test_distribution.py": {
+      "sha256": "8a57f2e4deaf65f7a7992e0f439261aa874eaccb5cac2602f41f6be2477a9178",
+      "size": 5999
+    },
+    "tests/test_starter.py": {
+      "sha256": "d9ea1a38a20309623cd4d245f1518a274eaccf332165af3053a0b6eac1be9b46",
+      "size": 1042
+    },
+    "tests/test_upgrade.py": {
+      "sha256": "a9fb2d03a07eda9a1281fb70c9298b49fce57776ced3d23ce1fa190fd77bc78e",
+      "size": 12392
+    },
+    "tools/package_release.py": {
+      "sha256": "b46ad2869964a335796606a57695e8bc0c11d304ab687a04472e9ed6866941a7",
+      "size": 2424
+    },
+    "wb.py": {
+      "sha256": "b1e0a3f06a6c52dce447e93c51d9790bed646dc1b10b9544e0b27b11306daa74",
+      "size": 2238
+    }
+  },
+  "product": "arborgraft",
+  "version": "3.0.0"
+}

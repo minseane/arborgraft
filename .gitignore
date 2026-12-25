@@ -21,3 +21,5 @@ workspaces/*
 *.integrating
 .DS_Store
 Thumbs.db
+.arborgraft_backups/
+uv.lock

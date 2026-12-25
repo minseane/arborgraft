@@ -17,11 +17,7 @@ Activate this skill when:
 - Scaling agent capabilities beyond single-context limits
 - Designing production agent systems with multiple specialized components
 
-Do not activate this skill for adjacent work owned by other skills:
-- Deciding task-model fit, pipeline shape, or project-level cost before topology is known: `project-development`.
-- Designing hosted sandboxes, warm pools, remote sessions, or background runtime infrastructure: `hosted-agents`.
-- Sharing orchestrator state through KV-cache compaction in controlled runtimes: `latent-briefing`.
-- Designing the tools each agent exposes: `tool-design`.
+Use one agent by default. Split only independent work when authorized and when parallelism or fresh review improves the result. Give each worker the goal, exact input revision, limits, allowed tools, disjoint output and a stop condition. Keep one integrator. At handoff verify which edits landed, inspect conflicting results against the original source, preserve later edits and rerun the affected path. Give reviewers the request and output without suggested answers.
 
 ## Core Concepts
 
@@ -229,27 +225,10 @@ def handle_customer_request(request):
 7. **Over-decomposition** — Splitting tasks too finely creates more coordination overhead than the task itself. A 10-step pipeline with 10 agents spends more tokens on handoffs than on actual work. Decompose only when subtasks genuinely benefit from separate contexts.
 8. **Missing shared state** — Agents operating without a shared filesystem or state store duplicate work, produce inconsistent outputs, and lose track of what has already been accomplished. Establish shared persistent storage before building multi-agent workflows.
 
-## Integration
-
-This skill owns agent topology and coordination protocols. Adjacent skills own project shape, hosted runtime, and latent-state transfer:
-
-- `project-development`: project-level single-vs-multi choice before topology details.
-- `hosted-agents`: remote sandbox, session, warm-pool, and multiplayer infrastructure.
-- `memory-systems`: shared persistent state across agents.
-- `tool-design`: tool specialization and spawn/status tool contracts.
-- `context-optimization`: partitioning as one token-efficiency tactic.
-- `latent-briefing`: KV-cache trajectory handoff between orchestrator and worker when models align.
-- `evaluation`: measuring whether multiple agents improve outcomes after coordination cost.
-
 ## References
 
 Internal reference:
 - [Frameworks Reference](./references/frameworks.md) - Read when: implementing a specific multi-agent pattern in LangGraph, AutoGen, or CrewAI and needing framework-specific code examples
-
-Related skills in this collection:
-- context-fundamentals - Read when: needing to understand context window mechanics before designing agent partitioning
-- memory-systems - Read when: agents need to share state across context boundaries or persist information between runs
-- context-optimization - Read when: individual agent contexts are too large and need partitioning or compression strategies
 
 External resources:
 - [LangGraph Documentation](https://langchain-ai.github.io/langgraph/) - Read when: building graph-based multi-agent workflows with explicit state machines

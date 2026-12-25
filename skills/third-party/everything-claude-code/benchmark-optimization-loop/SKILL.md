@@ -142,17 +142,7 @@ and verify the deployed version against the same user-outcome definition;
 otherwise report the candidate's pre-deployment status. This skill does not
 install a scheduler or grant release authority.
 
-## Related Skills and Sources
+## Challenge the apparent gain
 
-Reuse related skills when available in the host's installed profile; optional
-references below link to ECC's canonical sources.
-
-- [benchmark](../benchmark/SKILL.md) collects browser/API/build performance
-  baselines; reuse it when those measurements serve the chosen goal.
-- [eval-harness](https://github.com/affaan-m/ECC/blob/main/skills/eval-harness/SKILL.md) provides agent capability/regression
-  evals and grader methods; reuse an appropriate existing evaluator.
-- [loop-design-check](https://github.com/affaan-m/ECC/blob/main/skills/loop-design-check/SKILL.md) designs or reviews feedback
-  loops and runaway prevention; this skill conducts the measured search.
-- [benchmark-methodology](https://github.com/affaan-m/ECC/blob/main/skills/benchmark-methodology/SKILL.md) scores competitors
-  for competitive analysis, rather than implementation variants.
+Keep the original failure, representative success cases and a held-out variant separate from tuning. Choose an independent reference or blind reviewer when the score cannot judge correctness. Track retries, human corrections and total work through delivery. A faster partial result fails a full-task comparison. Stop or revert when the target regresses or the extra trial has no decision value.
 - [Sources and scope](references/sources.md) records this extension's provenance.

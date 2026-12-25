@@ -183,6 +183,6 @@ that is a successful run, not a failed one.
 
 # Hand-offs
 
-- Prior-art grounding → `literature-triangulation` (standalone ArborGraft fallback: `research-ops` / `research`)
-- The delta from a twin → `gap-finder` (standalone ArborGraft fallback: `problem-solver`)
-- A chosen borrowed idea, to vet → `research-idea-stress-test` (standalone ArborGraft fallback: `steelman-then-break`)
+- Use research-ops to check prior art.
+- Use problem-solver to isolate the difference from a twin.
+- Use steelman-then-break to challenge the chosen analogy.

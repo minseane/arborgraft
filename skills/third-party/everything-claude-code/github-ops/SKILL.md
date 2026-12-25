@@ -44,6 +44,8 @@ Classify each issue by type and priority:
 
 ### Triage Workflow
 
+Find the smallest reproducer, affected revision and user impact. Check existing issues before opening a duplicate. Separate a support question from a reproducible defect or a product decision. Draft each proposed issue around an independently testable outcome with a concrete acceptance case. Ask for publishing authority before changing labels, commenting or opening anything.
+
 1. Read the issue title, body, and comments
 2. Check if it duplicates an existing issue (search by keywords)
 3. Apply appropriate labels via `gh issue edit --add-label`
@@ -73,11 +75,9 @@ gh issue comment <number> --body "Thanks for reporting. Could you share reproduc
 4. Flag PRs >5 days with no review
 5. For community PRs: ensure they have tests and follow conventions
 
-### Stale Policy
+### Stale items
 
-- Issues with no activity in 14+ days: add `stale` label, comment asking for update
-- PRs with no activity in 7+ days: comment asking if still active
-- Auto-close stale issues after 30 days with no response (add `closed-stale` label)
+Check the repository policy and current date. Suggest labels, replies or closure only where the evidence fits. A long wait alone grants no authority to change an issue.
 
 ```bash
 # Find stale issues (no activity in 14+ days)
@@ -110,19 +110,9 @@ gh run rerun <run-id> --failed
 
 ## Release Management
 
-When preparing a release:
+Follow the target project's release owner and check the exact revision, release notes, package and recovery path. In ArborGraft, the approved tag workflow alone publishes, as described in `release-hygiene`. CI may run in the background with explicit authorization for immediate release.
 
-1. Check all CI is green on main
-2. Review unreleased changes: `gh pr list --state merged --base main`
-3. Generate changelog from PR titles
-4. Create release: `gh release create`
-
-For the ECC repository's maintainer release path, especially `ECC-031` and any
-follow-up where tag identity, npm provenance, and announcement evidence must
-all line up, read [references/ecc-release-checklist.md](references/ecc-release-checklist.md)
-before mutating tags, npm dist-tags, or GitHub Releases. That checklist
-captures the exact-green-main, signed-tag, registry-readback, and announcement
-requirements that the generic examples below do not.
+[An upstream release example](references/ecc-release-checklist.md) illustrates npm provenance, tag identity and announcement verification in a different project. The following manual examples apply only to projects that authorize that channel.
 
 ```bash
 # List merged PRs since last release
@@ -150,13 +140,6 @@ gh pr list --label "dependencies" --json number,title
 
 - Review safe dependency bumps and propose merges for user approval — never auto-merge (see "Untrusted Repository Content")
 - Flag any critical/high severity alerts immediately
-- Check for new Dependabot alerts weekly at minimum
+- Use a recurring schedule only when requested.
 
-## Quality Gate
-
-Before completing any GitHub operations task:
-- all issues triaged have appropriate labels
-- no PRs older than 7 days without a review or comment
-- CI failures have been investigated (not just re-run)
-- releases include accurate changelogs
-- security alerts are acknowledged and tracked
+Report which issues or releases were inspected, which operations changed state and what remains unverified. Distinguish runner delays from failed checks before proposing a retry.

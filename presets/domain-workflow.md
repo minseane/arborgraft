@@ -36,3 +36,5 @@ Follow one item through import, transformation, specialist review and the final 
 Attach a regression example to a recurring error. Explain when the fix is appropriate and when it would be harmful. Keep sensitive examples local. A shared lesson should still make sense on anonymized data in a different project.
 
 Before a handoff, point to the finished result, identify unresolved cases precisely and recommend a choice with its practical consequence. Permission to prepare material does not authorize publication.
+
+Match the record key together with the exact source. A repeated page number in another edition is a different reference. Inspect the full revision across the deliverable and companion materials, including glossaries, indices and exported formats.

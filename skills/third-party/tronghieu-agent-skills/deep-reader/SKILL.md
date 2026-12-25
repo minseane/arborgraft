@@ -48,8 +48,7 @@ see Step 1).
 
 ## Workspace layout
 
-Everything the pipeline produces lives in a workspace directory, by default a
-sibling of the source file, so it survives across sessions:
+Use the selected project for authorized notes. Keep the source and its parent directory untouched. For a short question, inspect the relevant passages directly. A sustained study can use this layout in a new directory.
 
 ```
 <slug>-notes/
@@ -70,10 +69,7 @@ from existing notes" below).
 
 ## Scripts at a glance
 
-All seven scripts live in `scripts/` under this skill. Run them either as
-`bash ./scripts/<name>.sh ...` from the skill directory, or as
-`bash /mnt/skills/user/deep-reader/scripts/<name>.sh ...` on claude.ai — both
-forms invoke the same script, use whichever matches where you're running.
+Use the optional scripts in `scripts/` only in an authorized workspace. They require Bash and standard Unix tools. PDF and EPUB conversion use pdftotext and Pandoc respectively. Confirm tool availability and output locations before execution.
 
 | Script | Arguments | Purpose |
 | --- | --- | --- |
@@ -90,9 +86,7 @@ forms invoke the same script, use whichever matches where you're running.
 Locate the source file, then convert and page it:
 
 ```bash
-bash ./scripts/prepare-text.sh path/to/book.pdf
-# or on claude.ai:
-bash /mnt/skills/user/deep-reader/scripts/prepare-text.sh path/to/book.pdf
+bash ./scripts/prepare-text.sh path/to/book.pdf path/to/approved-notes
 ```
 
 This is idempotent — re-running it on a workspace that already has
@@ -203,8 +197,7 @@ might correctly merge down to 16 part-level notes. For each resulting unit:
    synthesis. Once the note passes this check, let the chapter leave working
    memory; the note is the memory from here on.
 
-**Fan-out option**: if subagents are available and `mode_hint` flagged the
-book as large, you may spawn subagents instead of looping sequentially. Group
+**Fan-out option** for large books where delegation is explicitly available and authorized. Group
 chapters into batches per subagent — balance each batch's word count rather
 than assigning strictly one chapter each — and give each subagent: its
 batch's page range(s), the reading purpose, the note template path, and the

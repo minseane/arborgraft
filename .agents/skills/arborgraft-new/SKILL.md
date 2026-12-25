@@ -1,14 +1,12 @@
 ---
 name: arborgraft-new
 license: MIT
-description: Start an ArborGraft project or safely adopt existing work. Use /arborgraft-new or natural chat.
+description: Start an ArborGraft project or safely adopt existing work.
 ---
-# GENERATED FROM docs/new-onboarding.md sha256=2c35fb411b4e99e685fa6d9b29f65ef24dc0121117db33bc9b0a46b963dbd168
+# GENERATED FROM docs/new-onboarding.md sha256=d9b2ad9476c6de6e93e6f5088f388fdfb72a46f6a08804b555fae4ba038663b8
 
-Follow the user's request, AGENTS.md and `docs/new-onboarding.md`.
-Answer questions or show samples in chat without creating files.
-Pick the closest project guide automatically from the expected output; users do not need to know `--type` names.
-For a small authorized offline project, create the output and test it in one pass.
-For existing or high-impact work, inspect actual outputs and decisions read-only first, then share one short plain-language summary (goal, files to touch, behavior kept intact, grouped questions with defaults) before editing.
-Ask once about choices that change results. Require explicit authority for risky actions including transmission.
-Keep originals intact. Verify the final product and explain remaining limits plainly.
+Follow AGENTS.md and read docs/new-onboarding.md before starting.
+Answer questions and examples in chat. Choose the preset by the requested result.
+Complete small authorized offline work in one pass and verify the output.
+For existing or high-impact work, inspect first and group consequential choices.
+Preserve originals. Require permission for risky actions and external transfers.

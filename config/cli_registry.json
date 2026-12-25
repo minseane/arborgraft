@@ -1,6 +1,0 @@
-{
-  "entries": [],
-  "entry_coverage": "NEUTRAL_BASELINE_USE_LOCAL_OVERRIDE",
-  "inventory_evidence": "OS-neutral tracked baseline; run workbench_core sync-capabilities to populate git-ignored cli_registry.local.json.",
-  "schema_version": 1
-}

@@ -1,102 +1,43 @@
 name: Release
-
 on:
   push:
-    tags:
-      - "v[0-9]+.[0-9]+.[0-9]+"
-
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
 permissions:
   contents: write
-
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
-  release:
+  publish:
     runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.ref_name }}
+      PYTHONWARNINGS: error::DeprecationWarning
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
-          fetch-depth: 0
-      - uses: actions/setup-python@v5
+          persist-credentials: false
+      - uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548 # v6.1.0
         with:
-          python-version: "3.13"
-
-      - name: Verify Tag Version & Tier 0 Gate
-        shell: bash
-        env:
-          TAG_NAME: ${{ github.ref_name }}
+          python-version: '3.15'
+      - name: Verify the approved commit and extract the source archive
         run: |
           set -euo pipefail
-          python - <<'PY'
-          import os, pathlib, tomllib
-          tag = os.environ["TAG_NAME"]
-          expected = tag.lstrip("v")
-          data = tomllib.loads(pathlib.Path("pyproject.toml").read_text(encoding="utf-8-sig"))
-          actual = data["project"]["version"]
-          if actual != expected:
-              raise SystemExit(f"Tag {tag} does not match pyproject.toml version {actual!r}")
-          print(f"Verified tag {tag} == pyproject.toml {actual}")
-          PY
-          python -B wb.py --json verify-core --portable
-
-      - name: Build Deterministic ZIP, SHA-256 & Release Notes
-        shell: bash
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python -B wb.py --json verify --portable
+          python -B tools/package_release.py "$TAG" dist
+          python -B wb.py --json lint --scan-archive "dist/arborgraft-$TAG-source.zip"
+      - name: Publish only if the tag still matches and no release exists
         env:
-          TAG_NAME: ${{ github.ref_name }}
-          GITHUB_SERVER_URL: ${{ github.server_url }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          ZIP_NAME="arborgraft-${TAG_NAME}.zip"
-          git archive --format=zip --prefix="arborgraft-${TAG_NAME}/" -o "${ZIP_NAME}" "${TAG_NAME}"
-          sha256sum "${ZIP_NAME}" > "${ZIP_NAME}.sha256"
-          SHA_VAL="$(awk '{print $1}' "${ZIP_NAME}.sha256")"
-          echo "ZIP_NAME=${ZIP_NAME}" >> "$GITHUB_ENV"
-          echo "SHA_VAL=${SHA_VAL}" >> "$GITHUB_ENV"
-          python - <<'PY'
-          import os, pathlib, re
-          tag = os.environ["TAG_NAME"]
-          ver = tag.lstrip("v")
-          server_url = os.environ["GITHUB_SERVER_URL"].rstrip("/")
-          repo = os.environ["GITHUB_REPOSITORY"].strip("/")
-          blob_base = f"{server_url}/{repo}/blob/{tag}"
-          zip_name = f"arborgraft-{tag}.zip"
-          sha_val = pathlib.Path(f"{zip_name}.sha256").read_text(encoding="utf-8").split()[0]
-          changelog = pathlib.Path("CHANGELOG.md").read_text(encoding="utf-8-sig")
-          pat = re.compile(rf"^## \[{re.escape(ver)}\][^\n]*\n(.*?)(?=^## \[|\Z)", re.MULTILINE | re.DOTALL)
-          m = pat.search(changelog)
-          if not m or not m.group(1).strip():
-              raise SystemExit(f"Missing CHANGELOG.md section for [{ver}]")
-          def _rewrite_rel_link(match):
-              label, target = match.group(1), match.group(2).strip()
-              if target.startswith(("http://", "https://", "mailto:", "#")):
-                  return match.group(0)
-              clean = target.lstrip("./")
-              return f"[{label}]({blob_base}/{clean})"
-          body = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", _rewrite_rel_link, m.group(1).strip())
-          notes = (
-              f"## What's New in ArborGraft `{tag}`\n\n"
-              f"{body}\n\n"
-              f"### Checksums & Quick Verification\n"
-              f"- **Archive:** `{zip_name}`\n"
-              f"- **SHA-256:** `{sha_val}` *(verify against `{zip_name}.sha256`)*\n\n"
-              f"```bash\n"
-              f"python -B wb.py --json doctor\n"
-              f"python -B wb.py --json verify-core --portable\n"
-              f"```\n\n"
-              f"See [UPGRADE.md]({blob_base}/UPGRADE.md) and [CHANGELOG.md]({blob_base}/CHANGELOG.md) for safe upgrade instructions.\n"
-          )
-          pathlib.Path("release_notes.md").write_text(notes, encoding="utf-8")
-          PY
-
-      - name: Publish GitHub Release
-        shell: bash
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAG_NAME: ${{ github.ref_name }}
-        run: |
-          set -euo pipefail
-          gh release create "${TAG_NAME}" \
-            "${ZIP_NAME}" \
-            "${ZIP_NAME}.sha256" \
-            --title "${TAG_NAME} — ArborGraft" \
-            --notes-file release_notes.md \
-            --latest
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$TAG" --jq .sha)" = "$GITHUB_SHA"
+          if gh release view "$TAG" --json id > /dev/null 2> lookup.err; then
+            gh release download "$TAG" -D existing
+            diff -r existing dist
+            echo "Identical assets already published. Stopping."
+            exit 0
+          fi
+          grep -Eiq 'release not found|HTTP 404' lookup.err || { cat lookup.err >&2; exit 1; }
+          gh release create "$TAG" --verify-tag --title "ArborGraft $TAG" --generate-notes dist/*

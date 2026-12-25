@@ -9,7 +9,11 @@ description: Git workflow patterns including branching strategies, commit conven
 metadata:
   origin: ECC
 ---
-**Phạm vi chạy.** Hướng dẫn trong Skill dùng sau khi người dùng cho phép đúng thao tác. Chỉ đọc thư mục dự án được chỉ định. Thao tác có ghi dùng bản mới ở thư mục làm việc được duyệt. Xin xác nhận riêng trước khi truy cập bản ghi phiên cục bộ, gửi dữ liệu ra ngoài, bật hook hoặc chạy tác vụ phá hủy.
+These examples illustrate repository policies. Verify the allowed branch and exact scope before writes. Publishing, rewriting history, deleting, installing hooks or changing settings require specific authority. Never stage unrelated work.
+
+## Finish the branch
+
+Compare the final tree with its actual base. Preserve other writers' staged changes and worktrees. Re-run affected checks against that tree and show any unresolved work. Offer the approved integration path, the exact commits and a rollback point. A handoff can end with the branch intact. Verify inclusion in the intended destination before any authorized cleanup.
 
 
 # Git Workflow Patterns
@@ -607,8 +611,8 @@ git push origin main
 # Undo last commit (keep changes)
 git reset --soft HEAD~1
 
-# Undo last commit (discard changes)
-git reset --hard HEAD~1
+# To preserve work, inspect its scope before choosing how to reverse it
+git show --stat HEAD
 
 # Undo last commit pushed to remote
 git revert HEAD

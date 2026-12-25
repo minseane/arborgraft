@@ -61,7 +61,7 @@ The conversation scales to the stakes: small problems can compress the early pha
 
 There are exactly three gates: you confirm the refined problem statement; the leading cause is verified—or you explicitly accept the risk of proceeding; and you make the final decision. The skill does not role-play stakeholders or invent what they would say. Perspective questions may broaden a fishbone analysis, but you remain the source of facts.
 
-During Solve, it hands off to [Brainstorm Coach](../brainstorm-coach/README.md) when available for cause-directed divergent ideation. Otherwise it continues with a lightweight, user-first ideation pass; it does not block on a missing companion skill. It does not define a standing multi-agent panel or party.
+During Solve, it hands off to Brainstorm Coach (upstream) when available for cause-directed divergent ideation. Otherwise it continues with a lightweight, user-first ideation pass; it does not block on a missing companion skill. It does not define a standing multi-agent panel or party.
 
 ## Your experience and deliverables
 
@@ -73,12 +73,12 @@ Expect a confirmed problem statement; an Is/Is-Not boundary; a labeled cause tre
 
 ## Related skills
 
-- [Brainstorm Coach](../brainstorm-coach/README.md) — after a cause is verified, for broader solution generation.
-- [Design Thinking](../design-thinking/README.md) — when the real uncertainty is users’ needs, feelings, adoption, or behavior.
+- Brainstorm Coach (upstream) — after a cause is verified, for broader solution generation.
+- Design Thinking (upstream) — when the real uncertainty is users’ needs, feelings, adoption, or behavior.
 - [Critical Thinking](../critical-thinking/README.md) — to audit the reasoning in a diagnosis or decision.
-- [Strategy Board](../strategy-board/README.md) — when the chosen fix becomes a company-level strategic bet.
-- [Market Researcher](../market-researcher/README.md) — when a cause or option depends on market facts you do not have.
-- [Project Manager](../project-manager/README.md) — when the plan becomes a multi-week project with workstreams and stakeholders.
+- Strategy Board (upstream) — when the chosen fix becomes a company-level strategic bet.
+- Market Researcher (upstream) — when a cause or option depends on market facts you do not have.
+- Project Manager (upstream) — when the plan becomes a multi-week project with workstreams and stakeholders.
 
 ## Limits
 

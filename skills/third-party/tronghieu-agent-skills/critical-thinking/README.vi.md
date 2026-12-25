@@ -86,10 +86,10 @@ Hãy chờ một kết luận trước, tiếp theo là bản đồ lập luận
 
 ## Skill nên dùng kèm
 
-- Dùng [Market Researcher](../market-researcher/README.vi.md) khi audit gắn `[CANNOT-ASSESS]` cho quy mô thị trường, dữ kiện đối thủ hay một dữ kiện ngoài khác; hãy xác lập dữ kiện trước rồi audit lại lập luận dựa trên chúng.
-- Dùng [Strategy Board](../strategy-board/README.vi.md) khi audit tài liệu cho thấy đây là một lựa chọn chiến lược cấp công ty cần nhiều góc nhìn điều hành và khuyến nghị đầy đủ.
-- Dùng [Design Thinking](../design-thinking/README.vi.md) khi đề xuất nói “người dùng muốn X”; skill này kiểm tra lập luận đã có, còn Design Thinking tìm hiểu người dùng thực sự cần gì.
-- Dùng [Socratic Questor](../socratic-questor/README.vi.md) khi mục tiêu chuyển sang học một chủ đề bằng đối thoại có hướng dẫn thay vì kiểm tra một lập luận cụ thể.
+- Dùng Market Researcher (upstream) khi audit gắn `[CANNOT-ASSESS]` cho quy mô thị trường, dữ kiện đối thủ hay một dữ kiện ngoài khác; hãy xác lập dữ kiện trước rồi audit lại lập luận dựa trên chúng.
+- Dùng Strategy Board (upstream) khi audit tài liệu cho thấy đây là một lựa chọn chiến lược cấp công ty cần nhiều góc nhìn điều hành và khuyến nghị đầy đủ.
+- Dùng Design Thinking (upstream) khi đề xuất nói “người dùng muốn X”; skill này kiểm tra lập luận đã có, còn Design Thinking tìm hiểu người dùng thực sự cần gì.
+- Dùng Socratic Questor (upstream) khi mục tiêu chuyển sang học một chủ đề bằng đối thoại có hướng dẫn thay vì kiểm tra một lập luận cụ thể.
 
 ## Giới hạn
 

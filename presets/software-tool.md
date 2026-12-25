@@ -33,3 +33,5 @@ For small files, compare exact rows and totals against a hand-calculated answer.
 ## Package the tool
 
 Include a short example that the intended user can run from a fresh directory. Explain where results appear and how to rerun without losing work. Keep sample data anonymous. If shipping binaries, check the actual target platform and tell the user which combinations remain untested.
+
+Use a verb that says what will happen, such as `check` or `export`. On the first run show a usable example. On failure identify the file, field and next safe action. For example, “Missing supplier in row 3. Add the supplier before comparing invoice IDs.” Match each output to its complete key and input, then review the full set of changed files including examples, tests and package metadata.

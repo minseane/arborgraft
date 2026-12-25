@@ -11,13 +11,13 @@ Bạn cần Python 3.11–3.15. Nếu tải ZIP, kiểm tra mã đối chiếu c
 ```sh
 git clone https://github.com/minseane/arborgraft.git
 cd arborgraft
-python -B wb.py doctor
-python -B wb.py --json verify-core --portable
+python -B wb.py --json diagnose
+python -B wb.py --json verify --portable
 ```
 
 Trên Windows, nếu lệnh `python` mở nhầm phiên bản, kiểm bằng `python --version`. Có thể dùng `py -3.11` khi máy đã cài bản này. Trên macOS hoặc Linux, thử `python3`.
 
-Lệnh `doctor` giúp tìm lỗi môi trường. Lệnh cuối kiểm toàn bộ bản vừa cài. Khi dùng hằng ngày, bạn chỉ cần kiểm đúng phần đang làm.
+Lệnh `diagnose` giúp tìm lỗi môi trường. Lệnh cuối kiểm toàn bộ bản vừa cài. Khi dùng hằng ngày, bạn chỉ cần kiểm đúng phần đang làm.
 
 Mở thư mục trong Codex, Claude Code, Cursor, OpenCode hoặc [Antigravity](adapters/antigravity.md). Tùy ứng dụng, bạn có thể cần nhắc AI đọc [hướng dẫn ở thư mục gốc](../AGENTS.md).
 
@@ -47,25 +47,23 @@ Bạn có thể dùng `/arborgraft-new` nếu ứng dụng hỗ trợ. Một s�
 
 ### Nếu muốn tự chạy lệnh
 
-Dòng thứ hai tạo dự án. Bỏ qua dòng này nếu AI đã tạo rồi.
+Dòng thứ hai tạo dự án. Dòng cuối đọc lại ghi chú hiện tại. Bỏ qua dòng này nếu AI đã tạo rồi.
 
 ```sh
 python -B wb.py project list
 python -B wb.py project create invoice-check --type software-tool
-python -B wb.py route "validate tabular data"
-python -B wb.py search "review"
-python -B wb.py load qa-funnel
+python -B wb.py --json project state invoice-check
 ```
 
 Lệnh tạo dự án mới chỉ chuẩn bị chỗ làm việc. Sau khi AI viết xong, vào `workspaces/invoice-check/deliverables/` tìm công cụ và cách chạy. Đối chiếu kết quả với bốn dòng trên. Thử thêm lần nữa khi tệp đích đã tồn tại để chắc chắn bản cũ được giữ nguyên.
 
-Với bảng hóa đơn, `route` chọn `data-cleaning`. Khi cần rà soát, `search` liệt kê các lựa chọn để bạn so sánh. Ví dụ `load qa-funnel` kiểm mã băm và trả đường dẫn để bạn mở hướng dẫn kiểm tra chất lượng. Chỉ bản JSON có thêm nội dung mã hóa Base64. Khi cần JSON, đặt `--json` sau `wb.py` và trước tên lệnh. [Năm hướng dẫn nghề](../presets/INDEX.md) có ví dụ cho phần mềm, tự động hóa, ứng dụng, nghiên cứu và nghiệp vụ chuyên môn.
+Khi cần chuyên môn, tra [bản đồ kỹ năng](../skills/SKILLS_MAP.md) rồi mở đúng hướng dẫn, chẳng hạn `data-cleaning` cho bảng dữ liệu hoặc `qa-funnel` để rà thành phẩm. Việc đơn giản không cần chọn kỹ năng. Mở tệp trực tiếp không tự kiểm mã băm. Đặt `--json` trước tên lệnh để đọc dữ liệu bằng mã. [Năm hướng dẫn nghề](../presets/INDEX.md) có ví dụ cho phần mềm, tự động hóa, ứng dụng, nghiên cứu và nghiệp vụ chuyên môn.
 
 ## 4. Sắp xếp hóa đơn PDF trên Windows
 
 > Cho tôi xem trước cách xếp hóa đơn PDF theo cửa hàng và tháng. Giữ nguyên bản gốc. Chỉ ra chỗ trùng tên trước khi sao chép.
 
-Thử hai thư mục có cùng tên tệp `Thang-04.pdf`. Xem đường dẫn nguồn, đích dự kiến, số lượng, mục bỏ qua và cách xử lý hóa đơn không đọc được. Khi đã xác nhận phạm vi, nên thử một nhóm nhỏ rồi đối chiếu trước khi áp dụng cho cả đợt.
+Thử hai hóa đơn cùng tên nằm ở `A/April.pdf` và `B/April.pdf`. Nếu chỉ giữ tên tệp, lần chép thứ hai có thể làm mất hóa đơn đầu. Xem đường dẫn nguồn, đích dự kiến, số lượng, mục bỏ qua và cách xử lý hóa đơn không đọc được. Khi đã xác nhận phạm vi, nên thử một nhóm nhỏ rồi đối chiếu trước khi áp dụng cho cả đợt.
 
 PDF có lớp chữ có thể đọc trực tiếp. Bản chụp giấy có thể cần nhận dạng chữ. Hãy đối chiếu mã và số tiền với ảnh gốc trước khi dùng để đặt tên tệp. Có hướng dẫn dùng một công cụ chưa chắc máy đã cài công cụ đó.
 
@@ -81,7 +79,7 @@ Dùng thư mục riêng cho từng dự án. Khi tiếp quản, đọc thành ph
 
 ## 6. Chi phí, ứng dụng bổ sung và quyền riêng tư
 
-Lõi Python chạy bằng thư viện chuẩn. Bộ 89 kỹ năng không bắt buộc cài máy chủ MCP. Tùy việc, bạn có thể cần Git, ripgrep, Pandoc hoặc Playwright. Kiểm tra công cụ có sẵn và quyền cài trước khi bổ sung.
+Lõi Python chạy bằng thư viện chuẩn. Bộ 44 kỹ năng không bắt buộc cài máy chủ MCP. Tùy việc, bạn có thể cần Git, ripgrep, Pandoc hoặc Playwright. Kiểm tra công cụ có sẵn và quyền cài trước khi bổ sung.
 
 Nhà cung cấp AI có thể tính tiền theo lượt hoặc lượng dữ liệu. Nên dùng mã lệnh cho việc lặp lại, dành phần suy luận cho ngoại lệ khó và phản biện. Chỉ so giá và tốc độ khi chất lượng đầu ra tương đương.
 
@@ -96,8 +94,8 @@ Nếu cần, giữ tùy chọn cá nhân trong `config/user_preferences.local.js
 | Nội dung kỹ năng lệch bản đã ghi nhận | Ngừng dùng bản đó và đối chiếu nguồn tin cậy |
 | Báo cáo không có dòng nào | Kiểm bảng mã, dấu phân cách, tiêu đề và số dòng gốc |
 | Người khác vừa sửa tệp | Đọc lại hai bản trước khi ghép |
-| Dự án có vẻ thiếu dữ liệu | Chạy `python -B wb.py doctor --check-workspaces` rồi xem tệp thật |
+| Dự án có vẻ thiếu dữ liệu | Mở đúng dự án đã chọn, đối chiếu ghi chú với tệp thật và phụ lục |
 
 Đóng gói thành phẩm riêng, để lại ghi chú nội bộ. Kiểm quyền sử dụng tài liệu đầu vào, mã và thư viện đi kèm. Xem [giấy phép MIT](../LICENSE), [giấy phép bên thứ ba](../THIRD_PARTY_LICENSES.md) và [cách chia sẻ dự án](publishing/two-way-exchange-guide.vi.md).
 
-Khi được phép kết nối GitHub, dùng `python -B wb.py doctor --check-update` để xem phiên bản mới. Đọc [cách nâng cấp](../UPGRADE.md), sao lưu và thử bản mới ở thư mục riêng trước khi chuyển sang dùng.
+Từ 2.0.0, giải nén v3 cạnh thư mục cũ, kiểm tra và thử trên bản sao một dự án trước. Từ bản ZIP v3, khi được phép tải từ GitHub, dùng `python -B wb.py --json upgrade --latest --check-only` để xem trước. Không tự cập nhật. Với Git, xem lại nhánh, thay đổi cục bộ và bản đích trước khi duyệt thao tác Git riêng. Xem [cách nâng cấp, sao lưu và cứu hộ](../UPGRADE.md) và [hướng dẫn tiếng Việt](publishing/two-way-exchange-guide.vi.md).

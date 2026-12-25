@@ -34,7 +34,7 @@ Before building any automation, Karpathy copy-pasted one article + comment threa
 
 **Step 2: Agent-Assisted Implementation**
 
-Used Opus 4.5 to build the pipeline in approximately 3 hours. The agent handled:
+Used a coding agent to build the pipeline in approximately 3 hours. The agent handled:
 - HTML parsing for HN frontpage
 - Algolia API integration for comments
 - Prompt template design
@@ -67,7 +67,7 @@ fetch → prompt → analyze → parse → render
 - Output: `data/{date}/{item_id}/prompt.md`
 
 **Stage 3: Analyze**
-- Submit prompt to GPT 5.1 Thinking API
+- Submit prompt to a reasoning model API
 - Parallel execution with ThreadPoolExecutor
 - Output: `data/{date}/{item_id}/response.md`
 
@@ -182,7 +182,7 @@ The hypothesis: What if we just give Claude access to the raw files and let it f
 
 ```javascript
 const agent = new ToolLoopAgent({
-  model: "anthropic/claude-opus-4.5",
+  model: "MODEL_ID",
   tools: {
     ExecuteCommand: executeCommandTool(sandbox),
     ExecuteSQL,
@@ -234,8 +234,8 @@ Build a general-purpose consumer agent that can accomplish complex tasks across 
 
 KV-cache hit rate is the single most important metric for production agents. It directly affects both latency and cost.
 
-- Claude Sonnet cached: $0.30/MTok
-- Claude Sonnet uncached: $3.00/MTok
+- Historical example rate, cached: $0.30/MTok
+- Historical example rate, uncached: $3.00/MTok
 - 10x cost difference
 
 With an average input-to-output ratio of 100:1 in agentic workloads, optimizing for cache hits dominates the cost equation.
@@ -343,7 +343,7 @@ Multi-agent requires high-value tasks to justify the cost.
 
 4. **Tool design is critical**: Distinct purpose and clear description for each tool. Bad descriptions send agents down wrong paths entirely.
 
-5. **Let agents improve themselves**: Claude 4 models can diagnose prompt failures and suggest improvements. Tool-testing agents can rewrite tool descriptions to avoid common mistakes.
+5. **Let agents improve themselves**: Capable models can diagnose prompt failures and suggest improvements. Tool-testing agents can rewrite tool descriptions to avoid common mistakes.
 
 6. **Start wide, then narrow**: Broad queries first, evaluate landscape, then drill into specifics.
 

@@ -1,13 +1,10 @@
 """Small offline projects. Existing folders are never adopted implicitly."""
 from datetime import datetime
-import os
-from pathlib import Path
 import re
-import tempfile
 
 from .layout import detect_layout
 from .paths import (
-    SENSITIVE, _lock, atomic_replace_with_retry, digest, is_junction,
+    SENSITIVE, _lock, atomic_write_bytes, digest, is_junction,
     json_bytes, read_json, relative, safe_path, stable_read,
 )
 
@@ -24,29 +21,9 @@ def identifier(value):
     return relative(value).as_posix()
 
 
-def slug(value):
-    identifier(value)
-    if not SLUG.fullmatch(value):
-        raise ValueError("expected a lowercase slug")
-    return value
-
-
-def reserved_project_slugs(layout=None):
-    reserved = set(RESERVED_PROJECT_SLUGS)
-    if layout is not None:
-        proj_prefix = layout.projects_dir.rstrip("/") + "/"
-        for candidate_dir in (layout.qa_dir, layout.qa_runs_dir):
-            norm = candidate_dir.replace("\\", "/")
-            if norm.startswith(proj_prefix):
-                first = norm[len(proj_prefix):].split("/", 1)[0]
-                if first:
-                    reserved.add(first.casefold())
-    return frozenset(reserved)
-
-
 def validate_project_slug(value, layout=None):
     identifier(value)
-    if value.casefold() in reserved_project_slugs(layout):
+    if value.casefold() in RESERVED_PROJECT_SLUGS:
         raise ValueError(f"reserved project slug is not allowed: {value!r}")
     if not SLUG.fullmatch(value):
         raise ValueError("expected a lowercase slug")
@@ -64,7 +41,14 @@ def archived(root, prefix):
         return True
     legacy = f"{prefix}/state/lifecycle.json"
     if not safe_path(root, legacy).exists():
-        return False
+        manifest = prefix + "/PROJECT.json"
+        if not safe_path(root, manifest).exists():
+            return False
+        try:
+            data = read_json(root, manifest)
+            return not isinstance(data, dict) or data.get("project_id") != prefix.rsplit("/", 1)[-1]
+        except (ValueError, OSError):
+            return True
     # A damaged history cannot authorize a write or take unrelated projects offline.
     try:
         value = read_json(root, legacy)
@@ -105,92 +89,74 @@ def list_projects(root):
         return []
     results = []
     for child in sorted(folder.iterdir()):
-        if not child.is_dir() or child.is_symlink() or is_junction(child):
+        if child.is_symlink() or is_junction(child) or not child.is_dir():
             continue
         try:
             prefix = project_prefix(root, child.name)
         except ValueError:
             continue
-        if archived(root, prefix):
-            continue
-        for name in ("STATE.md", "_project/state.md", "PROJECT.json"):
-            path = f"{prefix}/{name}"
-            if safe_path(root, path).is_file():
-                results.append({"project_id": child.name, "entry": path})
-                break
+        try:
+            if archived(root, prefix):
+                continue
+            for name in ("STATE.md", "_project/state.md", "PROJECT.json"):
+                path = f"{prefix}/{name}"
+                if safe_path(root, path).is_file():
+                    results.append({"project_id": child.name, "entry": path})
+                    break
+        except (ValueError, OSError):
+            continue  # One unreadable folder cannot authorize access or hide other active projects.
     return results
 
 
+
 def create_project(root, project_id, project_type="software-tool"):
-    """Create only in a fresh directory, with the selected template as the source."""
-    layout = detect_layout(root)
     prefix = project_prefix(root, project_id)
     if project_type not in PROJECT_TYPES:
-        raise ValueError("Unknown project type")
-    spec = read_json(root, f"{layout.templates_dir}/{project_type}/PROJECT.json")
-    if (not isinstance(spec, dict) or set(spec) != {"schema_version", "project_type", "directories", "files"}
-            or type(spec["schema_version"]) is not int or spec["schema_version"] != 2
-            or spec.get("directories") != ["deliverables"] or not isinstance(spec["files"], dict)
-            or set(spec["files"]) != {"STATE.md"} or not isinstance(spec["files"]["STATE.md"], str)
-            or "{{project_id}}" not in spec["files"]["STATE.md"]
-            or spec.get("project_type") != project_type):
-        raise ValueError("Invalid project template")
-    text = spec["files"]["STATE.md"].replace("{{project_id}}", project_id)
-    if not text.strip() or "{{" in text or len(text.splitlines()) > 50:
-        raise ValueError("Incomplete or oversized initial state")
-    parent = safe_path(root, layout.projects_dir)
+        raise ValueError("Choose a type from presets/INDEX.md")
+    parent = safe_path(root, detect_layout(root).projects_dir)
     parent.mkdir(exist_ok=True)
+    if any(q.name.casefold() == project_id for q in parent.iterdir()):
+        raise FileExistsError(f"{prefix} already exists. Inspect it or choose another name.")
     folder = safe_path(root, prefix)
-    if any(p.name.casefold() == project_id.casefold() for p in parent.iterdir()):
-        raise FileExistsError("Choose a fresh project directory or inspect the existing project")
-    folder.mkdir()  # Exclusive reservation even when two processes arrive together.
-    output = folder / "deliverables"
-    state = folder / "STATE.md"
-    payload = text.encode("utf-8")
+    folder.mkdir()
+    entry = prefix + "/STATE.md"
     try:
-        output.mkdir()
-        with state.open("xb") as stream:
-            stream.write(payload)
-            stream.flush()
-            os.fsync(stream.fileno())
-        stable_read(root, f"{prefix}/STATE.md", digest(payload))
-    except BaseException:
-        # Never remove a concurrent writer's content, even during recovery.
-        for directory in (output, folder):
-            try:
-                directory.rmdir()
-            except OSError:
-                pass
-        raise
-    return {"status": "CREATED", "project_id": project_id, "type": project_type,
-            "deliverables": f"{prefix}/deliverables", "entry": f"{prefix}/STATE.md"}
+        (folder / "deliverables").mkdir()
+        payload = f"# {project_id}\n\nProject type: {project_type}\n".encode()
+        checksum = atomic_write_bytes(root, entry, payload)
+    except (OSError, ValueError) as exc:
+        raise OSError(f"Creation interrupted. Inspect {prefix} before retrying. {exc}") from exc
+    return dict(status="CREATED", project_id=project_id, type=project_type,
+                deliverables=prefix + "/deliverables", entry=entry, sha256=checksum)
 
 
 def update_state(root, project_id, text, *, expected_sha256):
-    """One integrator, optimistic concurrency across reads and a bounded OS lock at commit."""
     prefix = project_prefix(root, project_id)
-    rel = f"{prefix}/STATE.md"
+    rel = prefix + "/STATE.md"
     if not expected_sha256 or not text.strip() or len(text.splitlines()) > 50:
-        raise ValueError("Expected a base hash and 1–50 lines of project state")
-    path = safe_path(root, rel)
-    payload = text.encode("utf-8")
-    # Lock a stable name, not the inode replaced by os.replace.
-    # Writers may have different TEMP directories. Keep one persistent lock beside the state.
-    lock = safe_path(root, f"{prefix}/.state.lock")
+        raise ValueError("Supply the base SHA-256 and 1–50 lines of project state.")
+    if archived(root, prefix):
+        raise ValueError("Inactive project")
+    stable_read(root, rel, expected_sha256)
+    lock = safe_path(root, prefix + "/.state.lock")
     with lock.open("a+b") as stream, _lock(stream, path=lock):
         if archived(root, prefix):
             raise ValueError("Inactive project")
-        stable_read(root, rel, expected_sha256)
-        scratch = None
-        try:
-            with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as f:
-                scratch = Path(f.name)
-                f.write(payload)
-                f.flush()
-                os.fsync(f.fileno())
-            stable_read(root, rel, expected_sha256)
-            atomic_replace_with_retry(scratch, path)
-            return stable_read(root, rel, digest(payload))[1]
-        finally:
-            if scratch is not None:
-                scratch.unlink(missing_ok=True)
+        return atomic_write_bytes(root, rel, text.encode(), expected=expected_sha256)
+
+
+def state(root, project_id, file=None, expected=None):
+    prefix = project_prefix(root, project_id)
+    if archived(root, prefix):
+        raise ValueError("Inactive project")
+    if file is not None:
+        data, _ = stable_read(root, prefix + "/" + str(relative(file)), max_bytes=1024*1024)
+        return {"sha256": update_state(root, project_id, data.decode("utf-8-sig"), expected_sha256=expected)}
+    if expected is not None:
+        raise ValueError("Supply --file and --expected-sha256 together.")
+    for name in ("STATE.md", "_project/state.md", "PROJECT.json"):
+        path = prefix + "/" + name
+        if safe_path(root, path).is_file():
+            data, checksum = stable_read(root, path)
+            return dict(entry=path, text=data.decode("utf-8-sig"), sha256=checksum, read_only=name!="STATE.md")
+    raise ValueError("No project state. Check the selected project.")

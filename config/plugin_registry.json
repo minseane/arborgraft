@@ -1,7 +1,0 @@
-{
-  "entries": [],
-  "entry_coverage": "NEUTRAL_BASELINE_USE_LOCAL_OVERRIDE",
-  "inventory_evidence": "OS-neutral tracked baseline; populate git-ignored plugin_registry.local.json for machine-local plugin snapshots.",
-  "schema_version": 1,
-  "totals": {}
-}

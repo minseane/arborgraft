@@ -8,12 +8,12 @@
 
 **Biến trợ lý AI thành xưởng làm dự án bài bản ngay trên máy — nói chuyện tự nhiên, kiểm trên tệp thật, không khóa chân.**
 
-*Mã nguồn mở · Lưu trên máy · Python thuần chuẩn (không cần cài thêm thư viện) · Dùng ngay trong Antigravity, Codex, Claude Code, Cursor & OpenCode.*
+*Mã nguồn mở · Lưu trên máy · Python thuần chuẩn (không cần cài thêm thư viện) · Dùng với Antigravity, Codex, Claude Code, Cursor & OpenCode.*
 
 [![CI](https://img.shields.io/github/actions/workflow/status/minseane/arborgraft/ci.yml?style=flat-square&label=CI)](https://github.com/minseane/arborgraft/actions/workflows/ci.yml)
 ![Python 3.11–3.15](https://img.shields.io/badge/Python-3.11%E2%80%933.15%20stdlib-0F7652?style=flat-square&logo=python&logoColor=white)
 ![0 Thư Viện Ngoài](https://img.shields.io/badge/Dependencies-Zero-15803D?style=flat-square)
-![89 Kỹ Năng OSS](https://img.shields.io/badge/Verified%20Skills-89%20OSS-0F766E?style=flat-square)
+![44 Kỹ Năng OSS](https://img.shields.io/badge/Verified%20Skills-44%20OSS-0F766E?style=flat-square)
 ![Giấy phép: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
 
 [Vì sao dùng?](#-vì-sao-cần-arborgraft) · [Trước & Sau](#-khác-biệt-nhìn-thấy-ngay-trên-kết-quả) · [Chạy nhanh 60s](#-chạy-nhanh-trong-60-giây) · [Tính năng](#-tính-năng-nổi-bật) · [Cách vận hành](#-cách-arborgraft-vận-hành) · [Lưu ý quan trọng](#-lưu-ý-quan-trọng-khi-dùng) · [FAQ](#-câu-hỏi-thường-gặp) · [Hướng dẫn (PDF VI)](QUICK_START_VI.pdf) · [PDF EN](QUICK_START_EN.pdf) · [English](../README.md)
@@ -54,26 +54,26 @@ Nhờ AI trả lời một câu hỏi ngắn thì rất dễ. Nhưng giao nó l�
 
 Mở **Antigravity, Codex, Claude Code, Cursor hoặc OpenCode** rồi gửi nguyên câu này:
 
-> Kiểm tra giúp mình máy đã có Python 3.11–3.15 chưa. Tải ArborGraft từ <https://github.com/minseane/arborgraft>, giải nén vào thư mục gọn rồi xác nhận đã sẵn sàng dùng.
+> Kiểm tra giúp mình máy đã có Python 3.11–3.15 chưa. Tải gói ZIP và SHA256SUMS.txt từ <https://github.com/minseane/arborgraft/releases/latest>, đối chiếu SHA-256, giải nén vào thư mục mới rồi kiểm tra giúp mình.
 
 <details>
 <summary><strong>Muốn tự tải bằng ZIP hoặc Git?</strong></summary>
 
-Tải tệp `arborgraft-v*.zip` mới nhất tại [GitHub Releases](https://github.com/minseane/arborgraft/releases/latest), giải nén ra thư mục gọn như `arborgraft`, rồi mở thư mục đó trong trợ lý AI. Hoặc dùng Git:
+Tải tệp `arborgraft-v*-source.zip` mới nhất tại [GitHub Releases](https://github.com/minseane/arborgraft/releases/latest) cùng `SHA256SUMS.txt`. Hãy đối chiếu SHA-256 trước khi giải nén ra thư mục gọn như `arborgraft`, rồi mở thư mục đó trong trợ lý AI. Hoặc dùng Git:
 
 ```sh
 git clone https://github.com/minseane/arborgraft.git
 cd arborgraft
-python -B wb.py doctor
+python -B wb.py --json diagnose
 ```
 
 </details>
 
-Mở thư mục vừa giải nén trong trợ lý AI rồi mô tả việc bạn muốn làm bằng tiếng Việt tự nhiên.
+Mở thư mục có `wb.py` trong trợ lý AI rồi mô tả việc bạn muốn làm bằng tiếng Việt tự nhiên. Nếu ứng dụng chưa đọc hướng dẫn, nhờ AI mở [AGENTS.md](../AGENTS.md). Lệnh tắt tùy ứng dụng.
 
 ### 2. Mở mới hoặc tiếp nhận dự án với `NEW` (`/arborgraft-new` hoặc nói tự nhiên)
 
-Bạn không cần nhớ tên phân loại dự án — **AI sẽ tự chọn đúng loại hướng dẫn nghề** dựa trên sản phẩm bạn muốn làm. Chỉ cần nêu những ý bạn biết; các chi tiết dễ đổi AI tự chọn mặc định an toàn:
+Bạn không cần nhớ tên phân loại dự án — **AI chọn hướng dẫn nghề phù hợp** dựa trên sản phẩm bạn muốn làm. Chỉ cần nêu những ý bạn biết; các chi tiết dễ đổi AI tự chọn mặc định an toàn:
 
 - **Tạo dự án mới:** nêu mục tiêu/thành phẩm, mẫu dữ liệu (nếu có), giới hạn máy/định dạng và quy tắc cấm sai. Việc nhỏ rõ quyền được làm, chạy thử và giao ngay **trong 1 lượt** (không duyệt lặp 2 lần).
 - **Tiếp nhận dự án đang làm dở:** trỏ đúng thư mục, nêu quy ước/ghi chú cũ cần giữ và phần đang chạy ổn cấm phá. AI khảo sát chỉ đọc trước rồi gửi **1 khung tóm tắt ngắn dễ hiểu** chờ bạn duyệt trước khi sửa.
@@ -108,8 +108,8 @@ Thử tìm riêng hai mã đầu trong báo cáo. Công cụ vẫn có thể bá
 ## ✨ Tính năng nổi bật
 
 - **Lõi Python thuần — 0 thư viện ngoài:** Mọi kiểm tra cục bộ chạy offline, không cần Docker, không cần khóa API trả phí.
-- **Dùng trợ lý quen thuộc:** Sẵn sàng cho Antigravity, Codex, Claude Code, Cursor và OpenCode.
-- **89 kỹ năng mã nguồn mở đã kiểm:** Giấy phép thoáng (`MIT` / `Apache-2.0`), không bắt buộc cài tiện ích ngoài hay máy chủ riêng. Trợ lý tự tìm và kiểm tra khi cần.
+- **Dùng trợ lý quen thuộc:** Có thể mở thư mục bằng Antigravity, Codex, Claude Code, Cursor và OpenCode.
+- **44 kỹ năng mã nguồn mở đã kiểm:** Giấy phép thoáng (`MIT` / `Apache-2.0`), không bắt buộc cài tiện ích ngoài hay máy chủ riêng. Việc đơn giản có thể làm ngay. Khi cần chuyên môn, trợ lý tra [bản đồ kỹ năng](../skills/SKILLS_MAP.md) rồi mở đúng hướng dẫn. Việc mở trực tiếp không tự kiểm mã băm. Một số công cụ đi kèm cần phần mềm riêng.
 - **Giao tiếp dễ hiểu:** Báo kết quả thật, nói thẳng giới hạn và gom gọn câu hỏi — không ném thuật ngữ kỹ thuật khó hiểu vào chat.
 - **Nối phiên không quên việc:** Quay lại sau vài ngày và mở chat mới, trợ lý tự xem tệp thành phẩm thật trước để không làm lại phần đã xong.
 - **Sở hữu 100% thành phẩm:** Mọi thứ làm ra đều chạy độc lập, dùng riêng hay thương mại đều thoải mái, không khóa chân.
@@ -150,10 +150,10 @@ Mở rõ ràng bằng **`NEW`** (`/arborgraft-new` hoặc nói tự nhiên). Câ
 
 ## ⚠️ Lưu ý quan trọng khi dùng
 
-- **Riêng tư — lõi chạy tại máy khác ứng dụng AI:** Các kiểm tra của ArborGraft chạy hoàn toàn offline, nhưng ứng dụng AI bạn dùng có thể gửi ngữ cảnh chat lên máy chủ của nhà cung cấp. Hãy kiểm tra cài đặt riêng tư trước khi mở dữ liệu nhạy cảm.
+- **Riêng tư — lõi chạy tại máy khác ứng dụng AI:** Kiểm tra cục bộ chạy offline. Chỉ tra bản cập nhật qua mạng khi được phép. Ứng dụng AI bạn dùng có thể gửi ngữ cảnh chat lên máy chủ của nhà cung cấp. Hãy kiểm tra cài đặt riêng tư trước khi mở dữ liệu nhạy cảm.
 - **Rủi ro thật luôn hỏi trước:** Ghi đè bản gốc, xóa dữ liệu, cài gói mới, phát sinh chi phí, đổi kiến trúc lớn hay gửi dữ liệu ra ngoài đều phải dừng chờ bạn đồng ý rõ ràng.
 - **Mỗi dự án 1 phiên sửa cùng lúc:** Tránh mở hai khung chat cùng chỉnh sửa một thư mục dự án. Làm song song nhiều dự án khác nhau thì hoàn toàn thoải mái.
-- **Nâng cấp an toàn:** Cập nhật ArborGraft không bao giờ tự ghi đè dự án hay cài đặt cá nhân của bạn. Hãy sao lưu trước và xem [hướng dẫn nâng cấp](../UPGRADE.md).
+- **Nâng cấp an toàn:** Từ 2.0.0, giải nén v3 cạnh bản cũ và thử một bản sao dự án. Từ bản ZIP v3, bạn có thể xem trước thay đổi rồi mới duyệt nâng tại chỗ. Nếu dùng Git, cập nhật riêng qua Git. Hãy sao lưu trước và xem [hướng dẫn nâng cấp](../UPGRADE.md).
 - **Sở hữu 100% thành phẩm:** Công cụ và tệp làm ra thuộc hoàn toàn về bạn, dùng riêng hay thương mại đều không cần đính kèm ArborGraft.
 
 ---
@@ -163,7 +163,7 @@ Mở rõ ràng bằng **`NEW`** (`/arborgraft-new` hoặc nói tự nhiên). Câ
 <details>
 <summary><strong>Chạy trên máy thì trợ lý AI có gửi dữ liệu ra ngoài không?</strong></summary>
 
-Các kiểm tra của ArborGraft chạy hoàn toàn offline. Tuy nhiên, ứng dụng AI bạn dùng có thể gửi ngữ cảnh chat lên máy chủ của nhà cung cấp. Hãy kiểm tra cài đặt riêng tư của ứng dụng trước khi mở dữ liệu nhạy cảm.
+Kiểm tra cục bộ chạy offline. Chỉ tra bản cập nhật qua mạng khi được phép. Tuy nhiên, ứng dụng AI bạn dùng có thể gửi ngữ cảnh chat lên máy chủ của nhà cung cấp. Hãy kiểm tra cài đặt riêng tư của ứng dụng trước khi mở dữ liệu nhạy cảm.
 </details>
 
 <details>
@@ -201,15 +201,13 @@ Mở cửa sổ dòng lệnh tại thư mục chứa `wb.py`. Thêm `--json` tr�
 
 | Lệnh sau `python -B wb.py` | Công dụng |
 | :--- | :--- |
-| `doctor` | Kiểm tra Python và môi trường làm việc |
-| `doctor --check-workspaces` | Kiểm tình trạng các thư mục dự án khi cần |
-| `project list` | Liệt kê dự án đang làm (đọc được cả thư mục 1.x cũ) |
-| `project create stock-check --type software-tool` | Tạo thư mục dự án mới |
-| `route "validate tabular data"` | Chọn `data-cleaning` cho ví dụ bảng tồn kho |
-| `search "review"` | So sánh các kỹ năng có sẵn, không tự chọn bừa |
-| `load qa-funnel` | Kiểm mã băm và trả đường dẫn để mở tệp (JSON có thêm Base64) |
-| `lint --research stock-check` | Chỉ chạy khi đã có `workspaces/stock-check/research/` để dò dấu hiệu lộ dữ liệu |
-| `verify-core --portable` | Kiểm toàn bộ bộ công cụ trước khi phân phối |
+| `diagnose` | Xem phiên bản, thư mục cài và dấu hiệu nâng cấp dở dang |
+| `project list` | Tìm dự án đang làm, kể cả thư mục 1.x hợp lệ |
+| `project create stock-check --type software-tool` | Chuẩn bị dự án mới với tên chưa dùng |
+| `project state stock-check` | Đọc ghi chú hiện tại và mã băm trước khi [cập nhật](architecture.md#update-state-safely) |
+| `upgrade --zip goi.zip --check-only` | Xem trước trên bản ZIP v3. Thay `goi.zip` bằng tên gói chính thức, đặt `SHA256SUMS.txt` cạnh gói |
+| `lint --research stock-check` | Dò dấu hiệu lộ dữ liệu trong `workspaces/stock-check/research/` nếu đã có |
+| `verify --portable` | Kiểm bản phân phối trước khi chia sẻ |
 
 - **Tài liệu kỹ thuật:** [AGENTS.md](../AGENTS.md) · [Hướng dẫn sử dụng](user-guide.vi.md) · [Nhịp làm việc](execution-rhythm.md) · [Chuẩn khởi tạo NEW](new-onboarding.md) · [Triết lý thiết kế](project-profile.md) · [Antigravity Adapter](adapters/antigravity.md)
 - **Bảo trì & đóng góp:** [UPGRADE.md](../UPGRADE.md) · [CHANGELOG.md](../CHANGELOG.md) · [Hướng dẫn đóng góp](publishing/two-way-exchange-guide.vi.md) · [SECURITY.md](../SECURITY.md)
@@ -220,6 +218,6 @@ Mở cửa sổ dòng lệnh tại thư mục chứa `wb.py`. Thêm `--json` tr�
 
 ## 📄 Giấy phép & Quyền sở hữu thành phẩm
 
-ArborGraft dùng [giấy phép MIT](../LICENSE). Bộ 89 kỹ năng gồm 3 kỹ năng của xưởng và 86 kỹ năng mã nguồn mở từ 16 kho nguồn. Xem [nguồn và giấy phép từng phần](../THIRD_PARTY_LICENSES.md).
+ArborGraft dùng [giấy phép MIT](../LICENSE). Bộ 44 kỹ năng gồm 2 kỹ năng của xưởng và 42 kỹ năng mã nguồn mở từ 14 gói. Xem [nguồn và giấy phép từng phần](../THIRD_PARTY_LICENSES.md).
 
 Thành phẩm tạo bằng ArborGraft thuộc hoàn toàn về bạn — không bị ràng buộc hay cần đính kèm lõi ArborGraft khi sử dụng.

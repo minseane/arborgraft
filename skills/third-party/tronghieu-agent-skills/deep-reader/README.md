@@ -100,8 +100,8 @@ For very large works, the skill may isolate groups of chapters into separate rea
 These are optional follow-on skills, not requirements:
 
 - Use [Critical Thinking](../critical-thinking/README.md) when you want a dedicated audit of the reasoning in the source or of a decision based on the synthesis.
-- Use [Socratic Questor](../socratic-questor/README.md) when you want to turn the notes into a guided learning dialogue, oral-exam practice, or active recall.
-- Use [Data Scientist](../data-scientist/README.md) when the source includes datasets or quantitative claims that need reanalysis rather than textual evaluation alone.
+- Use Socratic Questor (upstream) when you want to turn the notes into a guided learning dialogue, oral-exam practice, or active recall.
+- Use Data Scientist (upstream) when the source includes datasets or quantitative claims that need reanalysis rather than textual evaluation alone.
 
 ## Limits
 

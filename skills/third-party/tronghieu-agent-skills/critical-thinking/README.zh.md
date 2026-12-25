@@ -86,10 +86,10 @@ npx skills add tronghieu/agent-skills --skill critical-thinking
 
 ## 有用的搭配技能
 
-- 当审查将市场规模、竞争对手事实或其他外部主张标为 `[CANNOT-ASSESS]` 时，使用 [Market Researcher](../market-researcher/README.zh.md)：先确认事实，再重新审查依赖这些事实的推理。
-- 当文档审查发现背后其实是公司级战略选择，需要多位高管视角和完整建议时，使用 [Strategy Board](../strategy-board/README.zh.md)。
-- 当提案声称“用户想要 X”时，使用 [Design Thinking](../design-thinking/README.zh.md)：本技能检验已有论证，Design Thinking 则研究用户真正需要什么。
-- 当目标变为通过引导式对话学习一个主题，而不再是检验某一具体论证时，使用 [Socratic Questor](../socratic-questor/README.zh.md)。
+- 当审查将市场规模、竞争对手事实或其他外部主张标为 `[CANNOT-ASSESS]` 时，使用 Market Researcher (upstream)：先确认事实，再重新审查依赖这些事实的推理。
+- 当文档审查发现背后其实是公司级战略选择，需要多位高管视角和完整建议时，使用 Strategy Board (upstream)。
+- 当提案声称“用户想要 X”时，使用 Design Thinking (upstream)：本技能检验已有论证，Design Thinking 则研究用户真正需要什么。
+- 当目标变为通过引导式对话学习一个主题，而不再是检验某一具体论证时，使用 Socratic Questor (upstream)。
 
 ## 限制
 

@@ -1,3 +1,5 @@
+**Adapted for ArborGraft.** These examples require an explicit, authorized model ID. Replace MODEL_ID with the identifier before use.
+
 # MCP Server Evaluation Guide
 
 ## Overview
@@ -432,7 +434,7 @@ python scripts/evaluation.py \
   -t stdio \
   -c python \
   -a my_mcp_server.py \
-  evaluation.xml
+  -m MODEL_ID evaluation.xml
 ```
 
 With environment variables:
@@ -443,7 +445,7 @@ python scripts/evaluation.py \
   -a my_mcp_server.py \
   -e API_KEY=abc123 \
   -e DEBUG=true \
-  evaluation.xml
+  -m MODEL_ID evaluation.xml
 ```
 
 ### 2. Server-Sent Events (SSE)
@@ -456,7 +458,7 @@ python scripts/evaluation.py \
   -u https://example.com/mcp \
   -H "Authorization: Bearer token123" \
   -H "X-Custom-Header: value" \
-  evaluation.xml
+  -m MODEL_ID evaluation.xml
 ```
 
 ### 3. HTTP (Streamable HTTP)
@@ -468,13 +470,13 @@ python scripts/evaluation.py \
   -t http \
   -u https://example.com/mcp \
   -H "Authorization: Bearer token123" \
-  evaluation.xml
+  -m MODEL_ID evaluation.xml
 ```
 
 ## Command-Line Options
 
 ```
-usage: evaluation.py [-h] [-t {stdio,sse,http}] [-m MODEL] [-c COMMAND]
+usage: evaluation.py [-h] [-t {stdio,sse,http}] -m MODEL [-c COMMAND]
                      [-a ARGS [ARGS ...]] [-e ENV [ENV ...]] [-u URL]
                      [-H HEADERS [HEADERS ...]] [-o OUTPUT]
                      eval_file
@@ -485,7 +487,7 @@ positional arguments:
 optional arguments:
   -h, --help            Show help message
   -t, --transport       Transport type: stdio, sse, or http (default: stdio)
-  -m, --model           Claude model to use (default: claude-3-7-sonnet-20250219)
+  -m, --model           Required authorized model identifier for the Anthropic API
   -o, --output          Output file for report (default: print to stdout)
 
 stdio options:
@@ -524,7 +526,7 @@ python scripts/evaluation.py \
   -c python \
   -a my_server.py \
   -o evaluation_report.md \
-  evaluation.xml
+  -m MODEL_ID evaluation.xml
 ```
 
 ## Complete Example Workflow
@@ -566,7 +568,7 @@ python scripts/evaluation.py \
   -a github_mcp_server.py \
   -e GITHUB_TOKEN=ghp_xxx \
   -o github_eval_report.md \
-  my_evaluation.xml
+  -m MODEL_ID my_evaluation.xml
 ```
 
 4. **Review the report** in `github_eval_report.md` to:
@@ -596,7 +598,7 @@ If many evaluations fail:
 ### Timeout Issues
 
 If tasks are timing out:
-- Use a more capable model (e.g., `claude-3-7-sonnet-20250219`)
+- If necessary, compare another authorized model on the same tasks.
 - Check if tools are returning too much data
 - Verify pagination is working correctly
 - Consider simplifying complex questions

@@ -17,9 +17,9 @@ Group unresolved choices. Do not turn the user's example into a permanent rule. 
 “Gate 2 PASS. STATE.md updated. NEEDS INPUT for negative qty.”
 
 ### Nên
-“Em đã kiểm lại bảng trên máy. Dòng 03 có mã 1, số lượng 0 đã xác nhận, nên em giữ nguyên.
+“Đã kiểm lại bảng trên máy. Dòng 03 có mã 1, số lượng 0 đã xác nhận, nên vẫn giữ nguyên.
 Dòng 04 mã 001 còn trống, đang chờ đếm. Dòng 05 ghi −3 cuốn sổ khách trả.
-Em đề xuất tách hàng trả thành một dòng riêng để khỏi trừ tồn hai lần. Kho mình tính hàng trả theo cách nào?”
+Đề xuất tách hàng trả thành một dòng riêng để khỏi trừ tồn hai lần. Kho mình tính hàng trả theo cách nào?”
 
 ### Another example
 “I checked the file on disk. The first three rows are complete, including the verified zero in row 03.

@@ -13,6 +13,8 @@ description: 'Catch an architectural or technical decision as it is being made a
   actually made, ask one question rather than draft.'
 ---
 
+Record the constraint, alternatives, tradeoff, irreversible effect and evidence that would reopen the decision. Link a superseding decision to the previous one so readers can reconstruct why the earlier choice made sense.
+
 # adr-capture
 
 Decisions get lost because writing them down is friction. This skill catches the

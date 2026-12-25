@@ -35,3 +35,5 @@ For offline operation, specify which edits persist locally, what the user sees b
 Explain how to launch the application, where data lives and how to recover work. Test the packaged artifact outside the development directory. A passing component test cannot show whether a shortcut points to the wrong binary or static assets are missing.
 
 Before distribution, review licenses, personal data in examples, default permissions and diagnostics. Arrange independent review for major storage or access changes. Deployment requires a separate decision about the destination and the exact build.
+
+Try a first visit with no saved records. Give one obvious way to start. A filtered list with no matches should offer a reset. A failed load should explain how to retry while keeping unsaved input. Follow the edited record by its full key and source through save, export and reopen. Check companion resources in the packaged build too.

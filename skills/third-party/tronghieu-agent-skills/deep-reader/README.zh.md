@@ -100,8 +100,8 @@ Deep Reader 结合了三套成熟方法：
 以下是可选的后续组合，并非必需：
 
 - 当你想专门审计原文推理，或审计基于综合报告做出的决策时，使用 [Critical Thinking](../critical-thinking/README.zh.md)。
-- 当你想把笔记转化为引导式学习对话、口试练习或主动回忆时，使用 [Socratic Questor](../socratic-questor/README.zh.md)。
-- 当资料包含需要重新分析的数据集或定量主张，而不仅是文本评价时，使用 [Data Scientist](../data-scientist/README.zh.md)。
+- 当你想把笔记转化为引导式学习对话、口试练习或主动回忆时，使用 Socratic Questor (upstream)。
+- 当资料包含需要重新分析的数据集或定量主张，而不仅是文本评价时，使用 Data Scientist (upstream)。
 
 ## 局限
 

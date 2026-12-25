@@ -34,3 +34,5 @@ Give the choice, its strongest reason, the strongest reason against it and what 
 For example, a local search may match every exact ID but miss accented names. Recommend it only for the workflows supported by that evidence. Offer a small test on names before extending the recommendation. Do not imply that accuracy on invoices covers contracts or scanned handwriting.
 
 Before sharing, inspect the selected material for secrets, local paths, private samples and restricted excerpts. A clean automated scan leaves the content review and permission decision with their owners.
+
+Match each comparison to its source, edition and sample ID. Before handoff, inspect every changed result, linked appendix and table. A missing appendix limits the claims it supports. For long analysis save the evidence once in the selected project’s staging area and link it from the summary.

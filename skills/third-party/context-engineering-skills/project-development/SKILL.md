@@ -1,13 +1,13 @@
 ---
 name: project-development
-description: "This skill should be used for project-level decisions about LLM-powered systems: whether an LLM is the right primitive for the task at hand, the shape of a multi-stage batch or agent pipeline, token and cost estimation, choosing between single-agent and multi-agent at the project level, structured output design for downstream parsing, and structuring agent-assisted iteration. Use this when the unit of work is a whole project or a multi-stage pipeline. Route individual tool design to tool-design and individual skill-loading or context-budget tactics to context-optimization."
+description: "This skill should be used for project-level decisions about LLM-powered systems: whether an LLM is the right primitive for the task at hand, the shape of a multi-stage batch or agent pipeline, token and cost estimation, choosing between single-agent and multi-agent at the project level, structured output design for downstream parsing, and structuring agent-assisted iteration. Use this when the unit of work is a whole project or a multi-stage pipeline. For measured input overhead, see context-optimization."
 ---
 
 # Project Development Methodology
 
 This skill covers the principles for identifying tasks suited to LLM processing, designing effective project architectures, and iterating rapidly using agent-assisted development. The methodology applies whether building a batch processing pipeline, a multi-agent research system, or an interactive agent application.
 
-The unit of work for this skill is the whole project or a multi-stage pipeline. Individual tool design (descriptions, schemas, error messages) belongs to `tool-design`. Per-skill activation routing belongs to the corresponding skill plus the corpus index. This skill owns the project-level questions: should you build this with an LLM at all, what shape should the pipeline take, what does it cost, how should it be iterated.
+The unit of work for this skill is the whole project or a multi-stage pipeline. Use the outcome map to select a specific skill. This skill owns the project-level questions: should you build this with an LLM at all, what shape should the pipeline take, what does it cost, how should it be iterated.
 
 ## When to Activate
 
@@ -20,12 +20,7 @@ Activate this skill when the unit of work is a whole project or pipeline:
 - Structuring agent-assisted iteration (where the agent helps build the project itself).
 - Designing structured output at the pipeline contract level (cross-stage handoff format).
 
-Do not activate this skill for adjacent work owned by other skills:
-
-- Per-tool description, schema, naming, response format, error message: `tool-design`.
-- Per-trajectory token-efficiency tactics (masking, partitioning, caching): `context-optimization`.
-- Deciding to split work across sub-agents at the agent topology level: `multi-agent-patterns`.
-- Designing the autonomous control loop (locked metrics, novelty gates, human approval boundaries): `harness-engineering`.
+Try a realistic input manually before adding orchestration. Prototype one end-to-end path and compare it with a simpler deterministic approach. Use `multi-agent-patterns` for independent tasks, `context-optimization` for measured budget problems and `agent-architecture-audit` for a failed handoff. Set the authority boundary, stopping condition and recovery path before automating repeated work.
 
 ## Core Concepts
 
@@ -168,7 +163,7 @@ Vercel's d0 case study reports improved success after reducing many specialized 
 - Safety constraints require limiting agent capabilities
 - Operations are truly complex and benefit from structured workflows
 
-See `tool-design` skill for detailed tool architecture guidance.
+Use concise names, constrained schemas and actionable error messages.
 
 ### Iteration and Refactoring
 
@@ -266,27 +261,11 @@ See [Case Studies](./references/case-studies.md) for detailed analysis.
 8. **Evaluation-less deployment**: Shipping agent pipelines without measuring output quality means regressions go undetected. Define quality metrics during development and run evaluation checks before and after every model or prompt change.
 9. **Provenance drift**: Raw inputs, intermediate outputs, and final proposals separated across ad hoc folders become impossible to audit. Keep each pipeline run in a single directory with source evidence, transformations, validation reports, and decisions.
 
-## Integration
-
-This skill owns project-shape and pipeline decisions. Adjacent decisions are owned elsewhere:
-
-- `tool-design`: the per-tool interface layer (descriptions, schemas, response formats, error messages, MCP namespacing, individual tool consolidation). If the question is "what should this specific tool look like" rather than "what should the pipeline look like," route there.
-- `multi-agent-patterns`: agent topology decisions (supervisor vs swarm vs hierarchical, handoff protocols, context isolation across agents). This skill picks single-vs-multi at the project level; the topology details belong to multi-agent-patterns.
-- `harness-engineering`: the autonomous control loop around the project (locked metrics, novelty gates, run state machine, human approval boundaries). If the question is "how do we make this run unattended for days," route there.
-- `context-fundamentals`: the conceptual frame for context constraints that inform prompt design at every stage.
-- `evaluation`: outcome measurement and quality gates for pipeline runs.
-- `context-compression`: when long-running pipeline stages produce trajectories that need summarization.
-
 ## References
 
 Internal references:
 - [Case Studies](./references/case-studies.md) - Read when: evaluating architecture tradeoffs or reviewing real-world pipeline implementations (Karpathy HN Capsule, Vercel d0, Manus patterns)
 - [Pipeline Patterns](./references/pipeline-patterns.md) - Read when: designing a new pipeline stage layout, choosing caching strategies, or debugging stage boundaries
-
-Related skills in this collection:
-- tool-design - Tool architecture and reduction patterns
-- multi-agent-patterns - When to use multi-agent architectures
-- evaluation - Output evaluation frameworks
 
 External resources:
 - Karpathy's HN Time Capsule project: https://github.com/karpathy/hn-time-capsule

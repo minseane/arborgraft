@@ -17,7 +17,7 @@ Check whether documentation still matches the code, configuration, API behavior,
 ## Core Rules
 
 - Stay read-only unless the user explicitly asks to update docs.
-- Default to a full-repository docs audit when the user does not provide a specific scope. Inventory the repo's docs surfaces (README, docs directories, examples, CLI help, API contracts, config samples) and compare them against the code they describe.
+- Work within the authorized boundary. Start from the changed command, contract or example and follow its actual consumers. Survey the whole repository only when requested.
 - Full-repo audits are breadth-first, then depth-limited. Inventory the repo, rank surfaces by risk, deep-inspect as many high-risk surfaces as the turn allows, and list the rest under **Surveyed But Not Deeply Inspected** with a pointer to run another pass on them. State the surface counts in the report header. Never present a shallow sweep as complete coverage.
 - Ground every finding in both sides of the mismatch: the code/config/source of truth and the stale or missing documentation.
 - Separate confirmed drift from inferred doc gaps.
@@ -39,7 +39,7 @@ Accept any docs-sync target, including:
 - CLI/workflows: `check command docs`, `does onboarding match the current flow`.
 - Whole repo docs hygiene when explicitly requested.
 
-If scope is unclear, infer the smallest useful boundary and state it. If no scope is stated, do not ask for one; proceed with a full-repo docs audit. Ask only when different scopes would produce materially different doc checks.
+If the boundary is unclear, use the smallest authorized slice and name what the evidence cannot cover.
 
 ## Discovery Workflow
 
@@ -54,7 +54,7 @@ If scope is unclear, infer the smallest useful boundary and state it. If no scop
    - For generated docs, locate the source file, generator command, committed output, and any docs build or codegen step before deciding where updates belong.
 
 3. Compare code and docs.
-   - Run the bundled `scripts/docs_drift.py` first when it is available. It checks only claims with a definite answer: documented `npm run` scripts and `make` targets against the ones that exist, relative Markdown links against the filesystem, and environment variable names in both directions between docs and code. The path is relative to this skill's own directory, which varies by host. Use `python` if `python3` is not on PATH.
+   - Use the optional `scripts/docs_drift.py` only if its scan and execution fit the authorized scope. It checks only claims with a definite answer: documented `npm run` scripts and `make` targets against the ones that exist, relative Markdown links against the filesystem, and environment variable names in both directions between docs and code. The path is relative to this skill's own directory, which varies by host. Use `python` if `python3` is not on PATH.
    - `python <skill-dir>/scripts/docs_drift.py --top 30`, or `--format json` to filter results yourself.
    - It flags a documented setting that is read only inside a module nothing imports, which is config that reads as working but cannot take effect. Confirm the module really is unreachable before reporting it: the check uses name matching and cannot see dynamic imports.
    - Add `--check-paths` only when you want backticked paths checked too. It is off by default because most such references are ambiguous, and on a large repo the noise buries the real findings. Read its output as leads, not findings.
@@ -154,14 +154,9 @@ When the user asks to update docs:
 - Run docs build, link check, example typecheck, or focused verification when available.
 - Final response should map findings to updated files and list checks run.
 
-## Related Skills
+## Trace a change in reverse
 
-This skill is one of seven review skills that share a single report contract:
-every finding carries a `P0`-`P3` severity and a `path:line` you can open.
-`test-gap-audit` is the other one in this repository. The remaining five cover
-launch readiness, security, repo structure, improvement ideas, and pull
-request communication, at https://github.com/specialone0007/review-skills.
-
+If this source changed again, which index, command, version, translation, generated guide, release example or screenshot would become wrong? Run the concrete example within scope and compare its result with what a new reader would expect. Identify the source to correct and distinguish a broken link from a technically valid link to stale guidance.
 ## Agent Portability Notes
 
 - Use available shell, search, git, browser, GitHub, docs, or MCP tools as appropriate.

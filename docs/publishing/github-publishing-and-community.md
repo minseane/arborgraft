@@ -1,6 +1,6 @@
 # GitHub Publishing, Releases & Two-Way Exchange Playbook
 
-> Practical maintainer and contributor workflow for **ArborGraft** *(formerly `APWU`)* projects shipped on GitHub — covering repo settings, Human-First presentation, SemVer ZIP releases, and **bidirectional `main <-> Users` synchronization**.
+> Practical maintainer and contributor workflow for **ArborGraft** projects shipped on GitHub — covering repo settings, Human-First presentation, SemVer ZIP releases, and **bidirectional `main <-> Users` synchronization**.
 
 ---
 
@@ -16,59 +16,37 @@ Before announcing a public repository or cutting a release:
    - **3-Second Above-the-Fold Clarity:** Every GitHub repo front page must communicate *what it solves*, *how it works visually*, and *engineering polish* within 3 seconds without scrolling or zooming (clean centered header, restrained badges, high-contrast hero visual, and concrete terminal/UI proof — never a wall of text).
    - **Bespoke 0-Bloat Hero Visuals & Light/Dark Parity:** Prefer lightweight pure-XML `.svg` architecture diagrams (`0` embedded bitmaps, `0` external fonts, safe system font stacks, semantic color coding, spacious layout readable at GitHub's `~880px` column width) — or crisp real UI screenshots/GIFs for GUI apps — over wide horizontal `mermaid` diagrams that GitHub shrinks and covers with pan/zoom buttons. Always support both GitHub Light & Dark themes via `<picture>` (`prefers-color-scheme: dark/light`) paired with internal SVG `@media (prefers-color-scheme: dark)`.
    - **Scannable Rhythm & Restraint:** Use generous whitespace, scannable comparison tables, concrete `Before -> After` or real workspace/output showcases, consistent visual hierarchy, and restrained iconography.
-   - **Mandatory Live-Width Visual Verification (`W4` Gate):** Never ship hero SVGs or screenshots blind from code — render at GitHub reading width (`~880px`) on BOTH Light (`#FFFFFF`) and Dark (`#0D1117`) backgrounds and visually inspect for text overflow, clipped diacritics (`EN`/`VI`/i18n), overlapping labels, and contrast before pushing or tagging.
-5. **Clean Branch & Ignore Rules:** Protect `main`, require green CI checks before merge, and ensure local workspaces (`workspaces/`) and machine overrides (`config/*.local.json`, `skills/local_catalog/`) stay git-ignored.
+   - **Mandatory Live-Width Visual Verification:** Never ship hero SVGs or screenshots blind from code — render at GitHub reading width (`~880px`) on BOTH Light (`#FFFFFF`) and Dark (`#0D1117`) backgrounds and visually inspect for text overflow, clipped diacritics (`EN`/`VI`/i18n), overlapping labels, and contrast before pushing or tagging.
+5. **Clean Branch & Ignore Rules:** Protect `main`, honor configured checks before merge, and ensure local workspaces (`workspaces/`) and machine overrides (`config/*.local.json`, `skills/local_catalog/`) stay git-ignored.
 
 ---
 
 ## 2. Releases, SemVer Tags, Clean ZIPs & SHA-256
 
-Follow **Epoch-Locked Pragmatic SemVer** (`vX.Y.Z`) to prevent version inflation on fast-iterating repos:
-- **Default (`95%` of upgrades) -> Bump `Z` (`PATCH`: `v1.4.0 -> v1.4.1 -> v1.4.2`):** Use `Z` for all backwards-compatible upgrades (bugfixes, security hardening, UX/docs refreshes, Python version support, preset mixins, and additive non-breaking CLI helpers); batch local commits into one verified GitHub tag rather than tagging every turn.
-- **Rare (`Y` `MINOR`: `v1.5.0`):** Reserve for intentional architectural era/generation shifts.
-- **Strict (`X` `MAJOR`: `v2.0.0`):** Bump ONLY on breaking workspace/schema changes requiring user migration.
-1. **Pre-Release Verification Gate:**
-   - Bump `pyproject.toml` version and add a dated section in `CHANGELOG.md` without removing earlier release entries.
-   - Confirm docs match CLI/presets (`docs-sync-audit`) and run full portable clean-env checks:
-     ```bash
-     python -B wb.py --json verify-core --portable
-     ```
-2. **Push Commit & Create Annotated SemVer Tag:**
-   ```bash
-   git tag -a vX.Y.Z -m "Release vX.Y.Z"
-   git push origin main --follow-tags
-   ```
-3. **Generate Clean Deterministic Release ZIP + SHA-256:**
-   Never zip `.git/`, `__pycache__/`, `workspaces/`, `*.local.json`, or raw temporary directories. Build from `git archive` (or allowlisted filtered copy):
-   ```bash
-   git archive --format=zip --prefix=arborgraft-vX.Y.Z/ -o arborgraft-vX.Y.Z.zip vX.Y.Z
-   ```
-   Compute and record the archive SHA-256 (`sha256sum` / `Get-FileHash -Algorithm SHA256`), then attach both the `.zip` and `.sha256` to the GitHub Release (`gh release create vX.Y.Z arborgraft-vX.Y.Z.zip ...`, or let `.github/workflows/release.yml` publish them automatically on tag push) with plain `BEFORE -> AFTER` release notes.
+Use a patch for compatible fixes, a minor version for compatible new capability and a major version for a breaking contract such as removed CLI commands. Group related edits into a tested release. Preserve earlier changelog entries.
 
----
+1. Check the approved public commit. Confirm `pyproject.toml`, `CHANGELOG.md` and `RELEASE_MANIFEST.json` agree. Compare the actual exported files with the intended contents, including the EN and VI guides. Run `python -B wb.py --json verify --portable`. Review skipped checks, unresolved risks and the independent review.
+2. Obtain explicit authority for the exact commit and release. Push only the approved revision and its single `vX.Y.Z` tag. Confirm that the tag resolves to that commit. The tag push triggers **one publisher**, `.github/workflows/release.yml`. The owner may authorize immediate publication while platform CI runs in the background. Report pending jobs honestly without polling.
+3. The workflow checks version agreement, verifies the source, packages `arborgraft-vX.Y.Z-source.zip` with `SHA256SUMS.txt`, scans the archive and exercises `--version` and `diagnose` on a clean extraction. Exclude Git data, workspaces, settings, temporary files and private evidence. Compare existing assets and stop if the tag already has a release. Never replace a published asset.
+4. Compare the published bytes with the intended release. On Windows use `Get-FileHash -Algorithm SHA256` with the filename. Explain what changed, practical limitations and the upgrade route. A manual fallback requires a confirmed Actions outage and separate authorization. Ensure no queued publisher can race the fallback and repeat the same checks.
 
-## 3. Two-Way Maintainer <-> User Exchange (`main <-> Users`)
+## 3. Exchange improvements with users
 
-ArborGraft *(formerly `APWU`)* is designed so upstream improvements flow smoothly **down to users** without clobbering their work, while real fixes and presets flow **back upstream**.
+### 3.1 Updating safely
 
-### 3.1 Downstream: Upstream `main` -> Users (Update Notice + Non-Destructive Upgrades)
-1. **Opt-In Update Check & AI Notice (`0` Silent Network Calls):** Run `python -B wb.py --json doctor --check-update` (or ask your AI assistant *"Check for ArborGraft updates"*). ArborGraft checks `https://api.github.com/repos/<owner>/<repo>/releases/latest` read-only, detects `git_clone` vs `zip_extract`, tells you calmly if a newer SemVer release exists, and **never** auto-overwrites local files (`"auto_applied": false`).
-2. **Isolated User State:** Personal projects live under git-ignored `workspaces/<id>/`; machine runtime policies, UI preferences, tool snapshots, and custom leak rules stay in `config/*.local.json` and optional `config/private_leak_rules.json`; external synced skills stay in `skills/local_catalog/`.
-3. **Option A — Git Clone Upgrade:** Run `git checkout main && git pull --ff-only origin main` (never pull `origin main` while checked out on a feature branch), then run `python -B wb.py --json doctor` and `python -B wb.py --json verify-core --portable`.
-4. For a ZIP upgrade verify the checksum and extract to a fresh sibling directory. Back up and compare local work and settings before copying authorized items. Run `doctor` and `verify-core --portable` there before switching.
-5. Review changes to shared guides against existing local decisions before adopting them.
+Use [the upgrade guide](../../UPGRADE.md). From v2, test a representative project copy in a separate v3 installation. A v3 release ZIP can preview the next update with `python -B wb.py --json upgrade --latest --check-only` when authorized to download it. Use the official ZIP and matching checksum offline if preferred. No automatic updates or silent network calls. Git changes require a separate decision. Compare shared guidance with decisions still in force in each project.
 
 ### 3.2 Upstream: Users -> Maintainer (`CSE` -> Issues / PRs)
 1. Capture a real example and its practical consequence. Keep private material out of public issues.
-2. **Two-Way Community Intake:** Use `.github/ISSUE_TEMPLATE/` (`bug_report.md`, `feature_or_preset.md`) and `.github/pull_request_template.md` with exact reproduction steps, anonymized logs, and `python -B wb.py --json doctor` output (never include secrets or personal home paths).
+2. **Two-Way Community Intake:** Use `.github/ISSUE_TEMPLATE/` (`bug_report.md`, `feature_or_preset.md`) and `.github/pull_request_template.md` with exact reproduction steps, anonymized logs, and `python -B wb.py --json diagnose` output (never include secrets or personal home paths).
 3. **PR Acceptance Bar:**
    - Pure Python `3.11–3.15` standard library (`dependencies = []`) for engine changes.
-   - `>= 1` concrete regression test + clean `python -B wb.py --json verify-core --portable` pass.
-   - Any vendored skills carry verified permissive compatible licenses (`MIT`, `Apache-2.0`, or `BSD`) with `0` mandatory `mcp:*` dependencies (**Zero-Orphan MCP-Skill Rule**), rebuilt via `build-registry`.
+   - `>= 1` concrete regression test on the branch. After re-export, require a clean `python -B wb.py --json verify --portable` pass.
+   - Any vendored skills carry verified permissive compatible licenses (`MIT`, `Apache-2.0`, or `BSD`) with `0` mandatory `mcp:*` dependencies (**Zero-Orphan MCP-Skill Rule**), listed in `skills/SKILLS_MAP.md`.
 
 ---
 
 ## 4. Dual-Track Repository Boundary (Maintainer Internal vs Public OSS)
 
-- Maintain **one clean outward direction** from a private maintainer workspace to the Public OSS repository using an allowlisted exporter (`0` private project data, `0` house-only model/effort bans; Public `config/runtime_profiles.json` ships neutral `[]` / `{}`).
+- Maintain **one clean outward direction** from a private maintainer workspace to the Public OSS repository using an allowlisted exporter (`0` private project data, no private settings, local catalogs or internal routing policies).
 - Promote community PRs or field lessons back upstream **selectively** only when generally reusable (`>= 2` project families, zero bloat, verified tests). For Vietnamese instructions, see [two-way-exchange-guide.vi.md](two-way-exchange-guide.vi.md).

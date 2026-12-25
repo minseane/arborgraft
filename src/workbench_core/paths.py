@@ -35,14 +35,17 @@ def _unique_object(pairs):
 
 def strict_json_loads(text):
     """Parse JSON while rejecting duplicate object keys at any nesting level."""
-    return json.loads(text, object_pairs_hook=_unique_object)
+    def invalid(value):
+        raise ValueError("Non-finite JSON number: " + value)
+    return json.loads(text, object_pairs_hook=_unique_object, parse_constant=invalid)
 
 
 def is_junction(path):
     """Return True if path is a Windows directory junction (Python 3.11+ compatible)."""
     candidate = Path(path)
-    if hasattr(candidate, "is_junction"):
-        return candidate.is_junction()
+    check = getattr(candidate, "is_junction", None)
+    if check:
+        return check()
     if os.name == "nt":
         try:
             info = candidate.lstat()
@@ -311,68 +314,6 @@ def atomic_replace_with_retry(src, dst, *, replace_fn=None, retries=4, delay_s=0
             raise
 
 
-def _has_library_dirs(path):
-    return (path / "02_SKILL_LIBRARY/local_catalog").is_dir() and (path / "02_SKILL_LIBRARY/source_archives").is_dir()
-
-
-def _is_clean_dir(path):
-    return (
-        path.is_absolute()
-        and path.is_dir()
-        and not any(part.is_symlink() or is_junction(part) for part in (path, *path.parents))
-    )
-
-
-def resolve_library_root(root):
-    """Resolve immutable skill library root, falling back via git common dir for worktrees."""
-    root_path = Path(root).resolve(strict=True)
-    if _has_library_dirs(root_path):
-        return root_path
-
-    env_var_name = None
-    env_root = None
-    for candidate_var in ("WORKBENCH_LIBRARY_ROOT", "ARBORGRAFT_LIBRARY_ROOT"):
-        val = os.environ.get(candidate_var)
-        if val:
-            env_var_name = candidate_var
-            env_root = val
-            break
-    if env_root:
-        candidate = Path(env_root)
-        if not _is_clean_dir(candidate):
-            raise ValueError(f"invalid {env_var_name}: {env_root!r} (must be an existing absolute non-symlink directory)")
-        resolved = candidate.resolve(strict=True)
-        if not _has_library_dirs(resolved):
-            raise ValueError(
-                f"invalid {env_var_name}: {env_root!r} "
-                "(missing 02_SKILL_LIBRARY/local_catalog or 02_SKILL_LIBRARY/source_archives)"
-            )
-        return resolved
-
-    try:
-        proc = subprocess.run(
-            ["git", "-C", str(root_path), "rev-parse", "--path-format=absolute", "--git-common-dir"],
-            shell=False,
-            stdin=subprocess.DEVNULL,
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            timeout=5,
-            check=False,
-        )
-    except (OSError, subprocess.SubprocessError):
-        return root_path
-
-    if proc.returncode == 0 and proc.stdout.strip():
-        common_dir = Path(proc.stdout.strip())
-        if common_dir.is_dir():
-            candidate = common_dir.resolve(strict=True).parent
-            if _is_clean_dir(candidate) and _has_library_dirs(candidate):
-                return candidate
-    return root_path
-
-
 SENSITIVE = re.compile(
     r"(?i)(?:(?:api[-_]?key|secret(?:[-_]?key)?|password|access[-_]?token|private[-_]?key)[\"']?\s*[:=]\s*\S+|"
     r"\bbearer\s+(?:(?=[A-Za-z0-9._\-+/=]*[0-9._\-+/=])[A-Za-z0-9._\-+/=]{8,}|[A-Za-z0-9._\-+/=]{16,})|"
@@ -457,3 +398,54 @@ def _lock(stream, *, shared=False, path=None):
             yield
         finally:
             fcntl.flock(stream, fcntl.LOCK_UN)
+
+
+def atomic_write_bytes(root, path, data, *, expected=None):
+    """Create exclusively or replace a known version under the caller's lock."""
+    import tempfile
+    path = str(path)
+    dst = safe_path(root, path)
+    checksum = digest(data)
+    with tempfile.NamedTemporaryFile(dir=dst.parent, delete=False) as stream:
+        tmp = Path(stream.name)
+        try:
+            stream.write(data)
+            stream.flush()
+            os.fsync(stream.fileno())
+        except BaseException:
+            stream.close()
+            tmp.unlink(missing_ok=True)
+            raise
+    try:
+        stable_read(root, tmp.relative_to(Path(root).resolve()).as_posix(), checksum)
+        if safe_path(root, path) != dst:
+            raise ValueError("Target moved. Inspect it before retrying.")
+        if expected is None:
+            if os.name == "nt":
+                atomic_replace_with_retry(tmp, dst, replace_fn=os.rename)
+            else:
+                os.link(tmp, dst)
+                tmp.unlink()
+        else:
+            stable_read(root, path, expected)
+            atomic_replace_with_retry(tmp, dst)
+        if os.name == "posix":
+            fd = os.open(dst.parent, os.O_RDONLY)
+            try:
+                os.fsync(fd)
+            finally:
+                os.close(fd)
+        return stable_read(root, path, checksum)[1]
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def run_python(root, *args, timeout=60):
+    """Run a local Python entry point without shell lookup or inherited imports."""
+    import sys
+    env = {k: os.environ[k] for k in ("SYSTEMROOT", "WINDIR", "TEMP", "TMP", "TMPDIR", "PYTHONWARNINGS")
+           if k in os.environ}
+    env.update(PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1", GIT_TERMINAL_PROMPT="0")
+    return subprocess.run([sys.executable, "-B", *args], cwd=root, env=env,
+                          stdin=subprocess.DEVNULL, timeout=timeout, capture_output=True,
+                          text=True, encoding="utf-8", errors="replace")

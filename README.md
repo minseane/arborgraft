@@ -8,12 +8,12 @@
 
 **Turn your AI coding assistant into a reliable local project workbench — plain language, real file checks, and zero lock-in.**
 
-*Open-source · Local-first · Pure Python standard library (zero extra packages) · Works in Antigravity, Codex, Claude Code, Cursor & OpenCode.*
+*Open-source · Local-first · Pure Python standard library (zero extra packages) · Use with Antigravity, Codex, Claude Code, Cursor & OpenCode.*
 
 [![CI](https://img.shields.io/github/actions/workflow/status/minseane/arborgraft/ci.yml?style=flat-square&label=CI)](https://github.com/minseane/arborgraft/actions/workflows/ci.yml)
 ![Python 3.11–3.15](https://img.shields.io/badge/Python-3.11%E2%80%933.15%20stdlib-0F7652?style=flat-square&logo=python&logoColor=white)
 ![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-15803D?style=flat-square)
-![Bundled Skills: 89](https://img.shields.io/badge/Verified%20Skills-89%20OSS-0F766E?style=flat-square)
+![Bundled Skills: 44](https://img.shields.io/badge/Verified%20Skills-44%20OSS-0F766E?style=flat-square)
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
 
 [Why ArborGraft](#-why-arborgraft) · [Before & After](#-before--after--what-changes-immediately) · [Quick Start](#-quick-start-in-60-seconds) · [Features](#-key-features) · [How It Works](#-how-arborgraft-works) · [Important Notes](#-important-notes--safety-boundaries) · [FAQ](#-faq) · [Guide (PDF EN)](docs/QUICK_START_EN.pdf) · [PDF VI](docs/QUICK_START_VI.pdf) · [Tiếng Việt](docs/readme.vi.md)
@@ -54,22 +54,22 @@ Asking an AI assistant to answer a quick question is easy. Getting it to build a
 
 Open **Antigravity, Codex, Claude Code, Cursor, or OpenCode** and paste this message:
 
-> Check if my computer has Python 3.11–3.15. Download ArborGraft from <https://github.com/minseane/arborgraft>, unzip it into a clean folder, and confirm it is ready to use.
+> Check if my computer has Python 3.11–3.15. Download the ZIP and SHA256SUMS.txt from <https://github.com/minseane/arborgraft/releases/latest>, verify SHA-256, extract into a clean folder and check the installation.
 
 <details>
 <summary><strong>Prefer downloading by ZIP or Git yourself?</strong></summary>
 
-Download the latest `arborgraft-v*.zip` from [GitHub Releases](https://github.com/minseane/arborgraft/releases/latest), extract it to a short folder like `arborgraft`, and open that folder in your AI assistant. Or clone with Git:
+Download the latest `arborgraft-v*-source.zip` from [GitHub Releases](https://github.com/minseane/arborgraft/releases/latest) along with `SHA256SUMS.txt`. Verify SHA-256 before extracting it to a short folder like `arborgraft`, and open that folder in your AI assistant. Or clone with Git:
 
 ```sh
 git clone https://github.com/minseane/arborgraft.git
 cd arborgraft
-python -B wb.py doctor
+python -B wb.py --json diagnose
 ```
 
 </details>
 
-Open the unzipped folder in your AI assistant and describe what you want in plain language.
+Open the folder containing `wb.py` in your AI assistant and describe what you want in plain language. If needed, ask it to read [AGENTS.md](AGENTS.md). Shortcut availability varies by host.
 
 ### 2. Start or take over a project with `NEW` (`/arborgraft-new` or plain chat)
 
@@ -108,8 +108,8 @@ If a script merges the first two rows, a “successful” run still hides a stoc
 ## ✨ Key Features
 
 - **100% pure Python core — zero extra packages:** Local checks run offline without Docker, paid APIs, or extra Python libraries.
-- **Works with the AI editor you already love:** Ready-to-use support for Antigravity, Codex, Claude Code, Cursor, and OpenCode.
-- **89 verified open-source skills included:** Permissive licenses (`MIT` / `Apache-2.0`), zero mandatory plugins or external servers. Your assistant finds and checks the right guide automatically when needed.
+- **Works with the AI editor you already love:** Open the folder in Antigravity, Codex, Claude Code, Cursor, and OpenCode.
+- **44 verified open-source skills included:** Permissive licenses (`MIT` / `Apache-2.0`), zero mandatory plugins or external servers. Your assistant can skip guides for simple tasks or use the [skill map](skills/SKILLS_MAP.md) to read a specialist guide directly. Direct reads do not verify hashes. Some optional scripts have additional requirements.
 - **Plain-language updates:** Clear results, real limits, and grouped questions — no confusing technical codes dumped in chat.
 - **Clean resume across chats:** Come back days later, open a fresh chat, and your assistant checks actual saved files first so finished work is never redone.
 - **100% output ownership:** Everything built for you runs independently — ship privately or commercially with zero lock-in.
@@ -150,10 +150,10 @@ Start clearly with **`NEW`** (`/arborgraft-new` or plain chat). Questions stay i
 
 ## ⚠️ Important Notes & Safety Boundaries
 
-- **Privacy — local engine vs cloud AI:** ArborGraft’s own checks run 100% offline on your computer, but your AI editor may send chat context to its cloud provider. Review your editor’s privacy settings before opening confidential files.
+- **Privacy — local engine vs cloud AI:** Local checks run offline. Online update checks require permission. Your AI editor may send chat context to its cloud provider. Review your editor’s privacy settings before opening confidential files.
 - **Real risks always ask first:** Overwriting originals, deleting data, installing packages, spending money, major redesigns, or sending anything outside always pauses for explicit permission.
 - **One active edit per project:** Avoid running two chats that edit the exact same project folder at the same time. Working on separate projects in parallel is completely fine.
-- **Safe upgrades:** Updating ArborGraft never silently overwrites your existing projects or personal settings. Back up important work first and see the [upgrade guide](UPGRADE.md).
+- **Safe upgrades:** From 2.0.0, keep the old installation and test a project copy in a fresh v3 folder alongside it. From a v3 release ZIP, preview in-place changes before approval. Git checkouts use Git separately. Back up important work first and see the [upgrade guide](UPGRADE.md).
 - **100% output ownership:** Finished tools and files belong completely to you — private or commercial, with no ArborGraft runtime needed.
 
 ---
@@ -163,7 +163,7 @@ Start clearly with **`NEW`** (`/arborgraft-new` or plain chat). Questions stay i
 <details>
 <summary><strong>Does running locally mean my AI assistant stays offline?</strong></summary>
 
-No. ArborGraft’s local checks run 100% offline, but your AI editor may send chat context to its cloud provider. Check your editor’s privacy settings before opening confidential files.
+No. Local checks run offline. Online update checks require permission. Your AI editor may send chat context to its cloud provider. Check your editor’s privacy settings before opening confidential files.
 </details>
 
 <details>
@@ -201,15 +201,13 @@ Run these commands from the folder containing `wb.py`. Put `--json` before a com
 
 | Command after `python -B wb.py` | Purpose |
 | :--- | :--- |
-| `doctor` | Diagnose Python and local workbench health |
-| `doctor --check-workspaces` | Inspect active workspaces when needed |
-| `project list` | Find active projects (including legacy 1.x folders) |
-| `project create stock-check --type software-tool` | Create a new workspace with starter files |
-| `route "validate tabular data"` | Select `data-cleaning` for the stock table example |
-| `search "review"` | Compare matching skills without auto-selecting one |
-| `load qa-funnel` | Verify the hash and show the file path (JSON adds Base64 bytes) |
-| `lint --research stock-check` | Scan for leaks **only if** `workspaces/stock-check/research/` already exists |
-| `verify-core --portable` | Run the full portable check before distributing changes |
+| `diagnose` | Inspect the installation, version and any pending upgrade |
+| `project list` | Find active projects including valid 1.x folders |
+| `project create stock-check --type software-tool` | Create a fresh workspace with starter files |
+| `project state stock-check` | Read the current note and digest before a [guarded update](docs/architecture.md#update-state-safely) |
+| `upgrade --zip package.zip --check-only` | Preview on a v3 ZIP installation. Substitute the official filename and keep `SHA256SUMS.txt` alongside it |
+| `lint --research stock-check` | Scan `workspaces/stock-check/research/` for leaks if it exists |
+| `verify --portable` | Check the distribution before sharing changes |
 
 - **Technical documentation:** [AGENTS.md](AGENTS.md) · [User Guide](docs/user-guide.md) · [Working Rhythm](docs/execution-rhythm.md) · [Onboarding Spec](docs/new-onboarding.md) · [Project Profile](docs/project-profile.md) · [Antigravity Adapter](docs/adapters/antigravity.md)
 - **Maintenance & contributing:** [UPGRADE.md](UPGRADE.md) · [CHANGELOG.md](CHANGELOG.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [Extension Guide](docs/extension-guide.md) · [SECURITY.md](SECURITY.md)
@@ -220,6 +218,6 @@ Run these commands from the folder containing `wb.py`. Put `--json` before a com
 
 ## 📄 License & Output Ownership
 
-ArborGraft is released under the [MIT License](LICENSE). The bundle includes 3 workbench skills and 86 third-party open-source skills from 16 upstream repositories. See [Third-party credits and licenses](THIRD_PARTY_LICENSES.md).
+ArborGraft is released under the [MIT License](LICENSE). The bundle includes 2 workbench skills and 42 third-party open-source skills from 14 packs. See [Third-party credits and licenses](THIRD_PARTY_LICENSES.md).
 
 Outputs built with ArborGraft belong solely to you — with no ArborGraft runtime dependency or lock-in.

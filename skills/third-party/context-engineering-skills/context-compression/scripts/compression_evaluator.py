@@ -338,7 +338,7 @@ class CompressionEvaluator:
     probe, then call get_summary() to retrieve aggregated results.
     """
 
-    def __init__(self, model: str = "gpt-5.2") -> None:
+    def __init__(self, model: str = "offline-example") -> None:
         self.model = model
         self.results: List[EvaluationResult] = []
 
@@ -467,7 +467,7 @@ class CompressionEvaluator:
 
         ```python
         result = openai.chat.completions.create(
-            model="gpt-5.2",
+            model=self.model,
             messages=[
                 {"role": "system", "content": JUDGE_SYSTEM_PROMPT},
                 {"role": "user", "content": self._format_judge_input(criterion, probe, response, context)}

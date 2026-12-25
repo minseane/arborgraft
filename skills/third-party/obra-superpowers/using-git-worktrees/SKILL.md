@@ -4,7 +4,7 @@ description: Use when starting feature work that needs isolation from current wo
   or before executing implementation plans - ensures an isolated workspace exists
   via native tools or git worktree fallback
 ---
-**Phạm vi chạy.** Hướng dẫn trong Skill dùng sau khi người dùng cho phép đúng thao tác. Chỉ đọc thư mục dự án được chỉ định. Thao tác có ghi dùng bản mới ở thư mục làm việc được duyệt. Xin xác nhận riêng trước khi truy cập bản ghi phiên cục bộ, gửi dữ liệu ra ngoài, bật hook hoặc chạy tác vụ phá hủy.
+Use an approved location and branch. Confirm authority for installs, commits and cleanup separately.
 
 
 # Using Git Worktrees
@@ -15,7 +15,6 @@ Ensure work happens in an isolated workspace. Prefer your platform's native work
 
 **Core principle:** Detect existing isolation first. Then use native tools. Then fall back to git. Never fight the harness.
 
-**Announce at start:** "I'm using the using-git-worktrees skill to set up an isolated workspace."
 
 ## Step 0: Detect Existing Isolation
 
@@ -87,7 +86,7 @@ Follow this priority order. Explicit user preference always beats observed files
 git check-ignore -q .worktrees 2>/dev/null || git check-ignore -q worktrees 2>/dev/null
 ```
 
-**If NOT ignored:** Add to .gitignore, commit the change, then proceed.
+**If visible to Git**, select an approved external location or propose an ignore rule to the owner.
 
 **Why critical:** Prevents accidentally committing worktree contents to repository.
 
@@ -101,11 +100,11 @@ git worktree add "$path" -b "$BRANCH_NAME"
 cd "$path"
 ```
 
-**Sandbox fallback:** If `git worktree add` fails with a permission error (sandbox denial), tell the user the sandbox blocked worktree creation and you're working in the current directory instead. Then run setup and baseline tests in place.
+**Sandbox denial** leaves isolation unconfirmed. Stop the affected setup, report the limitation and request an appropriate workspace before writing.
 
 ## Step 2: Project Setup
 
-Auto-detect and run appropriate setup:
+Identify the required tools. The following examples require a trusted source, installation authority and any required network access. Skip installation when the environment is ready.
 
 ```bash
 # Node.js
@@ -155,8 +154,8 @@ Ready to implement <feature-name>
 | `worktrees/` exists | Use it (verify ignored) |
 | Both exist | Use `.worktrees/` |
 | Neither exists | Check instruction file, then default `.worktrees/` |
-| Directory not ignored | Add to .gitignore + commit |
-| Permission error on create | Sandbox fallback, work in place |
+| Directory not ignored | Choose an authorized location or propose an ignore rule |
+| Permission error on create | Report the loss of isolation and stop setup |
 | Tests fail during baseline | Report failures + ask |
 | No package.json/Cargo.toml | Skip dependency install |
 

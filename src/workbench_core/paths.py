@@ -7,6 +7,7 @@ rather than an OS-kernel sandbox.
 import errno
 from contextlib import contextmanager
 import hashlib
+from itertools import chain
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -58,13 +59,20 @@ def is_junction(path):
 _DRIVE_TRANSIENT_DIRS = (".tmp.driveupload", ".tmp.drivedownload")
 
 
+def _publication_prefix(path):
+    # Bind scratch names to one destination, including names near NAME_MAX.
+    return ".wb-" + hashlib.sha256(os.fsencode(path.name)).hexdigest()[:24] + "-"
+
+
 def _known_temporary_alias(path):
     """Read-only check for reserved atomic-publication and Google Drive Desktop transient aliases."""
     candidates = [path.with_name(path.name + suffix) for suffix in _TEMP_ALIAS_SUFFIXES]
     for suffix in _TEMP_ALIAS_SUFFIXES:
         if path.name.endswith(suffix) and len(path.name) > len(suffix):
             candidates.append(path.with_name(path.name[:-len(suffix)]))
-    for alias in candidates:
+    # A crash after POSIX link() can leave the same inode under its staging name.
+    staged = path.parent.glob(_publication_prefix(path) + "*.tmp")
+    for alias in chain(candidates, staged):
         try:
             info = alias.lstat()
         except FileNotFoundError:
@@ -406,7 +414,7 @@ def atomic_write_bytes(root, path, data, *, expected=None):
     path = str(path)
     dst = safe_path(root, path)
     checksum = digest(data)
-    with tempfile.NamedTemporaryFile(dir=dst.parent, delete=False) as stream:
+    with tempfile.NamedTemporaryFile(dir=dst.parent, prefix=_publication_prefix(dst), suffix=".tmp", delete=False) as stream:
         tmp = Path(stream.name)
         try:
             stream.write(data)
@@ -427,8 +435,10 @@ def atomic_write_bytes(root, path, data, *, expected=None):
                 os.link(tmp, dst)
                 tmp.unlink()
         else:
-            stable_read(root, path, expected)
-            atomic_replace_with_retry(tmp, dst)
+            def replace_current(source, target):
+                stable_read(root, path, expected)  # Recheck after each sharing violation.
+                os.replace(source, target)
+            atomic_replace_with_retry(tmp, dst, replace_fn=replace_current)
         if os.name == "posix":
             fd = os.open(dst.parent, os.O_RDONLY)
             try:

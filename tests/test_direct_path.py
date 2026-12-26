@@ -21,6 +21,24 @@ class DirectPath(unittest.TestCase):
         self.dir = self.root / "workspaces"
         self.dir.mkdir(parents=True)
 
+    def test_edit_during_windows_retry(self):
+        dst = self.root / "a"
+        dst.write_bytes(b"base")
+        replace = os.replace
+
+        def busy(src, target):
+            if dst.read_bytes() == b"base":
+                dst.write_bytes(b"owner")
+                raise PermissionError("sharing violation")
+            replace(src, target)
+
+        retry = paths.atomic_replace_with_retry
+        with patch.object(os, "replace", busy), patch.object(
+                paths, "atomic_replace_with_retry", lambda *a, **kw: retry(*a, **kw, os_name="nt", delay_s=0)):
+            with self.assertRaisesRegex(ValueError, "hash mismatch"):
+                paths.atomic_write_bytes(self.root, "a", b"new", expected=paths.digest(b"base"))
+        self.assertEqual(dst.read_bytes(), b"owner")
+
     def test_only_requested_workspace(self):
         for kind in projects.PROJECT_TYPES:
             created = projects.create_project(self.root, kind, kind)

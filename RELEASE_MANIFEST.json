@@ -1005,8 +1005,8 @@
       "size": 10125
     },
     "src/workbench_core/paths.py": {
-      "sha256": "df97a5996de3bfef8e64cb19c1476df0a13bc64e9c44bdb7182c4bbbd47a9dc6",
-      "size": 17763
+      "sha256": "20c316786ac3014ca6fb0d514b637fa9abfe3650a862d4a9c6a988cd8069bc16",
+      "size": 18359
     },
     "src/workbench_core/projects.py": {
       "sha256": "8a0057febda610afb4e212f03d720f3ff07cb14ff25c48fcfdb4b9e486c84956",
@@ -1025,8 +1025,8 @@
       "size": 14983
     },
     "tests/test_direct_path.py": {
-      "sha256": "5c827637d043797ee40ea09effebf68e3922e897531ceba6cb0ff0c5f089cce0",
-      "size": 9318
+      "sha256": "ae668172e615513bc12382972838b2e5e05b4af0df534d0ee5c642140c0f50e9",
+      "size": 10110
     },
     "tests/test_distribution.py": {
       "sha256": "8a57f2e4deaf65f7a7992e0f439261aa874eaccb5cac2602f41f6be2477a9178",
@@ -1037,15 +1037,15 @@
       "size": 1042
     },
     "tests/test_upgrade.py": {
-      "sha256": "a9fb2d03a07eda9a1281fb70c9298b49fce57776ced3d23ce1fa190fd77bc78e",
-      "size": 12392
+      "sha256": "3e0f3e286d456a4ffe3ea37bbaa2a3ef45d35cfc8ccb27a088b1d3dd296a4412",
+      "size": 13296
     },
     "tools/package_release.py": {
       "sha256": "b46ad2869964a335796606a57695e8bc0c11d304ab687a04472e9ed6866941a7",
       "size": 2424
     },
     "wb.py": {
-      "sha256": "b1e0a3f06a6c52dce447e93c51d9790bed646dc1b10b9544e0b27b11306daa74",
+      "sha256": "59dacdb21bd92203243759fa9c22fd59092f98c11c3e9f1bc8b74db9bf1c56f8",
       "size": 2238
     }
   },

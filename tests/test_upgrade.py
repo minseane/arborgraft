@@ -69,6 +69,26 @@ class Upgrade(unittest.TestCase):
         u.add_arguments(parser)
         return u.run(self.root, parser.parse_args(argv))
 
+    def test_recover_with_publication_alias(self):
+        # Recreate the exact two names left by a crash between link() and unlink().
+        pending = self.root / u.PENDING
+        create = tempfile.NamedTemporaryFile
+        names = []
+
+        def observe(**kwargs):
+            stream = create(**kwargs)
+            if Path(stream.name).parent == pending.parent:
+                names.append(Path(stream.name))
+            return stream
+
+        with patch.object(tempfile, "NamedTemporaryFile", observe), \
+                patch.object(u, "_post_check", side_effect=InterruptedError), self.assertRaises(InterruptedError):
+            self.upgrade(*self.apply)
+        self.assertEqual(len(names), 1)
+        names[0].hardlink_to(pending)
+        self.assertEqual(self.upgrade("--recover")["status"], "RECOVERED")
+        self.assertEqual(self.upgrade("--recover")["status"], "NOTHING_TO_RECOVER")
+
     def test_three_sides(self):
         a, b, c = "old", "new", "edited"
         for values, outcome in [

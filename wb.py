@@ -5,7 +5,7 @@ import os
 import stat
 import sys
 
-PUBLIC_TREE_SHA256 = 'dab02be2fb497f68db7c3d1ece1b68d333dda7fbc6535bbaeef4b161d07bef4c'
+PUBLIC_TREE_SHA256 = '4cfc3e95db641d3c3ebf16d883a373f3f9f61eeab17a6148a8964f11ae5aa75d'
 
 
 def launch():

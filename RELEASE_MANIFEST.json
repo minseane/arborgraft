@@ -1025,7 +1025,7 @@
       "size": 14983
     },
     "tests/test_direct_path.py": {
-      "sha256": "ae668172e615513bc12382972838b2e5e05b4af0df534d0ee5c642140c0f50e9",
+      "sha256": "064f8b39a8126753a8216833ecd05b11e6a76d925404d11afa5e1fbbfd933858",
       "size": 10110
     },
     "tests/test_distribution.py": {
@@ -1045,7 +1045,7 @@
       "size": 2424
     },
     "wb.py": {
-      "sha256": "716672c0a7ffe0e5f31734390efdde7f43be663f83e21be561fcf90c8025ade3",
+      "sha256": "90c5f8140522e2467dbbf2ab0e4f0a8ab23b38f6a0fe0e9a6e28de51e8a33a13",
       "size": 2238
     }
   },

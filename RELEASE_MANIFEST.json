@@ -213,8 +213,8 @@
       "size": 8564
     },
     "skills/third-party/addyosmani-agent-skills/planning-and-task-breakdown/references/shared/definition-of-done.md": {
-      "sha256": "a8d3ebee4dbdbadde2a848f456a80862e5e7bbb1a0acf1aa7681b74e745d8ad4",
-      "size": 3787
+      "sha256": "99864265d1e871341d332f1008bfa07fb324defdba7a60acee02ee64836f06be",
+      "size": 3699
     },
     "skills/third-party/addyosmani-agent-skills/security-and-hardening/SKILL.md": {
       "sha256": "5c5e1e516dad6b2af60f2953213f519f0c22bdf3494a6470c0edbf7067a64e9a",
@@ -417,8 +417,8 @@
       "size": 1071
     },
     "skills/third-party/everything-claude-code/agent-architecture-audit/SKILL.md": {
-      "sha256": "15216c3b4797b94906a21957dd94b75bd75ad66532081fc2ad4f5d5d4761ab12",
-      "size": 10275
+      "sha256": "ff62b5e335ea1e613277dc15f61dc5f683bf0ab504d6e6cb0df741d4cc99663b",
+      "size": 10293
     },
     "skills/third-party/everything-claude-code/ai-regression-testing/SKILL.md": {
       "sha256": "4b3821713abe41a484bf514b9f848527ca11a1a06eb37658950b4448cdcc9de3",
@@ -989,8 +989,8 @@
       "size": 2673
     },
     "src/workbench_core/doctor.py": {
-      "sha256": "d4152e860d0cbcbb08e6193ca04419cf24eb1d726fce18f6e9495cc5205cde03",
-      "size": 1861
+      "sha256": "7a5f595e0a90092b431a10c6e9cd63a0c6fea73cc0c7ceee35ac0a8d2395a4ea",
+      "size": 1891
     },
     "src/workbench_core/frontmatter.py": {
       "sha256": "c3eabafb26b63194e36b0a96b8525a676edeba938c8dd0a0e734e55d519757e2",
@@ -1017,8 +1017,8 @@
       "size": 6677
     },
     "src/workbench_core/upgrade.py": {
-      "sha256": "41e941201047bd5515144616d7aeeb0b7b89ca13521c636535ea5f947dfb16cf",
-      "size": 21822
+      "sha256": "dcc286850fd1773b4aabb93422e0eedee7372f19b5bc5dab441463bfabfbf408",
+      "size": 21785
     },
     "tests/test_bundled_skills.py": {
       "sha256": "8a17d3f20b35069e419f0d8e5ee2a2256050927c3ce098e2699779fa8c13f9d8",
@@ -1045,7 +1045,7 @@
       "size": 2424
     },
     "wb.py": {
-      "sha256": "59dacdb21bd92203243759fa9c22fd59092f98c11c3e9f1bc8b74db9bf1c56f8",
+      "sha256": "716672c0a7ffe0e5f31734390efdde7f43be663f83e21be561fcf90c8025ade3",
       "size": 2238
     }
   },

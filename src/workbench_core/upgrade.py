@@ -35,7 +35,7 @@ ROOT_FILES = {
     "CONTRIBUTING.md", "LICENSE", "README.md", "SECURITY.md", "THIRD_PARTY_LICENSES.md",
     "UPGRADE.md", "pyproject.toml", "wb.py", "config/.gitkeep", "tools/package_release.py",
     ".agents/skills/arborgraft-new/SKILL.md", ".opencode/commands/arborgraft-new.md",
-    "skills/SKILLS_MAP.md", "skills/curated_skill_sources.json",
+    "skills/SKILLS_MAP.md",
 }
 PREFIXES = (".github/", "docs/", "presets/", "skills/core/", "skills/third-party/",
             "src/workbench_core/", "tests/")

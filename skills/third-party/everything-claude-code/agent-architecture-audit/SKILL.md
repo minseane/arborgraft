@@ -212,8 +212,11 @@ When auditing an agent system, answer these:
 
 Audits should produce structured reports following this shape:
 
-```json
 ## Optional structured report for integrations that require one
+
+```json
+{
+  "summary": {
     "overall_health": "high_risk",
     "primary_failure_mode": "string",
     "most_urgent_fix": "string"

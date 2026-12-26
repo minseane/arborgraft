@@ -1,5 +1,6 @@
 """Local diagnosis never opens projects, inspects tools or writes state."""
 import json
+import os
 from pathlib import Path
 import sys
 import unittest
@@ -11,7 +12,7 @@ def diagnose(root):
     return dict(ok=True, root=str(root), version=layout.version(root), python=sys.version.split()[0],
                 edition="core" if layout.is_core(root) else "public",
                 module=str(Path(__file__).resolve()), pending=paths.safe_path(root, upgrade.PENDING).exists(),
-                warnings=["Consider a shorter Windows installation path."] if len(str(root)) > 130 else [])
+                warnings=["Consider a shorter Windows installation path."] if os.name == "nt" and len(str(root)) > 130 else [])
 
 
 def verify(root):
